@@ -316,6 +316,8 @@ function storedReport(env, log, number = 1) {
   env.state.logs.set(reportPath, log);
 }
 const discordPosts = env => env.state.discordCalls.filter(call => call.method === 'POST');
+// A Discord call's text: the message plus its embed boxes (the conflict list is in boxes since 11-28).
+const messageText = call => { const body = JSON.parse(call.body); return [body.content || '', ...(body.embeds || []).map(box => box.title + '\n' + box.description)].join('\n'); };
 const cosmetics = '[Error : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.';
 
 test('loadRules validates package paths and fixed entries', () => {
@@ -346,7 +348,7 @@ test('updates are judged against packageVersion, not the plugin version in broke
   env.state.packages['Team/Name'] = '4.5.4';
   env.state.env.DISCORD_CONFLICTS_WEBHOOK = WEBHOOK;
   await env.fire(null, null, null, 'schedule');
-  const updates = () => discordPosts(env).map(call => JSON.parse(call.body).content)
+  const updates = () => discordPosts(env).map(call => messageText(call))
     .filter(text => text.startsWith('**Update:**'));
   assert.equal(updates().length, 0);
   env.state.packages['Team/Name'] = '4.6.0';
@@ -368,16 +370,16 @@ test('package checks cache per package, show updates and announce each guid/vers
   assert.equal(env.state.packageCalls.length, 1);
   assert.equal(delays.filter(ms => ms === 15000).length, 5); // LJ+, package, two updates, list
   assert.equal(env.state.fetchCount, 1);
-  const updates = () => discordPosts(env).map(call => JSON.parse(call.body).content)
+  const updates = () => discordPosts(env).map(call => messageText(call))
     .filter(text => text.startsWith('**Update:**'));
   assert.deepEqual(updates(), Array(2).fill('**Update:** Broken Mod 1.2.0 is out; new reports will show if it works now.'));
-  assert.equal(JSON.parse(env.state.discordCalls.at(-1).body).content.match(/ - update 1\.2\.0 out, may be fixed/g).length, 2);
+  assert.equal(messageText(env.state.discordCalls.at(-1)).match(/ - update 1\.2\.0 out, may be fixed/g).length, 2);
   await env.fire(null, null, null, 'workflow_dispatch');
   assert.equal(env.state.packageCalls.length, 2);
   assert.equal(updates().length, 2);
   await env.fire('closed', env.dashboard().number);
   assert.equal(env.state.packageCalls.length, 2); // issue events preserve update-out without probing
-  assert(JSON.parse(env.state.discordCalls.at(-1).body).content.includes(' - update 1.2.0 out, may be fixed'));
+  assert(messageText(env.state.discordCalls.at(-1)).includes(' - update 1.2.0 out, may be fixed'));
   env.state.packages['Team/Name'] = '1.10.0';
   await env.fire(null, null, null, 'schedule');
   assert.equal(updates().length, 4);
@@ -413,8 +415,8 @@ test('only scheduled runs fetch packages and only capped newer releases count as
   assert.equal(env.state.packageCalls.length, 0);
   await env.fire(null, null, null, 'schedule');
   assert.equal(env.state.packageCalls.length, 2);
-  assert(!env.state.discordCalls.some(call => JSON.parse(call.body).content.includes('**Update:**')));
-  assert(!JSON.parse(env.state.discordCalls.at(-1).body).content.includes('may be fixed'));
+  assert(!env.state.discordCalls.some(call => messageText(call).includes('**Update:**')));
+  assert(!messageText(env.state.discordCalls.at(-1)).includes('may be fixed'));
 });
 
 test('fixed mods leave matching and the list and announce Works again once', async () => {
@@ -428,11 +430,11 @@ test('fixed mods leave matching and the list and announce Works again once', asy
   assert(!conflicts.listMessage(env.state.rules, new Map()).includes('Broken Mod'));
   await env.fire(null, null, null, 'workflow_dispatch');
   await env.fire('closed', env.dashboard().number);
-  const notes = discordPosts(env).map(call => JSON.parse(call.body).content)
+  const notes = discordPosts(env).map(call => messageText(call))
     .filter(text => text.startsWith('**Works again:**'));
   assert.deepEqual(notes, ['**Works again:** Broken Mod 1.2.0. Removed from the list.']);
   assert(!section(env, 'Possibly fixed').includes('Broken Mod'));
-  assert(!JSON.parse(env.state.discordCalls.at(-1).body).content.includes('Broken Mod'));
+  assert(!messageText(env.state.discordCalls.at(-1)).includes('Broken Mod'));
 });
 
 test('disabled or failing Discord announcements retry after recovery without losing history', async () => {
@@ -717,7 +719,7 @@ test('opened known conflict labels, comments and closes once, with optional Disc
     assert.equal(env.calls.filter(call => call.name === 'update' && call.issue_number === 1 && call.state === 'closed').length, 1);
     assert.equal(discordPosts(env).length, enabled ? 2 : 0); // New conflict and the list.
     assert(discordPosts(env).every(call => call.url === WEBHOOK + '?wait=true'));
-    if (enabled) assert.equal(discordPosts(env).filter(call => JSON.parse(call.body).content.startsWith('**New:**')).length, 1);
+    if (enabled) assert.equal(discordPosts(env).filter(call => messageText(call).startsWith('**New:**')).length, 1);
     assert(env.calls.some(call => call.name === 'getContent' && call.path === reportPath));
   }
 });
@@ -792,7 +794,7 @@ test('first known announcement counts closed conflicts but ignores earlier suspe
     env.state.env.DISCORD_CONFLICTS_WEBHOOK = WEBHOOK;
     storedReport(env, modLine('Broken Mod', 'example.broken') + '\nBrokenMod.Crash', 2);
     await env.fire('opened', 2);
-    const announcements = discordPosts(env).filter(call => JSON.parse(call.body).content.startsWith('**New:**'));
+    const announcements = discordPosts(env).filter(call => messageText(call).startsWith('**New:**'));
     assert.equal(announcements.length, previous === 'other-mod' ? 0 : 1);
     assert(env.calls.some(call => call.name === 'listForRepo' && call.labels === 'mod:example.broken' && call.state === 'all'));
   }
@@ -807,7 +809,7 @@ test('promoting an existing suspect to known still sends the first announcement'
   assert(!has(env.issues.get(1), 'suspect-mod'));
   assert(!has(env.issues.get(1), 'mod:example.other')); // a stale suspect label goes
   assert(has(env.issues.get(1), 'mod:example.broken'));
-  assert.equal(discordPosts(env).filter(call => JSON.parse(call.body).content.startsWith('**New:**')).length, 1);
+  assert.equal(discordPosts(env).filter(call => messageText(call).startsWith('**New:**')).length, 1);
 });
 
 test('dashboard has both mod tables and preserves Discord id through unchanged edits and 404', async () => {
@@ -844,7 +846,7 @@ test('dashboard counts known mods whose GUIDs need shortened labels', async () =
   env.state.env.DISCORD_CONFLICTS_WEBHOOK = WEBHOOK;
   await env.fire('closed', 1);
   assert.match(env.dashboard().body, /\| Broken Mod \| <= 1.0 \| Crashes\. \| Remove it\. \| 1 \|/);
-  assert(JSON.parse(discordPosts(env)[0].body).content.includes('(1 report)'));
+  assert(messageText(discordPosts(env)[0]).includes('(1 report)'));
 });
 
 test('Discord failures never fail triage and preserve the last list marker for retry', async () => {
@@ -1943,6 +1945,32 @@ test('known-mods.json names the 11-28 mods and treats Fixes+ caught errors as ha
     assert.ok(rules.mods.some(rule => rule.guid === guid), guid);
   }
   assert.ok(rules.harmless.some(rule => rule.harmlessRegex.test('[Warning:R.E.P.O Fixes+] Suppressed exception in EnemyDirector.Start (1 so far): x')));
+});
+
+// Owner 11-28: the list outgrew one 2000-character Discord message and was cut off mid-line.
+test('the Discord conflict list keeps every mod in one message, in embed boxes within Discord limits', () => {
+  const rules = conflicts.loadRules();
+  const many = { ...rules, game: '0.5.4', mods: Array.from({ length: 40 }, (_, i) => ({
+    guid: 'test.mod' + i, name: 'Test Mod ' + i, kind: 'broken', brokenUpTo: '1.0.' + i,
+    problem: 'has a patch that no longer fits this game version, which breaks something somewhere.', fix: 'Remove it.' })) };
+  const payload = conflicts.listPayload(many, new Map(), new Date('2026-11-28T00:00:00Z'));
+  assert.ok(payload.content.includes('R.E.P.O 0.5.4') && payload.content.length < 2000);
+  assert.ok(payload.embeds.length >= 2 && payload.embeds.length <= 10);
+  assert.ok(payload.embeds.every(box => box.description.length <= 4096 && box.title.length <= 256));
+  assert.ok(payload.embeds.reduce((sum, box) => sum + box.title.length + box.description.length, 0) <= 6000);
+  const text = conflicts.listMessage(many, new Map(), new Date('2026-11-28T00:00:00Z'));
+  for (let i = 0; i < 40; i++) assert.ok(text.includes('**Test Mod ' + i + '**'), 'mod ' + i + ' is listed');
+  assert.ok(!text.includes('and more on GitHub'));
+  const tooMany = { ...many, mods: Array.from({ length: 90 }, (_, i) => ({ ...many.mods[0], guid: 'test.more' + i, name: 'More ' + i })) };
+  const over = conflicts.listPayload(tooMany, new Map());
+  assert.ok(over.embeds.at(-1).description.endsWith('… and more on GitHub.'), 'a list past 6000 characters says so');
+  assert.ok(over.embeds.reduce((sum, box) => sum + box.title.length + box.description.length, 0) <= 6000);
+  const body = JSON.parse(conflicts.discordBody(payload));
+  assert.equal(body.flags, 0, 'boxes are shown, not suppressed');
+  assert.equal(JSON.parse(conflicts.discordBody('**New:** x')).flags, 4, 'plain notes still hide link previews');
+  const real = conflicts.listPayload(rules, new Map());
+  assert.ok(!conflicts.listMessage(rules, new Map()).includes('and more on GitHub'), 'today\'s list fits entirely');
+  assert.ok(real.content.includes('R.E.P.O ' + rules.game));
 });
 
 (async () => {

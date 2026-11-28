@@ -299,29 +299,53 @@ function activeRules(rules) {
   return rules.mods.filter(rule => !fixed.has(rule.guid.toLowerCase()));
 }
 
-function listMessage(rules, counts, now = new Date(), updates = new Map()) {
+// Discord limits (owner 11-28: the list outgrew one 2000-character message and was cut off mid-line).
+// The list goes in embed boxes on the same single message: up to 4096 characters a box, 6000 in all,
+// 10 boxes. A kind whose list is longer than one box carries on in the next.
+const EMBED_TEXT = 4000, EMBED_TOTAL = 5800, EMBED_MAX = 10;
+
+function listPayload(rules, counts, now = new Date(), updates = new Map()) {
   const groups = new Map();
   for (const rule of activeRules(rules)) {
     if (!groups.has(rule.kind)) groups.set(rule.kind, []);
     groups.get(rule.kind).push(rule);
   }
-  const parts = ['**Known mod conflicts** (R.E.P.O ' + (rules.game || '0.5.1') +
+  const content = '**Known mod conflicts** (R.E.P.O ' + (rules.game || '0.5.1') +
     ', from bug reports; none of these errors come from LateJoinPlus or Fixes+). Updated ' +
-    now.toISOString().slice(0, 10) + '.'];
+    now.toISOString().slice(0, 10) + '.';
+  const embeds = [];
+  let total = 0, cut = false;
   for (const [kind, list] of groups) {
     list.sort((a, b) => (counts.get(labelFor(b.guid).slice(4)) || 0) - (counts.get(labelFor(a.guid).slice(4)) || 0) || a.name.localeCompare(b.name));
-    parts.push('\n__' + (KINDS[kind] || kind) + '__');
+    const title = KINDS[kind] || kind;
+    let box = null;
     for (const rule of list) {
       const n = counts.get(labelFor(rule.guid).slice(4)) || 0;
-      parts.push('• **' + rule.name + '**' + (rule.brokenUpTo ? ' up to ' + rule.brokenUpTo : '') +
+      const line = '• **' + rule.name + '**' + (rule.brokenUpTo ? ' up to ' + rule.brokenUpTo : '') +
         ' – ' + rule.problem + (n ? ' (' + n + ' report' + (n === 1 ? '' : 's') + ')' : '') +
         (updates.has(rule.guid.toLowerCase()) ?
-          ' - update ' + updates.get(rule.guid.toLowerCase()) + ' out, may be fixed' : ''));
+          ' - update ' + updates.get(rule.guid.toLowerCase()) + ' out, may be fixed' : '');
+      if (!box || box.description.length + line.length + 1 > EMBED_TEXT) {
+        const name = box ? title + ' (continued)' : title;
+        if (embeds.length >= EMBED_MAX || total + name.length + line.length > EMBED_TOTAL) { cut = true; break; }
+        box = { title: name, description: '' };
+        embeds.push(box);
+        total += name.length;
+      }
+      if (total + line.length + 1 > EMBED_TOTAL) { cut = true; break; }
+      box.description += (box.description ? '\n' : '') + line;
+      total += line.length + 1;
     }
+    if (cut) break;
   }
-  let text = parts.join('\n');
-  if (text.length > 1950) text = text.slice(0, 1900) + '\n… and more on GitHub.';
-  return text;
+  if (cut && embeds.length) embeds[embeds.length - 1].description += '\n… and more on GitHub.';
+  return { content, embeds };
+}
+
+// The same list as plain text (the CLI and tests read it this way).
+function listMessage(rules, counts, now = new Date(), updates = new Map()) {
+  const { content, embeds } = listPayload(rules, counts, now, updates);
+  return [content, ...embeds.map(box => '\n__' + box.title + '__\n' + box.description)].join('\n');
 }
 
 function newMessage(rule, mod, issueNumber) {
@@ -329,10 +353,16 @@ function newMessage(rule, mod, issueNumber) {
     ' (report #' + issueNumber + ')';
 }
 
+// A plain message (flags 4: no link previews), or { content, embeds } for the list (boxes shown).
+function discordBody(content) {
+  const message = typeof content === 'string' ? { content } : { content: content.content, embeds: content.embeds || [] };
+  return JSON.stringify({ ...message, allowed_mentions: { parse: [] }, flags: message.embeds && message.embeds.length ? 0 : 4 });
+}
+
 async function discordSend(fetch, webhook, content) {
   const response = await fetch(webhook + (webhook.includes('?') ? '&' : '?') + 'wait=true', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content, allowed_mentions: { parse: [] }, flags: 4 }),
+    body: discordBody(content),
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw new Error('Discord post failed: HTTP ' + response.status);
@@ -343,7 +373,7 @@ async function discordEdit(fetch, webhook, messageId, content) {
   const base = webhook.split('?')[0];
   const response = await fetch(base + '/messages/' + messageId, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content, allowed_mentions: { parse: [] }, flags: 4 }),
+    body: discordBody(content),
     signal: AbortSignal.timeout(15000),
   });
   if (response.status === 404) return false; // the message was deleted in Discord: post a new one
@@ -377,5 +407,5 @@ if (require.main === module) {
 }
 
 module.exports = { loadRules, parseMods, storedMods, detect, evidence, labelFor, knownComment, suspectComment,
-  mailboxMods, mailboxComment, ownErrors, harmlessOnly, listMessage, newMessage, discordSend, discordEdit,
+  mailboxMods, mailboxComment, ownErrors, harmlessOnly, listMessage, listPayload, discordBody, newMessage, discordSend, discordEdit,
   versionBroken, findMod, activeRules };

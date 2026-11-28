@@ -863,8 +863,9 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
     const previous = String(previousBody || '').match(/^<!-- ljp-bot:discord-list:(\d+):([0-9a-f]+) -->$/m);
     // Keep the id while the webhook is off, so re-enabling it reuses the same message.
     if (!webhook) return previous ? '\n\n' + previous[0] : '';
-    const content = conflicts.listMessage(rules, modCounts, now, updates);
-    const hash = createHash('sha1').update(content).digest('hex').slice(0, 12);
+    // One message: the heading as text, the list in embed boxes (it no longer fits 2000 characters).
+    const content = conflicts.listPayload(rules, modCounts, now, updates);
+    const hash = createHash('sha1').update(JSON.stringify(content)).digest('hex').slice(0, 12);
     let id = previous ? previous[1] : null;
     // Even unchanged content needs an edit to notice a message deleted in Discord.
     try {
