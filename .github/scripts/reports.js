@@ -85,9 +85,39 @@ function parseReport(body) {
   };
 }
 
-function signature(report) {
+// Lines that say nothing about what went wrong (owner 11-28: unrelated reports were grouped and titled
+// by them): stack and repeat lines, REPO Fixes+'s "Suppressed exception" notes (Fixes+ caught a game
+// error and kept the game running) and the game's own harmless messages from known-mods.json.
+const NOT_A_MESSAGE = /^(?:at\s|\(seen \d+ times|Stack trace:|Rethrow as\s)/i;
+const CAUGHT_BY_FIXES = /Suppressed exception in /i;
+
+function firstMeaningful(lines, rules = null) {
+  const harmless = (rules && rules.harmless) || [];
+  const index = lines.findIndex(line => !NOT_A_MESSAGE.test(line) && !CAUGHT_BY_FIXES.test(line) &&
+    !harmless.some(rule => rule.harmlessRegex && rule.harmlessRegex.test(line)));
+  return index < 0 ? 0 : index;
+}
+
+// The same shape as the relay's title ("[1.2.2] join: <error, 70 characters>"), from the first line that
+// says what went wrong. Null when the title already starts that way or the report has no such line.
+function betterTitle(title, report, rules = null) {
   const lines = (report.errors || []).map(line => line.trim()).filter(Boolean);
-  if (!lines.length) return null;
+  if (!lines.length || !report.version || !report.category) return null;
+  const index = firstMeaningful(lines, rules);
+  if (index === 0) return null;
+  const message = lines[index]
+    .replace(/^\s*\[\d{2}:\d{2}:\d{2}(?:\.\d+)?\]\s*/, '')
+    .replace(/^\s*\[(?:Error|Fatal|Warning)(?:\s*:\s*[^\]]*)?\]\s*/i, '')
+    .trim().slice(0, 70);
+  if (!message) return null;
+  const better = '[' + report.version + '] ' + report.category + ': ' + message;
+  return better === title ? null : better;
+}
+
+function signature(report, rules = null) {
+  const all = (report.errors || []).map(line => line.trim()).filter(Boolean);
+  if (!all.length) return null;
+  const lines = all.slice(firstMeaningful(all, rules));
   function normalize(value, frame = false) {
     let result = value
       .replace(/\[\d{2}:\d{2}:\d{2}(?:\.\d+)?\]\s*/g, '')
@@ -754,8 +784,11 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
 
     if (await otherMod(issue, true)) return;
 
-    const sig = signature(report);
+    const sig = signature(report, rules);
     if (sig) await add(issue, sig);
+    // Name it after what went wrong, not a harmless first line (the relay takes the first error-ish line).
+    const better = issue.state === 'open' && betterTitle(issue.title, report, rules);
+    if (better) await update(issue, { title: better });
     const current = await latest();
     if (current && validVersion(report.version) &&
         compareVersions(report.version, current) < 0) {
@@ -926,7 +959,7 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(issue);
         if (fixed) waiting.push([issue, fixed]);
-        if (report && !sig && !signature(report) && !report.description.trim()) {
+        if (report && !sig && !signature(report, rules) && !report.description.trim()) {
           await add(issue, 'needs-info');
           needs.push(issue);
         }
@@ -1127,4 +1160,4 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
   }
 }
 
-module.exports = { run, parseReport, signature, compareVersions, isTestReport, gameUpdates, gameMessageId };
+module.exports = { run, parseReport, signature, betterTitle, firstMeaningful, compareVersions, isTestReport, gameUpdates, gameMessageId };

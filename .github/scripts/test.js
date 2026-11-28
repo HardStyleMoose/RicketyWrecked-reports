@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { run, parseReport, signature, compareVersions, isTestReport, gameUpdates, gameMessageId } = require('./reports');
+const { run, parseReport, signature, betterTitle, firstMeaningful, compareVersions, isTestReport, gameUpdates, gameMessageId } = require('./reports');
 const conflicts = require('./conflicts');
 
 const NOW = new Date('2026-10-28T06:17:00Z');
@@ -539,7 +539,9 @@ test('harmlessOnly matches every configured message with variable IDs and dedupl
     'Screen position out of view frustum', 'ValuablePropSwitch: No ValuableVolume found',
     "Can't remove PhotonView (Script) because EnemyParent (Script) depends on it",
     '[NoSaveDelete] Save folder not found',
-    '[Fatal  :com.github.zehsteam.ExtractionPointConfirmButton] ExtractionPointPatch: Failed to spawn confirm button. GameObject is null.'];
+    '[Fatal  :com.github.zehsteam.ExtractionPointConfirmButton] ExtractionPointPatch: Failed to spawn confirm button. GameObject is null.',
+    '[Warning:R.E.P.O Fixes+] Suppressed exception in EnemyDirector.Start (1 so far): NullReferenceException',
+    'OperationException : Failed to initialize localization, could not preload tables'];
   for (let i = 0; i < lines.length; i++) {
     assert.deepEqual(conflicts.harmlessOnly([lines[i].toUpperCase()], rules), [rules.harmless[i].why]);
   }
@@ -1912,6 +1914,35 @@ test('other relay 429 responses still warn and retry the same notice', async () 
   await env.fire('closed');
   assert.equal(env.state.gameReplies.length, 2);
   assert.equal(env.state.gameReplies[0].id, env.state.gameReplies[1].id);
+});
+
+// Owner 11-28: reports were grouped and titled by a harmless first line (#491 filed under #424 only
+// because both began with a Fixes+ "Suppressed exception" note; many titled "PlayerCosmetics...").
+test('grouping and titles skip harmless lines, Fixes+ caught-error notes and stack lines', () => {
+  const rules = conflicts.loadRules();
+  const caught = '[Warning:R.E.P.O Fixes+] Suppressed exception in PhysGrabber.PhysGrabBeamDeactivateRPC (sender already left) (1 so far): NullReferenceException: Object reference not set to an instance of an object';
+  const cosmeticsLine = '[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.';
+  const real = '[Error  : Unity Log] ArgumentException: Undefined target method for patch method static void Foo.Patches.BarPatch::Postfix()';
+  assert.equal(firstMeaningful([caught, '(seen 3 times in total)', cosmeticsLine, real, 'at Foo.Bar ()'], rules), 3);
+  assert.equal(firstMeaningful([caught, cosmeticsLine], rules), 0, 'all harmless: falls back to the first line');
+  const base = { version: '1.2.2', category: 'join', errors: [real, 'at Foo.Bar ()'] };
+  const noisy = { ...base, errors: [caught, cosmeticsLine, real, 'at Foo.Bar ()'] };
+  assert.equal(signature(noisy, rules), signature(base, rules), 'the same real error groups together whatever comes before it');
+  assert.notEqual(signature({ ...base, errors: [caught, 'Something else broke'] }, rules), signature(noisy, rules),
+    'two different errors behind the same Fixes+ note are no longer grouped');
+  assert.equal(betterTitle('[1.2.2] join: [Warning:R.E.P.O Fixes+] Suppressed exception in PhysGrabber.PhysGrabB', noisy, rules),
+    '[1.2.2] join: ArgumentException: Undefined target method for patch method static voi');
+  assert.equal(betterTitle('[1.2.2] join: x', base, rules), null, 'already titled by its first line');
+  assert.equal(betterTitle('[1.2.2] join: x', { ...base, errors: [caught] }, rules), null, 'nothing better to say');
+});
+
+test('known-mods.json names the 11-28 mods and treats Fixes+ caught errors as harmless', () => {
+  const rules = conflicts.loadRules();
+  for (const guid of ['com.rune580.reposteamnetworking', 'com.deegamenchill.crewupgrades', 'UnderratedJunk.CustomPaintings',
+    'PunFixedRegion', 'xDVitxD.REPO.disable_noise_reduction', 'com.mods.betterreviveexperience', 'com.empress.repo.mysterybox', 'flipf17.DeadTTS']) {
+    assert.ok(rules.mods.some(rule => rule.guid === guid), guid);
+  }
+  assert.ok(rules.harmless.some(rule => rule.harmlessRegex.test('[Warning:R.E.P.O Fixes+] Suppressed exception in EnemyDirector.Start (1 so far): x')));
 });
 
 (async () => {
