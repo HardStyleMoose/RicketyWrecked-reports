@@ -114,6 +114,47 @@ function betterTitle(title, report, rules = null) {
   return better === title ? null : better;
 }
 
+// LJ+ 1.2.4+ stuck-loading reports carry one line saying what the loading screen was waiting for
+// (owner 11-28: 137 of 179 open reports were one-click "stuck" reports, titled and grouped by
+// unrelated first errors). Fields: role, screen, seconds, wait, step, holding, hostLJ, players,
+// table, failed. Null when the report has no such line.
+function stuckSnapshot(log) {
+  const line = String(log || '').match(/^Loading snapshot:\s*(.+)$/m);
+  if (!line) return null;
+  const fields = Object.create(null);
+  for (const part of line[1].split(/;\s*/)) {
+    const pair = part.match(/^([a-zA-Z]+)=(.*)$/);
+    if (pair) fields[pair[1]] = pair[2].trim();
+  }
+  return fields.wait ? fields : null;
+}
+
+const none = value => !value || /^(?:none|-|unknown)$/i.test(value);
+
+// Short and the same for the same cause, so the dashboard groups them: no names, numbers or tables.
+function stuckSummary(snap) {
+  const step = none(snap.step) ? '' : ' (' + snap.step.replace(/\d+/g, 'N') + ')';
+  if (!none(snap.failed)) return 'missing mod content: ' + snap.failed;
+  if (snap.hostLJ === 'no') return 'host without LateJoinPlus, ' + snap.wait + ' wait';
+  const who = none(snap.holding) ? 'own game' : 'other players';
+  switch (snap.wait) {
+    case 'build': return 'level build waiting for ' + who + step;
+    case 'final': return 'final wait for ' + who;
+    case 'scene': return 'players still loading the level';
+    case 'results': return 'waiting for results screens';
+    default: return snap.wait + ' wait, ' + who + step;
+  }
+}
+
+function stuckSignature(snap) {
+  const key = 'stuck|' + stuckSummary(snap).replace(/missing mod content: .*/, 'missing mod content') + '|' + (snap.role || '');
+  return 'sig-' + createHash('sha1').update(key).digest('hex').slice(0, 7);
+}
+
+function stuckTitle(version, snap) {
+  return ('[' + version + '] stuck: ' + stuckSummary(snap)).slice(0, 90);
+}
+
 function signature(report, rules = null) {
   const all = (report.errors || []).map(line => line.trim()).filter(Boolean);
   if (!all.length) return null;
@@ -784,10 +825,14 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
 
     if (await otherMod(issue, true)) return;
 
-    const sig = signature(report, rules);
+    // A stuck-loading report is grouped and named by what the loading screen waited for.
+    const snap = stuckSnapshot(await storedLog(issue));
+    const sig = snap ? stuckSignature(snap) : signature(report, rules);
     if (sig) await add(issue, sig);
     // Name it after what went wrong, not a harmless first line (the relay takes the first error-ish line).
-    const better = issue.state === 'open' && betterTitle(issue.title, report, rules);
+    const stuckName = snap && report.version ? stuckTitle(report.version, snap) : null;
+    const better = issue.state === 'open' &&
+      (snap ? (stuckName && stuckName !== issue.title ? stuckName : null) : betterTitle(issue.title, report, rules));
     if (better) await update(issue, { title: better });
     const current = await latest();
     if (current && validVersion(report.version) &&
@@ -1161,4 +1206,4 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
   }
 }
 
-module.exports = { run, parseReport, signature, betterTitle, firstMeaningful, compareVersions, isTestReport, gameUpdates, gameMessageId };
+module.exports = { run, parseReport, signature, betterTitle, firstMeaningful, stuckSnapshot, stuckSummary, stuckSignature, stuckTitle,compareVersions, isTestReport, gameUpdates, gameMessageId };

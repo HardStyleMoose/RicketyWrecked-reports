@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { run, parseReport, signature, betterTitle, firstMeaningful, compareVersions, isTestReport, gameUpdates, gameMessageId } = require('./reports');
+const { run, parseReport, signature, betterTitle, firstMeaningful, compareVersions, isTestReport, gameUpdates, gameMessageId, stuckSnapshot, stuckSummary, stuckSignature, stuckTitle } = require('./reports');
 const conflicts = require('./conflicts');
 
 const NOW = new Date('2026-10-28T06:17:00Z');
@@ -1971,6 +1971,26 @@ test('the Discord conflict list keeps every mod in one message, in embed boxes w
   const real = conflicts.listPayload(rules, new Map());
   assert.ok(!conflicts.listMessage(rules, new Map()).includes('and more on GitHub'), 'today\'s list fits entirely');
   assert.ok(real.content.includes('R.E.P.O ' + rules.game));
+});
+
+test('stuck reports are grouped and named by their loading snapshot, not by noise errors', () => {
+  const log = (holding, step, extra = '') => 'Player picked: Stuck on a loading screen\n' +
+    'Loading snapshot: role=host; screen=Start; seconds=' + (60 + step.length) + '; wait=build; step=' + step +
+    '; holding=' + holding + '; hostLJ=self; players=6; table=Player 3 40% (valuables)' + extra + '; failed=none\n' +
+    '[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds';
+  const a = stuckSnapshot(log('Player 3', 'Valuable'));
+  const b = stuckSnapshot(log('Player 7, Player 9', 'Valuable', ', Player 9 10% (rooms)'));
+  assert.equal(a.wait, 'build');
+  assert.equal(stuckSummary(a), 'level build waiting for other players (Valuable)');
+  assert.equal(stuckSignature(a), stuckSignature(b), 'other names, numbers and tables still group together');
+  assert.notEqual(stuckSignature(a), stuckSignature(stuckSnapshot(log('none', 'Valuable'))));
+  assert.equal(stuckTitle('1.2.4', a), '[1.2.4] stuck: level build waiting for other players (Valuable)');
+  const missing = stuckSnapshot('Loading snapshot: role=client; wait=build; step=-; holding=none; hostLJ=yes; failed=level Military');
+  assert.equal(stuckSummary(missing), 'missing mod content: level Military');
+  assert.equal(stuckSignature(missing), stuckSignature(stuckSnapshot('Loading snapshot: role=client; wait=scene; failed=item Cauldron')));
+  assert.equal(stuckSummary(stuckSnapshot('Loading snapshot: role=client; wait=results; hostLJ=no; failed=none')), 'host without LateJoinPlus, results wait');
+  assert.equal(stuckSnapshot('Player picked: Stuck on a loading screen\nno snapshot here'), null);
+  assert.equal(stuckSnapshot(''), null);
 });
 
 (async () => {
