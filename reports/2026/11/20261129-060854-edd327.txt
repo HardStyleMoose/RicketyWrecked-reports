@@ -1,0 +1,1668 @@
+LateJoinPlus bug report 20261129-060854-edd327
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Shop Harbor"
+players: 10
+language: "en-US"
+test: false
+
+Mods (9):
+- "WeaponSpawner" | "Adir.WeaponSpawner" | "1.4.1"
+- "InfiniteAmmo" | "InfiniteAmmo" | "1.1.0"
+- "PickupableCart" | "McHorse.PickupableCart" | "1.0"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "Pocket Cart" | "com.sunwu.pocket_cart" | "2.2.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 3600 6-Core Processor  (12 threads)
+Memory: 16305 MB
+Graphics: NVIDIA GeForce GTX 1650 (3935 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 3148 ms
+Most memory this game: 5867 MB
+Most texture memory this game: 1284 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (11):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.Instantiate: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.InstantiateRoomObject: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabCart.Start: McHorse.PickupableCart (prefix), com.sunwu.pocket_cart (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.ItemFetchName: ricketywrecked.repo.fixes (prefix), Adir.WeaponSpawner (postfix)
+Timeline (last 26):
+  12:05:08 Level 'Level - Museum'
+  12:22:41 Level 'Level - Shop Harbor'
+  12:40:29 Level change waited 8 s for everyone's results screen; the last to finish: Player 3 (4 s after the others).
+  12:40:30 Level 'Level - Wizard'
+  12:45:31 an error from Unity Log
+  12:50:15 an error from Unity Log
+  12:58:23 an error from Unity Log
+  12:58:25 an error from Unity Log
+  12:59:16 Level change waited 11 s for everyone's results screen; the last to finish: You (2 s after the others).
+  12:59:18 Level 'Level - Arctic'
+  13:00:24 Level built in 66 s. Slowest step: rooms, 18.6 s from the first player to the last, Player 9.
+  13:03:35 Level 'Level - Lobby'
+  13:03:51 Level built in 16 s. Slowest step: rooms, 6.6 s from the first player to the last, Player 9.
+  13:23:35 Level 'Level - Museum'
+  13:23:45 Level built in 9 s. Slowest step: valuables, 1 s from the first player to the last, Player 33.
+  13:26:25 Level 'Level - Shop Dead Forest'
+  13:27:06 Level built in 10 s. Slowest step: rooms, 3.5 s from the first player to the last, Player 33.
+  13:32:42 an error from Unity Log
+  13:43:38 an error from Unity Log
+  13:44:03 an error from Unity Log
+  13:44:05 an error from Unity Log
+  13:47:25 Level 'Level - Wizard'
+  13:49:26 Level 'Level - Shop Suburb'
+  13:52:24 an error from Unity Log
+  14:03:41 an error from Unity Log
+  14:07:55 Level 'Level - Manor'
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1797 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1210 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 3148 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1441 MB of 16305 MB, 68 MB of it from mods and scripts; textures 88 MB of 3935 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 33 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.2 ms (13 fonts).
+[Warning:LateJoinPlus] Key F6 is LateJoinPlus's LJ+ menu key and also WeaponSpawner's MenuKey: one press does both. Change one of them.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=True, typing=True).
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-11-29T03:56:17] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] WELCOME AND JOIN :)'; as typed: 'welcome and join :)'.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 62 times in total)
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] no IconMaker found in Item Cart Medium... add the SemiIconMaker prefab and line up its camera for a proper icon.. or make a custom icon and put it in the Item Attributes
+   (seen 29 times in total)
+[Warning:Lobby Guard] [Lobby Guard] 'Valuables/Valuable Small Money B' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] Timing: game memory 2653 MB of 16305 MB, 78 MB of it from mods and scripts; textures 346 MB of 3935 MB video memory.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 92 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 7 times in total)
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 38 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 38' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 38 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 38 finished loading in 12.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 4 explored room(s) on Player 38's map (28 messages).
+[Warning: Unity Log] [2026-11-29T04:02:13] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #6 of player 2 not found when trying to remove
+   (seen 14 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #2' (player #2, Steam ID unknown), first 30 s: busiest second 3 KB in 22 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] Health for You: 9 -> 7; max health on the host 280.00 -> 240.00 (expected 240.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 7.
+[Info   :LateJoinPlus] [Admin] Health for You: 7 -> 8; max health on the host 240.00 -> 260.00 (expected 260.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 8.
+[Info   :LateJoinPlus] [Admin] Health for You: 8 -> 11; max health on the host 260.00 -> 320.00 (expected 320.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 11.
+[Info   :LateJoinPlus] [Admin] Health for You: 11 -> 9; max health on the host 320.00 -> 280.00 (expected 280.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 9.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×10.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×5.
+[Info   :LateJoinPlus] Late joiner Player 15 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 15 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 15 finished loading in 8.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 15's map (36 messages).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 99 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 15' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 4 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 99 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 15' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 121 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 15 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (1 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 10.1 s, slowest 12.1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (9 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 2 | slow catch-up steps 1 (slowest 24 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 15' peaked at 33 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 15' peaked at 36 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Admin] You's Health went from 9 to 10: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Health went from 10 to 11: they used an upgrade.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 15' peaked at 34 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[Warning:Lobby Guard] [Lobby Guard] 'Valuables/Valuable Medium Money ' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×5.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×5.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 6 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 1 player(s).
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×5.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of C.A.R.T..
+[Warning: Unity Log] Item Item Cart Small/3 already exists in the dictionary
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Shotgun.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Shotgun.
+[Info   :LateJoinPlus] [Admin] Health for You: 11 -> 10; max health on the host 320.00 -> 300.00 (expected 300.00)
+[Info   :LateJoinPlus] [Admin] Stamina for You: 3 -> 10.
+[Info   :LateJoinPlus] [Admin] Speed for You: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] Range for You: 11 -> 10; grab range on the host 13.50 -> 12.50 (expected 12.50)
+[Info   :LateJoinPlus] [Admin] Throw for You: 0 -> 10; throw strength on the host 0.00 -> 3.00 (expected 3.00)
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Launch for You: 1 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 1 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 2 -> 10.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 2 -> 10.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: done - You: every upgrade set to 10.
+[Info   :LateJoinPlus] [Admin] Health for You: 10 -> 5; max health on the host 300.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Stamina for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Speed for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Strength for You: 10 -> 5; grab strength on the host 3.00 -> 2.00 (expected 2.00)
+[Info   :LateJoinPlus] [Admin] Range for You: 10 -> 5; grab range on the host 12.50 -> 7.50 (expected 7.50)
+[Info   :LateJoinPlus] [Admin] Throw for You: 10 -> 5; throw strength on the host 3.00 -> 1.50 (expected 1.50)
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Launch for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: done - You: every upgrade set to 5.
+[Info   :LateJoinPlus] [Admin] Speed for You: 5 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 29 messages/s (flood limit 500); most data from one player 2 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 3352 MB of 16305 MB, 106 MB of it from mods and scripts; textures 672 MB of 3935 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 38 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 38' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 38 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 38 finished loading in 9.8 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #4' (player #4, Steam ID unknown), first 30 s: busiest second 2 KB in 27 messages (about 104 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 3912 MB of 16305 MB, 117 MB of it from mods and scripts; textures 1250 MB of 3935 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 16 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 16 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 16 finished loading in 8.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Harbor': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 9.3 s, slowest 9.8 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 2 | slow catch-up steps 2 (slowest 27 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 16's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 16' peaked at 32 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 16's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 16' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Warning:Lobby Guard] [Lobby Guard] 'Valuables/Valuable Big Money Bag' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 16' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: none.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: off.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of C.A.R.T..
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 23 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 23' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 23 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 23 finished loading in 12.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 23's map (15 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 23' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] You's Strength went from 5 to 6: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 6 to 7: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 7 to 8: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 8 to 9: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 9 to 10: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 10 to 11: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 11 to 12: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 12 to 13: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 13 to 14: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 14 to 15: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Strength went from 15 to 16: they used an upgrade.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Health for You: 5 -> 13; max health on the host 200.00 -> 360.00 (expected 360.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 13.
+[Info   :LateJoinPlus] [Admin] Health for You: 13 -> 29; max health on the host 360.00 -> 680.00 (expected 680.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 29.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (0.4 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Warning: Unity Log] Failed to create agent because it is not close enough to the NavMesh
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 7.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 3's map (49 messages).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/3 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 21 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 21' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 156 bytes each).
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 21 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 21 finished loading in 9.3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 21's map (49 messages).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/3 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 21' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (2 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 3 (4 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 3 (0 with LateJoinPlus), loaded 3 (avg 9.9 s, slowest 12.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 3 (16 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 6 (slowest 39 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id none, used [steamid]): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 3' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Admin] Health for Player 3: 0 -> 3; max health on the host 100.00 -> 160.00 (expected 160.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Health set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 3: 0 -> 1.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Speed set to 1.
+[Info   :LateJoinPlus] [Admin] Range for Player 3: 0 -> 2; grab range on the host 2.50 -> 4.50 (expected 4.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Range set to 2.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 3: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: ExtraJump set to 3.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for Player 3: 0 -> 1.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: MapPlayerCount set to 1.
+[Info   :LateJoinPlus] [Admin] CrouchRest for Player 3: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: CrouchRest set to 3.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 3: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Stamina set to 4.
+[Info   :LateJoinPlus] [Admin] Strength for Player 3: 0 -> 9; grab strength on the host 1.00 -> 2.80 (expected 2.80)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Strength set to 9.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 21 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 21: 0 -> 3; max health on the host 100.00 -> 160.00 (expected 160.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: done - Player 21: Health set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 21: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: done - Player 21: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Range for Player 21: 0 -> 2; grab range on the host 2.50 -> 4.50 (expected 4.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: done - Player 21: Range set to 2.
+[Info   :LateJoinPlus] [Admin] Strength for Player 21: 0 -> 4; grab strength on the host 1.00 -> 1.80 (expected 1.80)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: done - Player 21: Strength set to 4.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 21: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: done - Player 21: Stamina set to 5.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 5, TumbleWings 5, TumbleClimb 5, CrouchRest 5, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 21 (game id none, used [steamid]): Health 3, Stamina 5, Speed 3, Strength 4, Range 2, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 3' peaked at 38 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 21: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 5, TumbleWings 5, TumbleClimb 5, CrouchRest 5, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/7 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/7 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 8.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 3's map (14 messages).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id ok): Health 3, Stamina 4, Speed 1, Strength 9, Range 2, Throw 0, ExtraJump 3, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 3, DeathHeadBattery 0, MapPlayerCount 1.
+[Info   :LateJoinPlus] [Admin] Strength for Player 3: 9 -> 6 saved only; grab strength on the host 2.80 -> 2.20 (their character doesn't carry its upgrades: max health 100 with Health 3; their own game applies it from the next level).
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Strength set to 6. It fully applies from the next level: their character hadn't taken its upgrades yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 154 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/6 out of slot 3 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 9 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 9 (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 3 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 12 times in total)
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 13 messages (about 94 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 9 finished loading in 31.3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 9's map (35 messages).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 826 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 15 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 826 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 15 times in total)
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (2.1 m away, 1.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] Player 9 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Drone Indestructible/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 9 (game id ok): Health 4, Stamina 5, Speed 0, Strength 2, Range 2, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Speed for Player 9: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 9: done - Player 9: Speed set to 2.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Gun Shotgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 35 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 35' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 35 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 35 finished loading in 9.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 9 explored room(s) on Player 35's map (63 messages).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/6 in slot 1.
+[Info   :LateJoinPlus] Player 35 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 tried to put Item Health Pack Large/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 35' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 35 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 35: 0 -> 3; max health on the host 100.00 -> 160.00 (expected 160.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: Health set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 35: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Range for Player 35: 0 -> 4; grab range on the host 2.50 -> 6.50 (expected 6.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: Range set to 4.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 35: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: ExtraJump set to 5.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 35: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: Stamina set to 2.
+[Info   :LateJoinPlus] [Admin] Strength for Player 35: 0 -> 3; grab strength on the host 1.00 -> 1.60 (expected 1.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 35: done - Player 35: Strength set to 3.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/5 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 28 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 28' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 28 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/5 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/7 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/7 out of slot 3 (2.2 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 28 finished loading in 20.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 28's map (78 messages).
+[Info   :LateJoinPlus] Late joiner Player 22 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 22' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 28' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 22 (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 28 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 28 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 22 finished loading in 13.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 22's map (79 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 22' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 6 KB in 41 messages (about 167 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/6 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/6 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/6 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 36 connected (level Level - Arctic). Catching them up.
+[Info   :LateJoinPlus] Player 36 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 36 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 36' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 36 (has LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Player 36's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 36 holds no moderator key of ours.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 36 finished loading in 11.2 s (has LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 36' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 25 messages (about 144 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/6 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/7 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/7 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 22 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/14 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/14 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/14 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/14 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/14 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Drone Indestructible/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 3 when they died: Item Gun Shotgun(Clone) #950 1.8 m away, floor 0.00 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 3 when they died: Item Gun Shotgun(Clone) #950 2.2 m away, floor 0.02 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 3 when they died: Item Gun Shotgun(Clone) #950 2.6 m away, floor 0.00 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/16 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.1 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/6 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/7 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/7 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/7 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/7 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/16 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/16 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 28 tried to put Item Gun Shotgun/14 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/6 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Warning:Lobby Guard] [Lobby Guard] Suspicious: 'Player 36' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]) is flooding the lobby (604 messages per second; limit 500). (Not blocked: EnforceHeuristics is off.)
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Error  : Unity Log] IndexOutOfRangeException: index + length > size
+Stack trace:
+System.Array.Clear (System.Array array, System.Int32 index, System.Int32 length) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Strobotnik.Klattersynth.SpeechSynth.a (System.Single[] A_0) (at <2bd8ae90f6124fde8ca37f1c877cdb6d>:0)
+UnityEngine.AudioClip.InvokePCMReaderCallback_Internal (System.Single[] data) (at <710fc67c01d841a0976e0d8e26bd2180>:0)
+   (seen 7 times in total)
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 28 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/16 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 36's Item Gun Shotgun/10 was forced out of slot 1, as happens when someone dies (0.4 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36's Item Drone Indestructible/1 was forced out of slot 3, as happens when someone dies (0.5 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #897 0.0 m away, floor 0.02 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #842 0.6 m away, floor 0.63 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #897 0.2 m away, floor 0.00 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #842 1.9 m away, floor 2.15 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #897 0.2 m away, floor 0.00 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #842 6.4 m away, floor 0.12 m | state Idle owner 14002 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/16 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/10 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/16 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (1 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 11 s for everyone's results screen; the last to finish: You (2 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 5 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "GroundingPoseSyncRequestRPC" for viewID 969 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Arctic': OK | joins 6 (1 with LateJoinPlus), loaded 6 (avg 15.9 s, slowest 31.3 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 5 (38 rooms) | extraction: opened for joiner 2, already had it 2, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 6 | slow catch-up steps 6 (slowest 26 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 36's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 36' peaked at 604 messages/s (flood limit 500); most data from one player 34 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 66 s. Slowest step: rooms, 18.6 s from the first player to the last, Player 9.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 28 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 28: 0 -> 3; max health on the host 100.00 -> 160.00 (expected 160.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Health set to 3.
+[Info   :LateJoinPlus] [Admin] Range for Player 28: 0 -> 3; grab range on the host 2.50 -> 5.50 (expected 5.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Range set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 28: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Strength for Player 28: 0 -> 1; grab strength on the host 1.00 -> 1.20 (expected 1.20)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Strength set to 1.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 28: 0 -> 1.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Stamina set to 1.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 28: 1 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 28: done - Player 28: Stamina set to 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 28' peaked at 42 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Admin] You's CrouchRest went from 5 to 6: they used an upgrade.
+[Info   :LateJoinPlus] [Admin] You's Launch went from 5 to 6: they used an upgrade.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 103 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 28' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 103 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 28' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Late joiner Player 27 connected (truck). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 27' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] Sent the setup of 0 level piece(s) once to Player 27 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 27 finished loading in 5.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 27' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 160 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Lobby': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 5.0 s, slowest 5.0 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 28' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 27's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 16 s. Slowest step: rooms, 6.6 s from the first player to the last, Player 9.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/12 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 16 of Shotgun.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 7 of Tranq Gun.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of C.A.R.T..
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 12 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] Sent the setup of 14 level piece(s) once to Player 12 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 12 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 9 explored room(s) on Player 12's map (63 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 33 messages (about 156 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 12: 0 -> 3; max health on the host 100.00 -> 160.00 (expected 160.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Health set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 12: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: ExtraJump set to 4.
+[Info   :LateJoinPlus] [Admin] Range for Player 12: 0 -> 3; grab range on the host 2.50 -> 5.50 (expected 5.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Range set to 3.
+[Info   :LateJoinPlus] [Admin] Strength for Player 12: 0 -> 3; grab strength on the host 1.00 -> 1.60 (expected 1.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Strength set to 3.
+[Info   :LateJoinPlus] [Admin] Throw for Player 12: 0 -> 4; throw strength on the host 0.00 -> 1.20 (expected 1.20)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Throw set to 4.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 12: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Stamina set to 3.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 12: 3 -> 10.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Stamina set to 10.
+[Info   :LateJoinPlus] Late joiner Player 11 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 14 level piece(s) once to Player 11 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] Late joiner Player 11 finished loading in 13.3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 12 explored room(s) on Player 11's map (87 messages).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 37 messages (about 126 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Player 11 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 11 tried to put Item Drone Feather/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 33 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 33' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 14 level piece(s) once to Player 33 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 33 finished loading in 14.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 14 explored room(s) on Player 33's map (99 messages).
+[Info   :LateJoinPlus] [Admin] Health for Player 12: 3 -> 10; max health on the host 160.00 -> 300.00 (expected 300.00)
+[Info   :LateJoinPlus] [Admin] Speed for Player 12: 3 -> 10.
+[Info   :LateJoinPlus] [Admin] Strength for Player 12: 3 -> 10; grab strength on the host 1.60 -> 3.00 (expected 3.00)
+[Info   :LateJoinPlus] [Admin] Range for Player 12: 3 -> 10; grab range on the host 5.50 -> 12.50 (expected 12.50)
+[Info   :LateJoinPlus] [Admin] Throw for Player 12: 4 -> 10; throw strength on the host 1.20 -> 3.00 (expected 3.00)
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 4 -> 10.
+[Info   :LateJoinPlus] [Admin] Launch for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleWings for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] CrouchRest for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for Player 12: 0 -> 10.
+[Info   :LateJoinPlus] [Admin] Host upgradeall Player 12: done - Player 12: every upgrade set to 10.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 33' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 155 bytes each).
+[Info   :LateJoinPlus] [Admin] Health for Player 12: 10 -> 5; max health on the host 300.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Stamina for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Speed for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Strength for Player 12: 10 -> 5; grab strength on the host 3.00 -> 2.00 (expected 2.00)
+[Info   :LateJoinPlus] [Admin] Range for Player 12: 10 -> 5; grab range on the host 12.50 -> 7.50 (expected 7.50)
+[Info   :LateJoinPlus] [Admin] Throw for Player 12: 10 -> 5; throw strength on the host 3.00 -> 1.50 (expected 1.50)
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Launch for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleWings for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] CrouchRest for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for Player 12: 10 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgradeall Player 12: done - Player 12: every upgrade set to 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 11 (game id ok): Health 11, Stamina 5, Speed 0, Strength 5, Range 2, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 2, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Speed for Player 11: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 11: done - Player 11: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 11: 3 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 11: done - Player 11: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Speed for Player 11: 4 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 11: done - Player 11: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 33 (game id ok): Health 1, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 1, Launch 0, TumbleWings 0, TumbleClimb 3, CrouchRest 0, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 33: 1 -> 5; max health on the host 120.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 33: done - Player 33: Health set to 5.
+[Info   :LateJoinPlus] [Admin] Speed for Player 33: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 33: done - Player 33: Speed set to 5.
+[Info   :LateJoinPlus] [Admin] Range for Player 33: 0 -> 4; grab range on the host 2.50 -> 6.50 (expected 6.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 33: done - Player 33: Range set to 4.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 33: 2 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 33: done - Player 33: ExtraJump set to 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 5, Stamina 5, Speed 5, Strength 5, Range 5, Throw 5, ExtraJump 5, Launch 5, TumbleWings 5, TumbleClimb 5, CrouchRest 5, DeathHeadBattery 5, MapPlayerCount 5.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 271 but this PhotonView does not exist! Was remote PV. Remote called. By: #18 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 271 but this PhotonView does not exist! Was remote PV. Remote called. By: #18 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Late joiner Player 32 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 32' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 14 level piece(s) once to Player 32 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 32 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] Uncovered 14 explored room(s) on Player 32's map (99 messages).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] Player 33 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 33 tried to put Item Gun Shockwave/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #19' (player #19, Steam ID unknown), first 30 s: busiest second 4 KB in 29 messages (about 167 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/14 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Medium/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Medium/6 out of slot 3 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 11 tried to put Item Gun Shotgun/16 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 12: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Stamina set to 10.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/14 out of slot 2 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/14 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/14 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/14 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (1 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 4 (0 with LateJoinPlus), loaded 4 (avg 11.0 s, slowest 14.9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 4 (49 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 4 | slow catch-up steps 8 (slowest 51 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 47 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: valuables, 1 s from the first player to the last, Player 33.
+[Info   :LateJoinPlus] Timing: game memory 4444 MB of 16305 MB, 135 MB of it from mods and scripts; textures 1253 MB of 3935 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 6 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 6 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 6 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 33 messages (about 156 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "EyeMaterialOverrideRPC" for viewID 18010 but this PhotonView does not exist! Was remote PV. Owner called. By: #18 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 5 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Dead Forest': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.7 s, slowest 7.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 22 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 402 but this PhotonView does not exist! Was remote PV. Remote called. By: #20 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 402 but this PhotonView does not exist! Was remote PV. Remote called. By: #20 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Drone Feather/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 50 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 10 s. Slowest step: rooms, 3.5 s from the first player to the last, Player 33.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/12 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's slot 3 should hold an item from before, but there's no such item on this level.
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 7 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 7 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 7 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 1 explored room(s) on Player 7's map (6 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 7' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] Late joiner Player 29 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 29' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 29 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 7 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 7: 0 -> 7; max health on the host 100.00 -> 240.00 (expected 240.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: Health set to 7.
+[Info   :LateJoinPlus] [Admin] Speed for Player 7: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: Speed set to 6.
+[Info   :LateJoinPlus] [Admin] Strength for Player 7: 0 -> 7; grab strength on the host 1.00 -> 2.40 (expected 2.40)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: Strength set to 7.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 7: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: Stamina set to 6.
+[Info   :LateJoinPlus] Late joiner Player 29 finished loading in 14.6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 7: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: ExtraJump set to 5.
+[Info   :LateJoinPlus] [Admin] Range for Player 7: 0 -> 5; grab range on the host 2.50 -> 7.50 (expected 7.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 7: done - Player 7: Range set to 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Uncovered 3 explored room(s) on Player 29's map (19 messages).
+[Info   :LateJoinPlus] [Admin] Health for Player 29: 0 -> 7; max health on the host 100.00 -> 240.00 (expected 240.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Health set to 7.
+[Info   :LateJoinPlus] [Admin] Speed for Player 29: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Speed set to 3.
+[Info   :LateJoinPlus] Player 29 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Melee Baseball Bat/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 29: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: ExtraJump set to 6.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Drone Indestructible/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 29: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Stamina set to 2.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 29: 2 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Stamina set to 5.
+[Info   :LateJoinPlus] [Admin] Strength for Player 29: 0 -> 3; grab strength on the host 1.00 -> 1.60 (expected 1.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Strength set to 3.
+[Info   :LateJoinPlus] [Admin] Throw for Player 29: 0 -> 3; throw strength on the host 0.00 -> 0.90 (expected 0.90)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Throw set to 3.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 29' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 43 messages (about 113 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] Late joiner Player 18 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 18' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Cube of Knowledge ×3.
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 18 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 18' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 8 messages (about 73 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 18 finished loading in 59.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 9 explored room(s) on Player 18's map (64 messages).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/2 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Shotgun/16 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Death drop] Player 7 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 7 when they died: Rigidbody #652 1.9 m away, floor 1.03 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 7 when they died: Rigidbody #652 1.8 m away, floor 1.03 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 7 when they died: Rigidbody #652 1.8 m away, floor 1.03 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 17 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 17 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 17 finished loading in 8.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 17 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 17: 0 -> 5; max health on the host 100.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Stamina for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Speed for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Strength for Player 17: 0 -> 5; grab strength on the host 1.00 -> 2.00 (expected 2.00)
+[Info   :LateJoinPlus] [Admin] Range for Player 17: 0 -> 5; grab range on the host 2.50 -> 7.50 (expected 7.50)
+[Info   :LateJoinPlus] [Admin] Throw for Player 17: 0 -> 5; throw strength on the host 0.00 -> 1.50 (expected 1.50)
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Launch for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleWings for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] CrouchRest for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for Player 17: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgradeall Player 17: done - Player 17: every upgrade set to 5.
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 17's map (92 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 17' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 115 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/9 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/9 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] Late joiner Player 10 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 10 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 10 finished loading in 11.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 10's map (91 messages).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/9 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/9 out of slot 3 (2.2 m away, 2.1 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 151 bytes each).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 3, Range 0, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Range for Player 29: 0 -> 1; grab range on the host 2.50 -> 3.50 (expected 3.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 29: done - Player 29: Range set to 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 585 but this PhotonView does not exist! Was remote PV. Remote called. By: #25 'Player 10' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 585 but this PhotonView does not exist! Was remote PV. Remote called. By: #25 'Player 10' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 10: 0 -> 5; max health on the host 100.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Health set to 5.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 10: 0 -> 7.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Stamina set to 7.
+[Info   :LateJoinPlus] [Admin] Strength for Player 10: 0 -> 3; grab strength on the host 1.00 -> 1.60 (expected 1.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Strength set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for Player 10: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Range for Player 10: 0 -> 3; grab range on the host 2.50 -> 5.50 (expected 5.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Range set to 3.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 10: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: ExtraJump set to 5.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for Player 10: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: TumbleClimb set to 2.
+[Info   :LateJoinPlus] [Admin] Launch for Player 10: 1 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 10: done - Player 10: Launch set to 2.
+[Info   :LateJoinPlus] Late joiner Player 39 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 39' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 39 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 39 finished loading in 11.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 39's map (92 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 39' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 37 messages (about 145 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 4 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 4 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 4 finished loading in 8.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 26 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 26' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 4's map (91 messages).
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 26 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/9 in slot 3.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 26' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 9 messages (about 93 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/12 in slot 2.
+[Error  : Unity Log] RPC method 'RPC_RequestEquip(Int32, Int32)' not found on object with PhotonView 569. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 26 finished loading in 45.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/12 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 26's map (93 messages).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/9 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/9 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 2.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 3, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 3, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 3, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 3, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/9 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/9 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 34 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 34' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 34 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 34 finished loading in 8.3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/9 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 34's map (94 messages).
+[Info   :LateJoinPlus] Late joiner Player 37 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #30, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 37 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 34' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 161 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 37 finished loading in 13.4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 37's map (90 messages).
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of C.A.R.T..
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Tranq Gun.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 37' (player #30, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 147 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (1 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 10 (0 with LateJoinPlus), loaded 10 (avg 19.0 s, slowest 59.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 10 (104 rooms) | extraction: opened for joiner 6, already had it 1, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 10 | slow catch-up steps 20 (slowest 57 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 29' peaked at 75 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Admin] Host heal Player 10: done - Healed Player 10.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 34 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 34: 0 -> 5; max health on the host 100.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Health set to 5.
+[Info   :LateJoinPlus] [Admin] Speed for Player 34: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Speed set to 6.
+[Info   :LateJoinPlus] Late joiner Player 31 connected (shop). Catching them up.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 34: 0 -> 9.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Stamina set to 9.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 31' (player #31, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Strength for Player 34: 0 -> 2; grab strength on the host 1.00 -> 1.40 (expected 1.40)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Strength set to 2.
+[Info   :LateJoinPlus] [Admin] Throw for Player 34: 0 -> 2; throw strength on the host 0.00 -> 0.60 (expected 0.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Throw set to 2.
+[Info   :LateJoinPlus] [Admin] Range for Player 34: 0 -> 3; grab range on the host 2.50 -> 5.50 (expected 5.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: Range set to 3.
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 31 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 34: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 34: done - Player 34: ExtraJump set to 6.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 37 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 37: 0 -> 9; max health on the host 100.00 -> 280.00 (expected 280.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 37: done - Player 37: Health set to 9.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 37: 0 -> 11.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 37: done - Player 37: Stamina set to 11.
+[Info   :LateJoinPlus] [Admin] Strength for Player 37: 0 -> 2; grab strength on the host 1.00 -> 1.40 (expected 1.40)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 37: done - Player 37: Strength set to 2.
+[Info   :LateJoinPlus] [Admin] Throw for Player 37: 0 -> 2; throw strength on the host 0.00 -> 0.60 (expected 0.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 37: done - Player 37: Throw set to 2.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 37: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 37: done - Player 37: ExtraJump set to 3.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 31 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Late joiner Player 31 finished loading in 9.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Health for Player 31: 0 -> 8; max health on the host 100.00 -> 260.00 (expected 260.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Health set to 8.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 31: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Stamina set to 2.
+[Info   :LateJoinPlus] [Admin] Speed for Player 31: 0 -> 1.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Speed set to 1.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 31: 2 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Stamina set to 6.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 31: 6 -> 7.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Stamina set to 7.
+[Info   :LateJoinPlus] [Admin] Strength for Player 31: 0 -> 1; grab strength on the host 1.00 -> 1.20 (expected 1.20)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Strength set to 1.
+[Info   :LateJoinPlus] [Admin] Range for Player 31: 0 -> 3; grab range on the host 2.50 -> 5.50 (expected 5.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: Range set to 3.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 31: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 31: done - Player 31: ExtraJump set to 4.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 3, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 3, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 34 (game id ok): Health 5, Stamina 9, Speed 6, Strength 2, Range 3, Throw 2, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 37 (game id ok): Health 9, Stamina 11, Speed 0, Strength 2, Range 0, Throw 2, ExtraJump 3, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 31 (game id ok): Health 8, Stamina 7, Speed 1, Strength 1, Range 3, Throw 0, ExtraJump 4, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 31' (player #31, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 9.8 s, slowest 9.8 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 22 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 34' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 31's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 37 put Item Melee Sword/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 29 put Item Gun Shotgun/12 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 29 put Item Gun Stun/1 in slot 2.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 735 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 34' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 735 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 34' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] Player 37 put Item Grenade Explosive/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 2.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 759 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 29' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 759 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 29' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] Player 37 put Item Mine Shockwave/1 in slot 3.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 737 but this PhotonView does not exist! Was remote PV. Remote called. By: #31 'Player 31' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 737 but this PhotonView does not exist! Was remote PV. Remote called. By: #31 'Player 31' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 31's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 34' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shockwave/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 10 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 10 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 10 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 1 explored room(s) on Player 10's map (7 messages).
+[Info   :LateJoinPlus] Late joiner Player 30 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 30' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 30 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 30 finished loading in 11.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 30's map (14 messages).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 4, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 1, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 30 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Admin] Health for Player 30: 0 -> 4; max health on the host 100.00 -> 180.00 (expected 180.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: Health set to 4.
+[Info   :LateJoinPlus] [Admin] Speed for Player 30: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: Speed set to 5.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 30: 0 -> 8.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: Stamina set to 8.
+[Info   :LateJoinPlus] [Admin] Strength for Player 30: 0 -> 2; grab strength on the host 1.00 -> 1.40 (expected 1.40)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: Strength set to 2.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 30: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: ExtraJump set to 3.
+[Info   :LateJoinPlus] [Admin] TumbleWings for Player 30: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 30: done - Player 30: TumbleWings set to 3.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 30' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 136 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 3 (1.5 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Player 30 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 898 but this PhotonView does not exist! Was remote PV. Remote called. By: #33 'Player 30' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 898 but this PhotonView does not exist! Was remote PV. Remote called. By: #33 'Player 30' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 9 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #34, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 9 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Shotgun/12 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 9 (game id ok): Health 6, Stamina 8, Speed 3, Strength 3, Range 2, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 1, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] Late joiner Player 9 finished loading in 26.6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 4, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 1, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Late joiner Player 14 connected (level Level - Manor). Catching them up.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 30 (game id ok): Health 4, Stamina 8, Speed 5, Strength 3, Range 0, Throw 0, ExtraJump 3, Launch 0, TumbleWings 3, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #35, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 9's map (55 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #34, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 15 messages (about 141 bytes each).
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 14 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 14 finished loading in 10.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 14's map (57 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #35, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 159 bytes each).
+[Info   :LateJoinPlus] Player 14 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 29 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 29' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 29 (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 29 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 29 finished loading in 9.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 9 explored room(s) on Player 29's map (63 messages).
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 29 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shockwave/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 29' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 37 messages (about 147 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Mine Stun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Mine Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shockwave/1 out of slot 2 (1.1 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Mine Stun/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Grenade Explosive/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Grenade Explosive/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 14 tried to put Item Grenade Explosive/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 3 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shockwave/1 out of slot 2 (1.6 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 27 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 27' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 27 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 27 finished loading in 13.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 27's map (77 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 27' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 9 (game id ok): Health 6, Stamina 8, Speed 3, Strength 3, Range 2, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 1, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 4, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 27 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 27: 0 -> 4; max health on the host 100.00 -> 180.00 (expected 180.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Health set to 4.
+[Info   :LateJoinPlus] [Admin] Speed for Player 27: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 27: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Stamina set to 6.
+[Info   :LateJoinPlus] [Admin] Range for Player 27: 0 -> 2; grab range on the host 2.50 -> 4.50 (expected 4.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Range set to 2.
+[Info   :LateJoinPlus] [Admin] Strength for Player 27: 0 -> 3; grab strength on the host 1.00 -> 1.60 (expected 1.60)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Strength set to 3.
+[Info   :LateJoinPlus] [Admin] Throw for Player 27: 0 -> 4; throw strength on the host 0.00 -> 1.20 (expected 1.20)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 27: done - Player 27: Throw set to 4.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 4, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 1, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 30 (game id ok): Health 4, Stamina 8, Speed 5, Strength 3, Range 0, Throw 0, ExtraJump 3, Launch 0, TumbleWings 3, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 9 (game id ok): Health 6, Stamina 8, Speed 3, Strength 3, Range 2, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 1, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shockwave/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 25 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 25' (player #38, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 25 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 25 finished loading in 12.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 25's map (76 messages).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 3 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 2.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 25' (player #38, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 3.
+[Info   :LateJoinPlus] Player 25 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Gun Stun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Gun Stun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 9: done - Revived Player 9.
+[Info   :LateJoinPlus] [Admin] Host heal Player 9: done - Healed Player 9.
+[Info   :LateJoinPlus] [Admin] Host heal Player 10: done - Healed Player 10.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 3 (2.1 m away, 2.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] Player 27 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 27 tried to put Item Melee Sword/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 19 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 19' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 19 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 19 finished loading in 9.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 19's map (112 messages).
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 10 when they died: Item Gun Shockwave(Clone) #895 1.6 m away, floor 0.07 m | state Idle owner 1373 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item held by Player 10 when they died is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host revive Player 10: done - Revived Player 10.
+[Info   :LateJoinPlus] [Admin] Host revive Player 9: done - Revived Player 9.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 19' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 34 messages (about 153 bytes each).
+[Info   :LateJoinPlus] [Admin] Host revive Player 10: done - Revived Player 10.
+[Info   :LateJoinPlus] [Admin] Host heal Player 10: done - Healed Player 10.
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host truck Player 10: done - Sent Player 10 to the truck.
+[Info   :LateJoinPlus] [Admin] Host revive Player 10: done - Revived Player 10.
+[Info   :LateJoinPlus] [Admin] Host heal Player 10: done - Healed Player 10.
+[Info   :LateJoinPlus] [Admin] Host heal Player 10: done - Healed Player 10.
+[Info   :LateJoinPlus] [Admin] Host heal Player 9: done - Healed Player 9.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 3 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 3.
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Gun Stun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 4, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 27 (game id ok): Health 4, Stamina 6, Speed 4, Strength 3, Range 2, Throw 4, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 25 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 25: 0 -> 5; max health on the host 100.00 -> 200.00 (expected 200.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 25: done - Player 25: Health set to 5.
+[Info   :LateJoinPlus] [Admin] Speed for Player 25: 0 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 25: done - Player 25: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 25: 0 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 25: done - Player 25: Stamina set to 5.
+[Info   :LateJoinPlus] [Admin] Strength for Player 25: 0 -> 1; grab strength on the host 1.00 -> 1.20 (expected 1.20)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 25: done - Player 25: Strength set to 1.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 25: 0 -> 7.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 25: done - Player 25: ExtraJump set to 7.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 19 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 19: 0 -> 9.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: ExtraJump set to 9.
+[Info   :LateJoinPlus] [Admin] Health for Player 19: 0 -> 6; max health on the host 100.00 -> 220.00 (expected 220.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Health set to 6.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 19: 0 -> 7.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Stamina set to 7.
+[Info   :LateJoinPlus] [Admin] Speed for Player 19: 0 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Range for Player 19: 0 -> 4; grab range on the host 2.50 -> 6.50 (expected 6.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Range set to 4.
+[Info   :LateJoinPlus] [Admin] Strength for Player 19: 0 -> 5; grab strength on the host 1.00 -> 2.00 (expected 2.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Strength set to 5.
+[Info   :LateJoinPlus] [Admin] Throw for Player 19: 0 -> 5; throw strength on the host 0.00 -> 1.50 (expected 1.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 19: done - Player 19: Throw set to 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 29, Stamina 5, Speed 2, Strength 16, Range 5, Throw 5, ExtraJump 5, Launch 6, TumbleWings 5, TumbleClimb 5, CrouchRest 6, DeathHeadBattery 5, MapPlayerCount 5.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 10 (game id ok): Health 5, Stamina 7, Speed 3, Strength 3, Range 4, Throw 0, ExtraJump 5, Launch 2, TumbleWings 0, TumbleClimb 2, CrouchRest 1, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 30 (game id ok): Health 4, Stamina 8, Speed 5, Strength 3, Range 0, Throw 0, ExtraJump 3, Launch 0, TumbleWings 3, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 9 (game id ok): Health 6, Stamina 8, Speed 3, Strength 3, Range 2, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 1, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 29 (game id ok): Health 7, Stamina 5, Speed 3, Strength 4, Range 1, Throw 3, ExtraJump 6, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 27 (game id ok): Health 4, Stamina 6, Speed 4, Strength 3, Range 2, Throw 4, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 25 (game id ok): Health 5, Stamina 5, Speed 4, Strength 1, Range 0, Throw 0, ExtraJump 7, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 24 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 24' (player #40, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 24 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 13 connected (level Level - Manor). Catching them up.
+[Warning:LateJoinPlus] Your lobby is full: 10 players, and LJ+ menu > Max Players is 10. Full lobbies don't show in the server list and refuse new players. Raise Max Players (up to 20) to let more in.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #41, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Late joiner Player 24 finished loading in 16.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Sent the setup of 16 level piece(s) once to Player 13 (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 17 explored room(s) on Player 24's map (119 messages).
+[Info   :LateJoinPlus] Late joiner Player 13 finished loading in 10.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 30 tried to put Item Gun Stun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 24' (player #40, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 20 messages (about 113 bytes each).
+[Info   :LateJoinPlus] Uncovered 17 explored room(s) on Player 13's map (121 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 13' (player #41, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 158 bytes each).
+[Info   :LateJoinPlus] [Slots] You put Item Cart Small/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Cart Small/11 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Player 24 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Drone Feather/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 tried to put Item Grenade Explosive/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host truck Player 13: done - Sent Player 13 to the truck.
+[Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[Info   :LateJoinPlus] [Admin] Host heal Player 13: done - Healed Player 13.
+[Info   :LateJoinPlus] [Admin] Host truck Player 13: done - Sent Player 13 to the truck.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Gun Stun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Player 9 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Gun Shotgun/12 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/15 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/15 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 10 player(s) (1 on the results screen, 0 loading, 9 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 10 player(s) (0 on the results screen, 0 loading, 10 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 10 (0 with LateJoinPlus), loaded 10 (avg 12.7 s, slowest 26.6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 10 (100 rooms) | extraction: opened for joiner 9, already had it 1, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 10 | slow catch-up steps 21 (slowest 64 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 10 player(s) (0 on the results screen, 9 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 30' peaked at 47 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 27's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
