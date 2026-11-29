@@ -1,0 +1,705 @@
+LateJoinPlus bug report 20261129-135500-7a0b96
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Shop Harbor"
+players: 8
+language: "en-US"
+test: false
+
+Mods (8):
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "MonsterHealthBars" | "RuboMods.MonsterHealthBars" | "1.0.0"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.6.2"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "Admin Menu Button Position Fix" | "ricketywrecked.repo.adminmenubuttonfix" | "1.5.4"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "SaveKeeper" | "zichen.savekeeper" | "1.4.0"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 10  (10.0.19045) 64bit
+CPU: AMD Ryzen 7 1700 Eight-Core Processor  (16 threads)
+Memory: 16318 MB
+Graphics: NVIDIA GeForce GTX 1060 6GB (6029 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 4744 ms
+Most memory this game: 4747 MB
+Most texture memory this game: 531 MB
+BepInEx: [ip]
+Patchers: 0.com.github.MonoDetour.BepInEx.5, BepInExFasterLoadAssetBundles, FixPluginTypesSerialization, LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (13):
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), RuboMods.MonsterHealthBars (prefix), RuboMods.MonsterHealthBars (postfix)
+  MenuAPI.CreateREPOButton: ricketywrecked.repo.adminmenubuttonfix (prefix), zichen.savekeeper.patch (postfix)
+  MenuPageEsc.Start: ricketywrecked.repo.adminmenubuttonfix (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnConnectedToMaster: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (postfix)
+  NetworkConnect.OnJoinedRoom: zichen.savekeeper.patch (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.PlayerDeathRPC: ricketywrecked.repo.latejoinplus (postfix), zichen.savekeeper.patch (postfix)
+  PlayerAvatar.Revive: zichen.savekeeper.patch (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (prefix), zichen.savekeeper.patch (postfix)
+  RunManager.RestartScene: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (prefix), zichen.savekeeper.patch (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.LoadGame: Vippy.SharedUpgradesPlus (postfix), zichen.savekeeper.patch (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 10):
+  21:33:55 an error from Unity Log
+  22:01:06 Level 'Level - Lobby Menu'
+  22:01:19 Level built in 13 s. Slowest step: rooms, 4.5 s from the first player to the last, Player 4.
+  22:08:51 Level 'Level - Wizard'
+  22:11:10 Level 'Level - Shop Dead Forest'
+  22:19:46 Level 'Level - Desert'
+  22:28:49 Level 'Level - Wizard'
+  22:41:18 Level 'Level - Museum'
+  22:41:27 Level built in 8 s. Slowest step: rooms, 4 s from the first player to the last, Player 57.
+  22:45:15 Level built in 8 s. Slowest step: rooms, 2.5 s from the first player to the last, Player 57.
+(end of settings)
+[Warning:Admin Menu Button Position Fix] RepoAdminMenu isn't installed, so there's no Admin Menu button.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 3337 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1591 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 4744 ms, 5 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1487 MB of 16318 MB, 60 MB of it from mods and scripts; textures 88 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 35 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.4 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:SaveKeeper] 放行手动删除存档: REPO_SAVE_2026_11_29_16_54_46
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=True, typing=True).
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] [2026-11-29T12:35:30] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] JP KR VC!'; as typed: 'JP KR VC!'.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 3 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 65' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 8 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 38 messages (about 109 bytes each).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 65' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 103 bytes each).
+[Warning: Unity Log] [2026-11-29T12:52:16] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #12 of player 2 not found when trying to remove
+   (seen 5 times in total)
+[Info   :LateJoinPlus] Player 17 is running a compatible late-join mod (2.9.0).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Timing: game memory 2071 MB of 16318 MB, 65 MB of it from mods and scripts; textures 127 MB of 6029 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 65' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #4' (player #4, Steam ID unknown), first 30 s: busiest second 0 KB in 5 messages (about 65 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 65' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 94 bytes each).
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 16 times in total)
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 20' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 38 messages (about 104 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 57' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 100 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 42' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 46' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 57' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 97 bytes each).
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Lobby Menu': OK | joins 0 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 5 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 42' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 91 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 37 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 46' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 111 bytes each).
+[Info   :LateJoinPlus] [Run] Level built in 13 s. Slowest step: rooms, 4.5 s from the first player to the last, Player 4.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 98 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 98 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Late joiner Player 60 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 60' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning:LateJoinPlus] Your lobby is full: 7 players, and LJ+ menu > Player 52 Players is 7. Full lobbies don't show in the server list and refuse new players. Raise Player 52 Players (up to 20) to let more in.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Sent the setup of 6 level Player 34(s) once to Player 60 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 42 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 57 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 60 finished loading in 7.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 60's map (44 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 60' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 36 messages (about 161 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 46 died; the host shows them holding 0 item(s).
+[Warning:SaveKeeper] 检测到单人死亡，已临时阻止存档覆盖。
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 60 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Timing: game memory 2601 MB of 16318 MB, 85 MB of it from mods and scripts; textures 369 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.8 s, slowest 7.8 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (6 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 26 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 20' peaked at 62 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 3220 MB of 16318 MB, 86 MB of it from mods and scripts; textures 459 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] [Menu] Volume for Player 46 set to 150%.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 163 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 163 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 163 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 42' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 163 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 57' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 163 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 46' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Late joiner Player 63 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 63' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level Player 34(s) once to Player 63 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 63 finished loading in 8.5 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 63' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 31 messages (about 129 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Dead Forest': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 8.5 s, slowest 8.5 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 24 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 63's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 42' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 63 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 183 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 63' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 183 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 63' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 182 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 182 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 20' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 63's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 63's Item Gun Stun/1 is back in slot 1 (the game restoring slots).
+[Warning:Lobby Guard] [Lobby Guard] You banned 'Player 63' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Timing: game memory 2708 MB of 16318 MB, 103 MB of it from mods and scripts; textures 430 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 63's Item Gun Stun/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Stun/1 out of slot 1 (1.6 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Stun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Stun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Desert': OK | joins 0 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 5 | Lobby Guard: blocked 0, banned 1, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 42' peaked at 85 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 46' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 42' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 454 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 57' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 454 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 57' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Stun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 8 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level Player 34(s) once to Player 8 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 8 finished loading in 8.4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 8's map (42 messages).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 30 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 30' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level Player 34(s) once to Player 30 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 30 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 30's map (43 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 160 bytes each).
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+   (seen 3 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 30' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.5 m away, -0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.7 m away, -0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (0.4 m away, -0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (0.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 8.2 s, slowest 8.4 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (12 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 2 | slow catch-up steps 2 (slowest 34 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 46' peaked at 55 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: game memory 3236 MB of 16318 MB, 109 MB of it from mods and scripts; textures 508 MB of 6029 MB video memory.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #07 'Player 4'
+   (seen 21 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 42'
+   (seen 21 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #14 'Player 30'
+   (seen 21 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #10 'Player 46'
+   (seen 21 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #06 'Player 20'
+   (seen 21 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1231 but this PhotonView does not exist! View was/is ours. Remote called. By: #08 'Player 57'
+   (seen 21 times in total)
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 14010 but this PhotonView does not exist! Was remote PV. Owner called. By: #14 'Player 30' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 51 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Stun/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.9 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 57's Item Gun Stun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 42's Item Grenade Stun/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 5 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Stun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Grenade Explosive/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (0.5 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 was forced out of slot 1, as happens when someone dies (1.3 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Tranq(Clone) #581 0.0 m away, floor 0.07 m | state Idle owner 1280 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Tranq(Clone) #581 0.8 m away, floor 0.16 m | state Idle owner 1280 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Tranq(Clone) #581 1.7 m away, floor 0.08 m | state Idle owner 1280 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 3 (1.9 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (0.8 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.8 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host truck Player 4: done - Sent Player 4 to the truck.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Tranq/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 57 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Shockwave/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 51 connected (level Level - Museum). Catching them up.
+[Info   :LateJoinPlus] Player 51 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 51 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 51' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Late joiner Player 31 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 31' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 57 took Item Gun Stun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Sent the setup of 9 level Player 34(s) once to Player 51 (has LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Sent the setup of 9 level Player 34(s) once to Player 31 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Stun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Player 51's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 51 holds no moderator key of ours.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Stun/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 31 finished loading in 11.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 51 finished loading in 12.0 s (has LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Stun/1 in slot 2.
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 31's map (57 messages).
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Stun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 30 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] Player 31 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 31 tried to put Item Grenade Explosive/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 51' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 164 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 31' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 146 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 56 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 56' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level Player 34(s) once to Player 56 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 56 finished loading in 8.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 56's map (55 messages).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 30 took Item Gun Stun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 30 put Item Gun Stun/1 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 56' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.2 m away, -0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Tranq/1 out of slot 2 (5.3 m away, 4.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 30 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 51 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 42 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 42's Item Gun Shockwave/1 was forced out of slot 1, as happens when someone dies (3.0 m away, 2.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #578 0.0 m away, floor 0.07 m | state Idle owner 9073 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #578 0.8 m away, floor 1.76 m | state Idle owner 9073 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] Player 31 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 30 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 30's Item Gun Stun/1 was forced out of slot 1, as happens when someone dies (1.5 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 30's Item Gun Tranq/1 was forced out of slot 2, as happens when someone dies (1.6 m away, -1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Stun(Clone) #580 0.0 m away, floor 0.03 m | state Idle owner 14024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Tranq(Clone) #581 0.1 m away, floor 0.09 m | state Idle owner 14024 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Stun(Clone) #580 0.2 m away, floor 0.02 m | state Idle owner 14024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] Late joiner Player 29 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 29' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level Player 34(s) once to Player 29 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 51 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 51 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 29 finished loading in 13.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 51 took Item Gun Revolver/1 out of slot 1 (2.4 m away, 0.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 51 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] Uncovered 10 explored room(s) on Player 29's map (70 messages).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Grenade Stun/1 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 29' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Grenade Stun/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Grenade Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 51 took Item Gun Revolver/1 out of slot 1 (1.0 m away, -0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Grenade Stun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 51 put Item Grenade Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 30 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Grenade Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (4 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 0 loading, 9 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 4 (1 with LateJoinPlus), loaded 4 (avg 11.0 s, slowest 13.1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 3 (26 rooms) | extraction: opened for joiner 4, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 4 | slow catch-up steps 8 (slowest 55 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 8 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 31's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 51's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 51' peaked at 66 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 8 s. Slowest step: rooms, 4 s from the first player to the last, Player 57.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: done - Knocked Player 4 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 4: not done - Player 4 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host sendto Player 4: done - Moved Player 4 to You.
+[Info   :LateJoinPlus] [Admin] Host sendto Player 4: done - Moved Player 4 to You.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 0 loading, 8 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 31's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 51's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 51' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 4's Item Grenade Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 51's Item Grenade Stun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 2.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 673 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 42' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 673 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 42' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Grenade Explosive/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 31's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 51's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 42' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 8 s. Slowest step: rooms, 2.5 s from the first player to the last, Player 57.
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 51's Item Grenade Stun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shockwave/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 56 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Stun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 51 put Item Grenade Explosive/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 6 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 37 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 14 level Player 34(s) once to Player 37 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 37 finished loading in 8.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 37's map (54 messages).
+[Info   :LateJoinPlus] [Slots] Player 51 took Item Grenade Explosive/1 out of slot 2 (1.2 m away, 0.6 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 37' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 35 messages (about 145 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 42 took Item Gun Stun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 42 put Item Gun Stun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 42 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 51 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 42's Item Gun Stun/1 was forced out of slot 1, as happens when someone dies (4.6 m away, 4.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 51's Item Grenade Stun/1 was forced out of slot 1, as happens when someone dies (4.2 m away, 4.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 44 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 44' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 14 level Player 34(s) once to Player 44 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 44 finished loading in 12.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 15 explored room(s) on Player 44's map (107 messages).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 44' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 155 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (6 on the results screen, 0 loading, 2 ready); the players panel is up.
+=== Previous game session ===
+[18:02:47.402] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[18:02:47.403] [Warning:HarmonyX] AccessTools.Method: type is null
+[18:02:48.677] [Error  :Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[18:02:49.670] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[18:02:49.689] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[18:02:49.690] [Info   :LateJoinPlus] Timing: start-up took 2922 ms.
+[18:02:49.691] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[18:02:49.692] [Info   :LateJoinPlus] Timing: late patches took 1440 ms.
+[18:02:49.747] [Warning:Unity Log] Unable to load font face for [] font asset.
+[18:02:50.298] [Info   :LateJoinPlus] Timing: slowest frame so far 3942 ms, 4 s after start.
+[18:02:50.300] [Info   :LateJoinPlus] Timing: game memory 1517 MB of 16318 MB, 98 MB of it from mods and scripts; textures 88 MB of 6029 MB video memory.
+[18:02:50.301] [Info   :LateJoinPlus] Timing: Chinese font set-up took 20 ms and 1 MB.
+[18:02:50.302] [Info   :LateJoinPlus] Timing: the 3-second font scan took 2.6 ms (13 fonts).
+[18:03:00.945] [Info   :Unity Log] leaving photon
+[18:03:00.950] [Info   :Unity Log] Leave to Main Menu
