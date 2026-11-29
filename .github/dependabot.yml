@@ -1,0 +1,16 @@
+# Dependabot for the reports bot. Its scripts only use Node's built-ins, so the workflow actions
+# (checkout, github-script) are the only dependencies: one grouped PR a week.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    labels: ["dependencies"]
