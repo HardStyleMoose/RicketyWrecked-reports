@@ -1,0 +1,964 @@
+LateJoinPlus bug report 20261130-211322-541a72
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Arctic"
+players: 3
+language: "en-US"
+test: false
+
+Mods (16):
+- "DisableClientsideTimeout" | "DisableClientsideTimeout" | "1.1.0"
+- "NoItemSpawnLimit" | "HeroHanex.NoItemSpawnLimit" | "1.0.9"
+- "ReviveHeadInTruckOrExtractionPoint" | "Hypn.ReviveHeadInTruckOrExtractionPoint" | "1.2.0"
+- "More Shop Items" | "Jettcodey.MoreShopItems" | "4.3.2"
+- "MyDaMorePlayers" | "MyDaTeam.MyDaMorePlayers" | "1.0.0"
+- "ReturnToLobby" | "OrigamiCoder.ReturnToLobby" | "1.0.6"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "loaforcsSoundAPI" | "me.loaforc.soundapi" | "2.0.13"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "NM_Core_REPO" | "nightmare.repo.core" | "2.10.1"
+- "NM_Upgrade_Share_REPO" | "nightmare.repo.upgradeshare" | "0.6.0"
+- "Admin Menu Button Position Fix" | "ricketywrecked.repo.adminmenubuttonfix" | "1.5.4"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "GameTools" | "zichen.gametools" | "1.1.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: AMD Ryzen 5 7600 6-Core Processor  (12 threads)
+Memory: 31849 MB
+Graphics: AMD Radeon RX 9060 XT (16191 MB, Direct3D11)
+Screen: 3840x2160
+Slowest frame this game: 1588 ms
+Most memory this game: 4323 MB
+Most texture memory this game: 505 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (36):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  GameManager.Awake: MyDaTeam.MyDaMorePlayers (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  ItemBattery.Update: zichen.gametools (prefix), zichen.gametools (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  LevelGenerator.GenerateDone: HeroHanex.NoItemSpawnLimit (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuAPI.CreateREPOButton: ricketywrecked.repo.adminmenubuttonfix (prefix), zichen.gametools (postfix)
+  MenuPageEsc.Start: ricketywrecked.repo.adminmenubuttonfix (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuPageServerList.CreateServerElement: nightmare.repo.core.serverlist (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnConnectedToMaster: nightmare.repo.core.lobby (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObjectImpactDetector.Break: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), zichen.gametools (postfix)
+  PlayerAvatar.Update: ricketywrecked.repo.fixes (prefix), zichen.gametools (postfix)
+  PlayerDeathHead.Update: Hypn.ReviveHeadInTruckOrExtractionPoint (postfix), zichen.gametools (postfix)
+  PlayerHealth.Hurt: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerHealth.Update: zichen.gametools (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (finalizer)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TruckPopulateItemVolumes: HeroHanex.NoItemSpawnLimit (prefix), Jettcodey.MoreShopItems (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (postfix)
+  PunManager.UpgradeDeathHeadBattery: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradeMapPlayerCount: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerCrouchRest: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerEnergy: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerExtraJump: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabRange: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerHealth: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerSprintSpeed: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerThrowStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleClimb: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleLaunch: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleWings: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  RunManager.Awake: Jettcodey.MoreShopItems (postfix), REPOLib (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), nightmare.repo.upgradeshare (postfix)
+  WorldSpaceUIPlayerName.Update: nightmare.repo.core.playernames (prefix), nightmare.repo.core.playernames (postfix), ricketywrecked.repo.latejoinplus (postfix)
+Timeline (last 14):
+  21:10:24 Level 'Level - Lobby Menu'
+  21:10:52 Level built in 27 s. Slowest step: rooms, 15,1 s from the first player to the last, Player 290.
+  21:19:01 Level 'Level - Wizard'
+  21:19:17 Level built in 16 s. Slowest step: rooms, 8,5 s from the first player to the last, Player 290.
+  21:23:35 Level built in 12 s. Slowest step: rooms, 6 s from the first player to the last, Player 290.
+  21:32:23 Level 'Level - Arctic'
+  21:34:48 Level 'Level - Shop Wasteland'
+  21:35:35 Level built in 10 s. Slowest step: rooms, 5 s from the first player to the last, Player 290.
+  21:58:56 Level 'Level - Shop Dead Forest'
+  22:00:05 Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Wher…
+  22:00:11 Level building moved again. Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), Player …
+  22:00:56 Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Wher…
+  22:01:07 Level building moved again. Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), You 28%…
+  22:01:52 Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Wher…
+(end of settings)
+[Warning:me.loaforc.soundapi] Native backend is not yet supported for unity version: 6000.3.28f1
+[Warning:me.loaforc.soundapi] Native backend failed, falling back to default harmony backend!
+[Warning:Admin Menu Button Position Fix] RepoAdminMenu isn't installed, so there's no Admin Menu button.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 61 patches applied, 0 failed.
+[Warning:soundpack.gtstore] 1 warning(s) while loading 'C:\Users\[user]\AppData\Roaming\Thunderstore Mod Manager\DataFolder\Player 325\profiles\Default\BepInEx\plugins\Green_GB-70s_Store_music\70sSupermarket\sound_pack.json': 
+[Warning:soundpack.gtstore] WARN: 'version' should not be empty, defaulting to '1.0.0' (needed by MetadataSpoofing config)
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1182 ms.
+[Info   :LateJoinPlus] Something asked for a player limit of 8; using LJ+ menu > Max Players (10) instead.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 513 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[Info   :LateJoinPlus] Timing: slowest frame so far 1588 ms, 2 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1654 MB of 31849 MB, 72 MB of it from mods and scripts; textures 89 MB of 16191 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 14 ms and 0 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1,1 ms (16 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-11-30T19:58:30] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Microfoon (CORSAIR HS80 RGB USB Gaming Headset)
+[Info   :LateJoinPlus] Timing: game memory 2193 MB of 31849 MB, 72 MB of it from mods and scripts; textures 119 MB of 16191 MB video memory.
+[Info   :LateJoinPlus] Server name on the list: '[NM] [UPGRADE SHARE] [LATEJOINPLUS] 20+MIC 420CHIL'; as typed: '20+mic 420chil'.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 239' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 185' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 25' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 239' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 99 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 185' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 127 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 290' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 25' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 106 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 318' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 335' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 290' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 93 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 82' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 318' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 96 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 335' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 100 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 82' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 32 messages (about 84 bytes each).
+[Warning: Unity Log] [2026-11-30T20:01:45] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #1 of player 7 not found when trying to remove
+   (seen 6 times in total)
+[Info   :LateJoinPlus] Player 207 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 207 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :LateJoinPlus] [Admin] Player 207's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 207 holds no moderator key of ours.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 207' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 207' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 31 messages (about 110 bytes each).
+[Info   :LateJoinPlus] Player 156 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 156 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 156' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Player 156's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 156 holds no moderator key of ours.
+[Info   :LateJoinPlus] Player 70 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 70 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 70' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Player 70's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 70 holds no moderator key of ours.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (9 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 0 loading, 9 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Lobby Menu': OK | joins 0 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 8 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 70's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 156's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 239' peaked at 39 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 156' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 104 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 70' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 94 bytes each).
+[Info   :LateJoinPlus] [Run] Level built in 27 s. Slowest step: rooms, 15,1 s from the first player to the last, Player 290.
+[Info   :LateJoinPlus] Late joiner Player 118 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 118' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 118 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 118 finished loading in 11,0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 118's map (54 messages).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 118' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Timing: game memory 2705 MB of 31849 MB, 106 MB of it from mods and scripts; textures 311 MB of 16191 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (7 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 0 loading, 8 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 11,0 s, slowest 11,0 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (7 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 239' peaked at 53 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 16 s. Slowest step: rooms, 8,5 s from the first player to the last, Player 290.
+[Info   :LateJoinPlus] Timing: game memory 3317 MB of 31849 MB, 116 MB of it from mods and scripts; textures 458 MB of 16191 MB video memory.
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 118 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 118 when they died: Item Vehicle Semiscooter Small(Clone) #186 0,2 m away, floor 0,28 m | state - | held by nobody | kinematic False collisions True colliders on 13/13 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 118 when they died: Item Vehicle Semiscooter Small(Clone) #186 0,2 m away, floor 0,28 m | state - | held by nobody | kinematic False collisions True colliders on 13/13 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 118 when they died: Item Vehicle Semiscooter Small(Clone) #186 2,2 m away, floor 0,05 m | state - | held by nobody | kinematic False collisions True colliders on 13/13 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 118 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #228 3,1 m away, floor 0,01 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #228 2,5 m away, floor 0,04 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #228 3,0 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 118 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 118 when they died: Player Tumble(Clone) #1061 2,0 m away, floor 0,96 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 118 when they died: Player Tumble(Clone) #1061 2,7 m away, floor 0,39 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 290 when they died: Item Cart Laser(Clone) #267 1,1 m away, floor 0,11 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 290 when they died: Item Cart Laser(Clone) #267 1,1 m away, floor 0,15 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 118 when they died: Player Tumble(Clone) #1061 5,1 m away, floor 0,25 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 290 when they died: Item Cart Laser(Clone) #267 1,2 m away, floor 0,58 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 0 loading, 8 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 118' peaked at 52 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 3024 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 185' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 6024 but this PhotonView does not exist! Was remote PV. Owner called. By: #06 'Player 318' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 82' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: rooms, 6 s from the first player to the last, Player 290.
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Rigidbody #418 4,8 m away, floor Player 324 below | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Rigidbody #418 4,8 m away, floor Player 324 below | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Rigidbody #418 6,6 m away, floor 0,10 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] Late joiner Player 218 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 218' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 218 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 218 finished loading in 7,6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 218's map (51 messages).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 218' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 150 bytes each).
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools: moved You's head off the cart to the floor beside it before reviving (1 so far).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+[Warning:Lobby Guard] [Lobby Guard] You banned 'Player 218' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Arctic': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7,6 s, slowest 7,6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (7 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 1, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 239' peaked at 54 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 234 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 234' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 234 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 234 finished loading in 7,6 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #14' (player #14, Steam ID unknown), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Wasteland': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7,6 s, slowest 7,6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 21 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 318' peaked at 42 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 656 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 239' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 656 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 239' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Cart Small/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 659 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 25' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 659 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 25' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 239' peaked at 53 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 10 s. Slowest step: rooms, 5 s from the first player to the last, Player 290.
+[Info   :LateJoinPlus] [Slots] Player 318's Item Cart Small/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 318's Item Gun Handgun/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Cart Small/1 out of slot 1 (2.2 m away, 2.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,7 m away, floor 0,07 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,2 m away, floor 0,03 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,1 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Cart Small/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Cart Small/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,4 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,8 m away, floor 0,17 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 2997,8 m away, floor Player 324 below | state Equipped owner 6052 | held by nobody | kinematic True collisions False colliders on 0/2 | active False deactivate 0,08 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,4 m away, floor 1,24 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,0 m away, floor 0,19 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,7 m away, floor 0,06 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,3 m away, floor 1,12 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,8 m away, floor 0,21 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,8 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,5 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,9 m away, floor 0,18 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,9 m away, floor 0,04 m | state Idle owner 6052 | held by Player 82 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,4 m away, floor 0,07 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,5 m away, floor 0,22 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 2,7 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,8 m away, floor 0,12 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,3 m away, floor 0,67 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 2,3 m away, floor 0,06 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,5 m away, floor 1,23 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,0 m away, floor 0,19 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,5 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.1 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 290 tried to put Item Gun Handgun/1 in slot 1, but it's in Player 318's slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.0 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.2 m away, 2.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.2 m away, 2.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Cart Small/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Cart Small/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,6 m away, floor 0,10 m | state Idle owner 6052 | held by Player 318,Player 290 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,9 m away, floor 0,52 m | state Idle owner 6052 | held by Player 290 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,9 m away, floor 0,17 m | state Idle owner 6052 | held by Player 290 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.0 m away, -0.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 239 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 1,3 m away, floor 0,09 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,8 m away, floor 0,04 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #787 0,8 m away, floor 0,10 m | state Idle owner 6052 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Cart Small/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Cart Small/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Handgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.0 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 290 when they died: Rigidbody #801 4,3 m away, floor 0,45 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 290 when they died: Rigidbody #801 4,3 m away, floor 0,45 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 290 when they died: Rigidbody #801 4,4 m away, floor 0,44 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.2 m away, 2.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.1 m away, 1.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 185 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.2 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 185 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 185 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 290 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Slots] Player 290 took Item Gun Handgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.1 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.4 m away, 2.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.1 m away, 2.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (0.8 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 25 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (2.0 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 318 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 318 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 185 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 185' peaked at 50 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Stun(Clone) #973 0,6 m away, floor 0,01 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Stun(Clone) #973 1,8 m away, floor 1,01 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Stun(Clone) #973 3,9 m away, floor 0,02 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 25 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 25 when they died: Item Upgrade Player Sprint Speed(Clone) #968 1,4 m away, floor 1,30 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 25 when they died: Item Upgrade Player Sprint Speed(Clone) #968 3,6 m away, floor 0,02 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 25 when they died: Item Upgrade Player Sprint Speed(Clone) #968 4,2 m away, floor 0,01 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 185 died; the host shows them holding 0 item(s).
+[Info   :R.E.P.O Fixes+] [Mod guards] Held GameTools' extraction auto revive while the extraction is running (Cancel); the game revives heads in the extraction point when it finishes.
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 184 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 184' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 184 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 184 finished loading in 7,7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 25 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 185 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 184' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 44 messages (about 135 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 184 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] Late joiner Player 278 connected (shop). Catching them up.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 278' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 278 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] Late joiner Player 278 finished loading in 10,3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: done - Knocked Player 290 over.
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 278' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 151 bytes each).
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Admin] Host tumble Player 290: not done - Player 290 is already on the floor.
+[Info   :LateJoinPlus] [Death drop] Player 290 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 290: done - Player 290 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 184 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 290: done - Player 290 was killed.
+[Info   :Lobby Guard] [Lobby Guard] Added Player 290 ([steamid]) to your block list.
+[Warning:Lobby Guard] [Lobby Guard] You banned 'Player 290' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]) and added them to your block list.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 1,4 m away, floor 1,21 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 0,9 m away, floor 0,21 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 5,8 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 278 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 1,1 m away, floor 0,02 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 0,9 m away, floor 0,00 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 318 when they died: Item Gun Handgun(Clone) #952 5,5 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 318 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Dead Forest': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 9,0 s, slowest 10,3 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 1, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 2 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 278's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 318' peaked at 52 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 185's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 82's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 21 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 185' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 21 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 185' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] Player 82 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 5 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 185' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 185's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 318's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), Player 318 28% (valuables, last message 0 s ago), Player 82 28% (valuables, last message 0 s ago), You 28% (valuables).
+[Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), Player 318 28% (valuables, last message 0 s ago), You 28% (valuables).
+[Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), Player 318 28% (valuables, last message 0 s ago), You 28% (valuables).
+[Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), You 28% (valuables).
+[Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 185 (a slow PC, or their game has stopped answering). Where everyone is: Player 185 14% (rooms, last message 0 s ago), Player 25 28% (valuables, last message 0 s ago), You 28% (valuables).
+=== Previous game session ===
+[Warning:me.loaforc.soundapi] Native backend is not yet supported for unity version: 6000.3.28f1
+[Warning:me.loaforc.soundapi] Native backend failed, falling back to default harmony backend!
+[Warning:Admin Menu Button Position Fix] RepoAdminMenu isn't installed, so there's no Admin Menu button.
+[20:49:37.466] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[20:49:37.473] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[20:49:37.529] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[20:49:37.580] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[20:49:37.634] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[20:49:37.856] [Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[20:49:37.857] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 61 patches applied, 0 failed.
+[20:49:37.899] [Warning:soundpack.gtstore] WARN: 'version' should not be empty, defaulting to '1.0.0' (needed by MetadataSpoofing config)
+[20:49:39.061] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[20:49:39.197] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[20:49:39.418] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[20:49:39.419] [Warning:HarmonyX] AccessTools.Method: type is null
+[20:49:40.162] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[20:49:40.165] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[20:49:40.165] [Info   :LateJoinPlus] Timing: start-up took 1145 ms.
+[20:49:40.166] [Info   :LateJoinPlus] Something asked for a player limit of 8; using LJ+ menu > Max Players (10) instead.
+[20:49:40.166] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[20:49:40.166] [Info   :LateJoinPlus] Timing: late patches took 516 ms.
+[20:49:40.191] [Warning:Unity Log] Unable to load font face for [] font asset.
+[20:49:40.273] [Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[20:49:40.604] [Info   :LateJoinPlus] Timing: slowest frame so far 1642 ms, 2 s after start.
+[20:49:40.604] [Info   :LateJoinPlus] Timing: game memory 1690 MB of 31849 MB, 88 MB of it from mods and scripts; textures 89 MB of 16191 MB video memory.
+[20:49:40.606] [Info   :LateJoinPlus] Timing: Chinese font set-up took 8 ms and 0 MB.
+[20:49:40.606] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1,1 ms (16 fonts).
+[20:49:51.108] [Info   :Unity Log] leaving photon
+[20:49:51.110] [Info   :Unity Log] Leave to Main Menu
+[20:50:57.786] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[20:50:57.801] [Warning:Unity Log] [2026-11-30T19:50:57] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Microfoon (CORSAIR HS80 RGB USB Gaming Headset)
+[20:50:57.971] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 290' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:50:57.971] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 239' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:50:57.972] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 25' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:50:57.972] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 318' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:50:57.972] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 329' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:50:58.198] [Info   :LateJoinPlus] Waited 0,1 s for Player 290's Steam ID before loading their upgrades and name tag.
+[20:50:58.418] [Info   :LateJoinPlus] Waited 0,1 s for Player 239's Steam ID before loading their upgrades and name tag.
+[20:51:05.454] [Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+[20:51:12.672] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[20:56:11.419] [Warning:Unity Log] Joystick disconnected ("Controller (XBOX 360 For Windows)").
+[20:57:23.333] [Info   :Unity Log] leaving photon
+[20:57:23.360] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[20:57:23.364] [Info   :Unity Log] Leave to Main Menu
