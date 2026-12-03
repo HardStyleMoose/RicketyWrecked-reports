@@ -1,0 +1,849 @@
+LateJoinPlus bug report 20261203-153906-05247c
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "crash"
+description: "my teammates keep getting disconnected when we go back to shop"
+role: "host"
+level: "Level - Shop Dead Forest"
+players: 2
+language: "en-US"
+test: false
+
+Mods (11):
+- "LevelValuesAndCosmeticsScanner" | "DarkSpider90.LevelValuesAndCosmeticsScanner" | "1.2.0"
+- "TheEverythingMap" | "Nubez.TheEverythingMap" | "1.0.8"
+- "BetterView" | "REPOJP.BetterView" | "2.0.0"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "EXTRA SHOP ITEMS" | "Rehaan.ExtraShopItems" | "1.0.0"
+- "Ping It!" | "eberk30.pingit" | "1.3.0"
+- "Pocket Heads" | "glenc.repo.pocketheads" | "0.1.1"
+- "InfiniteEnergyButGood" | "local.infiniteenergybutgood" | "1.0.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Crash or error
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 3
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 20
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: AMD Ryzen 5 3600 6-Core Processor  (12 threads)
+Memory: 16310 MB
+Graphics: NVIDIA GeForce RTX 3060 (12115 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 2916 ms
+Most memory this game: 4574 MB
+Most texture memory this game: 1187 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (14):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemEquippable.RPC_RequestEquip: glenc.repo.pocketheads (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  ItemEquippable.RPC_UpdateItemState: glenc.repo.pocketheads (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  LevelGenerator.GenerateDone: Nubez.TheEverythingMap (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: Nubez.TheEverythingMap (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.ReviveRPC: glenc.repo.pocketheads (prefix), ricketywrecked.repo.latejoinplus (prefix), Nubez.TheEverythingMap (postfix)
+  PlayerDeathHead.Start: eberk30.pingit (postfix), glenc.repo.pocketheads (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  ShopManager.GetAllItemsFromStatsManager: eberk30.pingit (prefix), Rehaan.ExtraShopItems (postfix)
+  SpectateCamera.StopSpectate: REPOJP.BetterView (postfix), ricketywrecked.repo.fixes (finalizer)
+Timeline (last 9):
+  22:53:23 an error from Unity Log
+  22:53:26 an error from Unity Log
+  22:55:53 Level 'Level - Shop Harbor'
+  23:11:41 Level change waited 17 s for everyone's results screen; the last to finish: Player 2 (12 s after the others).
+  23:11:41 Level 'Level - Museum'
+  23:21:22 Level 'Level - Manor'
+  23:23:56 Level 'Level - Shop Forest'
+  23:28:12 Level change waited 16 s for everyone's results screen; the last to finish: Player 2 (12 s after the others).
+  23:30:09 Level 'Level - Shop Suburb'
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Warning:EXTRA SHOP ITEMS] Another mod that also fills the shop is active: Ping It!. Two shop mods at once can put items on top of each other or fight over the numbers. EXTRA SHOP ITEMS leaves the shop alone for now (setting 'Make Room For Other Shop Mods'). Turn one of the two mods off for the best result.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1057 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1125 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 2916 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1450 MB of 16310 MB, 66 MB of it from mods and scripts; textures 88 MB of 12115 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 12 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.8 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-03T14:53:18] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Warning: Unity Log] [2026-12-03T14:53:22] [Warning] [Recorder] [Voice(Clone)] [PV] MicWrapper: microphone does not support suggested frequency 48000 (min: 192000, max: 192000). Setting to 192000
+   (seen 3 times in total)
+[Warning: Unity Log] [2026-12-03T14:53:22] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Local voice #1 audio source frequency 192000 and encoder sampling rate 48000 do not match. Resampling will occur before encoding (FramerResampler, interp).
+   (seen 3 times in total)
+[Error  : Unity Log] [2026-12-03T14:53:23] [Error] [Recorder] [Voice(Clone)] [PV] MicWrapper: Microphone is no longer recording
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 24 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Menu] Sent a Steam invite to a friend.
+   (seen 21 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :LateJoinPlus] [Run] Run started (no countdown set).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 29 messages/s (flood limit 500); most data from one player 2 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/PingAnywhere' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/PingInfoUpgrade' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Warning: Unity Log] [2026-12-03T14:54:36] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #1 of player 2 not found when trying to remove
+   (seen 5 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #2' (player #2, Steam ID unknown), first 30 s: busiest second 2 KB in 30 messages (about 101 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 2144 MB of 16310 MB, 80 MB of it from mods and scripts; textures 281 MB of 12115 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 8.1 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 158 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Harbor': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 8.1 s, slowest 8.1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 1, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 29 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 35 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: game memory 2992 MB of 16310 MB, 86 MB of it from mods and scripts; textures 367 MB of 12115 MB video memory.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 74 times in total)
+[Info   :LateJoinPlus] [Admin] Host power You: done - Enemies ignore them for You: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode, Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: on.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't see anyone: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't hear: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - No traps: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies die in one hit: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - The duck stays friendly: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: on.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 167, Stamina 230, Speed 5, Strength 110, Range 103, Throw 0, ExtraJump 101, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 30, Stamina 78, Speed 3, Strength 16, Range 10, Throw 0, ExtraJump 12, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Range for Player 2: 10 -> 30; grab range on the host 12.50 -> 32.50 (expected 32.50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Range set to 30.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 2: 12 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: ExtraJump set to 30.
+[Info   :LateJoinPlus] [Admin] Throw for Player 2: 0 -> 30; throw strength on the host 0.00 -> 9.00 (expected 9.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Throw set to 30.
+[Info   :LateJoinPlus] [Admin] Strength for Player 2: 16 -> 30; grab strength on the host 4.20 -> 7.00 (expected 7.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Strength set to 30.
+[Info   :LateJoinPlus] [Admin] Launch for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Launch set to 30.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: TumbleClimb set to 30.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: DeathHeadBattery set to 30.
+[Info   :LateJoinPlus] [Admin] TumbleWings for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: TumbleWings set to 30.
+[Info   :LateJoinPlus] [Admin] CrouchRest for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: CrouchRest set to 30.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for Player 2: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: MapPlayerCount set to 30.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 167, Stamina 230, Speed 5, Strength 110, Range 103, Throw 0, ExtraJump 101, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleWings set to 30.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: CrouchRest set to 30.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: MapPlayerCount set to 30.
+[Info   :LateJoinPlus] [Admin] Throw for You: 0 -> 30; throw strength on the host 0.00 -> 9.00 (expected 9.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Throw set to 30.
+[Info   :LateJoinPlus] [Admin] Launch for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Launch set to 30.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleClimb set to 30.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: DeathHeadBattery set to 30.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 20 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 13.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 21 explored room(s) on Player 3's map (144 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 44 messages (about 107 bytes each).
+[Info   :LateJoinPlus] [Admin] Host tumble You: not done - You has No tumbling on; switch it off first.
+[Info   :LateJoinPlus] [Admin] Host bring Player 3: done - Moved Player 3 to You.
+[Info   :LateJoinPlus] [Admin] Host goto Player 2: done - Moved You to Player 2.
+[Info   :LateJoinPlus] [Admin] Host bring Player 3: done - Moved Player 3 to You.
+[Info   :LateJoinPlus] [Admin] Host power Player 3: done - No tumbling for Player 3: on.
+[Info   :LateJoinPlus] [Admin] Host power Player 3: done - No tumbling for Player 3: off.
+[Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host goto Player 2: done - Moved You to Player 2.
+[Info   :LateJoinPlus] [Admin] Host bring Player 2: done - Moved Player 2 to You.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host world: done - Endless batteries: on.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 30, Stamina 78, Speed 3, Strength 30, Range 30, Throw 30, ExtraJump 30, Launch 30, TumbleWings 30, TumbleClimb 30, CrouchRest 30, DeathHeadBattery 30, MapPlayerCount 30.
+[Info   :LateJoinPlus] [Admin] Host bring Player 2: done - Moved Player 2 to You.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Bonsai ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - That extraction is already finishing.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host bring Player 2: done - Moved Player 2 to You.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1150K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1160K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1170K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1150K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1250K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1240K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $60K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $20K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $30K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 167, Stamina 230, Speed 5, Strength 110, Range 103, Throw 30, ExtraJump 101, Launch 30, TumbleWings 30, TumbleClimb 30, CrouchRest 30, DeathHeadBattery 30, MapPlayerCount 30.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Common box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Uncommon box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host bring Player 2: done - Moved Player 2 to You.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 30, Stamina 78, Speed 3, Strength 30, Range 30, Throw 30, ExtraJump 30, Launch 30, TumbleWings 30, TumbleClimb 30, CrouchRest 30, DeathHeadBattery 30, MapPlayerCount 30.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $40K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $50K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,700 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $500 in it.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host truck Player 2: done - Sent Player 2 to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 17 s for everyone's results screen; the last to finish: Player 2 (12 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 13.9 s, slowest 13.9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (21 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 3 (slowest 56 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 52 messages/s (flood limit 500); most data from one player 7 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 167, Stamina 230, Speed 5, Strength 110, Range 103, Throw 30, ExtraJump 101, Launch 30, TumbleWings 30, TumbleClimb 30, CrouchRest 30, DeathHeadBattery 30, MapPlayerCount 30.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Timing: game memory 3593 MB of 16310 MB, 109 MB of it from mods and scripts; textures 787 MB of 12115 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 35 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 17 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 18 explored room(s) on Player 2's map (128 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 22 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $1,700 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,400 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,400 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $3,000 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.9 s, slowest 7.9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (18 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 2 (slowest 38 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 32 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 7.6 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Forest': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.6 s, slowest 7.6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 32 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 32 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $6,200 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,200 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,700 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,700 in it.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host bring Player 2: done - Moved Player 2 to You.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - No extraction point is open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $2,200 in it.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't see anyone: off.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 16 s for everyone's results screen; the last to finish: Player 2 (12 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 34 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 7.6 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 150 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.6 s, slowest 7.6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 34 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ping Anywhere ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 37 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $1,100 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $600 in it.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $600 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't see anyone: on.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $600 in it.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $600 in it.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 37 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :LateJoinPlus] Timing: game memory 4266 MB of 16310 MB, 132 MB of it from mods and scripts; textures 1185 MB of 12115 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 7.6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=True, level menu=True, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 67 messages (about 89 bytes each).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=True, level menu=True, typing=True).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=True, level menu=True, typing=False).
+=== Previous game session: closed unexpectedly ===
+[22:49:01.440] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[22:49:03.253] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[22:49:03.523] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[22:49:03.948] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[22:49:03.949] [Warning:HarmonyX] AccessTools.Method: type is null
+[22:49:04.295] [Warning:EXTRA SHOP ITEMS] Another mod that also fills the shop is active: Ping It!. Two shop mods at once can put items on top of each other or fight over the numbers. EXTRA SHOP ITEMS leaves the shop alone for now (setting 'Make Room For Other Shop Mods'). Turn one of the two mods off for the best result.
+[22:49:05.253] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[22:49:05.256] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[22:49:05.256] [Info   :LateJoinPlus] Timing: start-up took 1094 ms.
+[22:49:05.256] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[22:49:05.258] [Info   :LateJoinPlus] Timing: late patches took 982 ms.
+[22:49:05.287] [Warning:Unity Log] Unable to load font face for [] font asset.
+[22:49:05.774] [Info   :LateJoinPlus] Timing: slowest frame so far 2753 ms, 3 s after start.
+[22:49:05.774] [Info   :LateJoinPlus] Timing: game memory 1458 MB of 16310 MB, 77 MB of it from mods and scripts; textures 88 MB of 12115 MB video memory.
+[22:49:05.774] [Info   :LateJoinPlus] Timing: Chinese font set-up took 47 ms and 1 MB.
+[22:49:05.774] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.8 ms (13 fonts).
+[22:49:15.715] [Info   :Unity Log] leaving photon
+[22:49:15.719] [Info   :Unity Log] Leave to Main Menu
+[22:49:24.163] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[22:49:39.165] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[22:49:39.165] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[22:49:39.442] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[22:49:39.472] [Warning:Unity Log] [2026-12-03T14:49:39] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Microphone (Realtek(R) Audio)
+[22:49:39.546] [Warning:Unity Log] [2026-12-03T14:49:39] [Warning] [Recorder] [Voice(Clone)] [PV] MicWrapper: microphone does not support suggested frequency 48000 (min: 192000, max: 192000). Setting to 192000
+[22:49:39.588] [Warning:Unity Log] [2026-12-03T14:49:39] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Local voice #1 audio source frequency 192000 and encoder sampling rate 48000 do not match. Resampling will occur before encoding (FramerResampler, interp).
+[22:49:49.725] [Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 2 times in total)
+[22:49:49.726] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[22:49:54.541] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[22:49:59.189] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 3 times in total)
+[22:50:02.668] [Info   :LateJoinPlus] [Admin] Host heal You: not done - Not now: wait until the level has loaded.
+   (seen 2 times in total)
+[22:50:13.534] [Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[22:50:18.908] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:50:27.204] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[22:50:31.073] [Info   :LateJoinPlus] [Run] Run start called off by the host.
+[22:50:32.263] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[22:50:36.856] [Info   :LateJoinPlus] [Run] Run starting (started now by the host).
+[22:50:37.877] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[22:50:38.849] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[22:50:39.139] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[22:50:39.447] [Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[22:50:39.937] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 28 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[22:50:41.173] [Warning:Lobby Guard] [Lobby Guard] 'Items/PingInfoUpgrade' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[22:50:42.586] [Warning:Unity Log] [2026-12-03T14:50:42] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #9 of player 2 not found when trying to remove
+[22:50:48.974] [Info   :Lobby Guard] [Lobby Guard] Joiner 'player #2' (player #2, Steam ID unknown), first 30 s: busiest second 3 KB in 38 messages (about 100 bytes each).
+[22:51:04.284] [Info   :LateJoinPlus] Timing: game memory 2202 MB of 16310 MB, 91 MB of it from mods and scripts; textures 270 MB of 12115 MB video memory.
+[22:51:48.168] [Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[22:51:48.168] [Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[22:51:49.141] [Info   :LateJoinPlus] [Admin] Our powers from the host: none.
+[22:51:49.141] [Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: off.
+[22:51:50.257] [Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[22:51:50.258] [Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[22:51:50.488] [Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: on.
+[22:51:50.746] [Info   :LateJoinPlus] [Admin] Host power You: done - Enemies ignore them for You: on.
+[22:51:50.985] [Info   :LateJoinPlus] [Admin] Our powers from the host: God mode, Endless stamina.
+[22:51:50.986] [Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[22:52:09.972] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 167, Stamina 230, Speed 5, Strength 110, Range 103, Throw 0, ExtraJump 101, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[22:52:17.309] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Pulse Pistol ×1.
+[Info   :Player.log] GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
