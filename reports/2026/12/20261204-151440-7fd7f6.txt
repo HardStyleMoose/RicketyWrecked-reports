@@ -1,0 +1,271 @@
+LateJoinPlus bug report 20261204-151440-7fd7f6
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Shop Suburb"
+players: 2
+language: "en-US"
+test: false
+
+Mods (14):
+- "REPO_HD" | "BlueAmulet.REPO_HD" | "1.0.3"
+- "NoGunSpread" | "Lazarus.NoGunSpread" | "1.0.0"
+- "RoboUnion" | "Linkoid.Repo.RoboUnion" | "0.6"
+- "MapValueTracker" | "MapValueTracker" | "1.3.1"
+- "MyDaMorePlayers" | "MyDaTeam.MyDaMorePlayers" | "1.0.0"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "ShowEnemyHealth Fixed Edition" | "REPO_ShowEnemyHealth" | "1.0.0"
+- "RetrievePlayerUpgrades" | "com.github.zehsteam.RetrievePlayerUpgrades" | "1.3.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Enemy/Valuable Spawn Manager" | "soundedsquash.spawnmanager" | "[ip]"
+- "Enemy Location" | "wzk.lingxi.plugin.enemylocation" | "1.0.4"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: 12th Gen Intel(R) Core(TM) i7-12700F (16 threads)
+Memory: 65364 MB
+Graphics: NVIDIA GeForce RTX 3060 Ti (8024 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 6516 ms
+Most memory this game: 3980 MB
+Most texture memory this game: 429 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (16):
+  EnemyDirector.Start: soundedsquash.spawnmanager (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), EnemyHealth (postfix)
+  EnemyParent.DespawnRPC: EnemyHealth (postfix), wzk.lingxi.plugin.enemylocation (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  GameManager.Awake: Linkoid.Repo.RoboUnion (postfix), MyDaTeam.MyDaMorePlayers (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  GameManager.SetMaxPlayers: ricketywrecked.repo.latejoinplus (prefix), Linkoid.Repo.RoboUnion (postfix)
+  LevelGenerator.GenerateDone: Tansinator.REPO.MapValueTracker (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObject.DestroyPhysGrabObjectRPC: ricketywrecked.repo.latejoinplus (prefix), Tansinator.REPO.MapValueTracker (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TruckPopulateItemVolumes: ricketywrecked.repo.fixes (prefix), com.github.zehsteam.RetrievePlayerUpgrades (postfix), ricketywrecked.repo.fixes (postfix)
+  RunManager.Awake: soundedsquash.spawnmanager (prefix), REPOLib (postfix)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), soundedsquash.spawnmanager (prefix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+Timeline (last 1):
+  23:58:45 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] RoboUnion is installed: LateJoinPlus Max Players (10) is used instead of its player limit; its other features are untouched.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1836 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 940 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 2919 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1799 MB of 65364 MB, 93 MB of it from mods and scripts; textures 180 MB of 8024 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 19 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 3.0 ms (13 fonts).
+[Info   :LateJoinPlus] Timing: slowest frame so far 6516 ms, 9 s after start.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-04T14:59:14] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for CABLE Output (VB-Audio Virtual Cable)
+[Info   :LateJoinPlus] Timing: game memory 2525 MB of 65364 MB, 89 MB of it from mods and scripts; textures 241 MB of 8024 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host has not sent 10 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+[Info   :LateJoinPlus] Host room connections received: 10 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Warning: Unity Log] Received RPC "UpdatePlayerTargetRPC" for viewID 185 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 183 messages/s (flood limit 500); most data from one player 31 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 3075 MB of 65364 MB, 102 MB of it from mods and scripts; textures 429 MB of 8024 MB video memory.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 177 messages/s (flood limit 500); most data from one player 19 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 74 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+=== Previous game session ===
+(earlier lines left out)
+[04:51:27.378] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[04:51:27.380] [Warning:HarmonyX] AccessTools.Method: type is null
+[04:51:27.973] [Error  :Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[04:51:33.827] [Info   :LateJoinPlus] RoboUnion is installed: LateJoinPlus Max Players (10) is used instead of its player limit; its other features are untouched.
+[04:51:33.828] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[04:51:33.842] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[04:51:33.842] [Info   :LateJoinPlus] Timing: start-up took 1725 ms.
+[04:51:33.842] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[04:51:33.844] [Info   :LateJoinPlus] Timing: late patches took 813 ms.
+[04:51:33.878] [Warning:Unity Log] Unable to load font face for [] font asset.
+[04:51:34.240] [Info   :LateJoinPlus] Timing: slowest frame so far 2602 ms, 3 s after start.
+[04:51:34.242] [Info   :LateJoinPlus] Timing: game memory 1796 MB of 65364 MB, 66 MB of it from mods and scripts; textures 180 MB of 8024 MB video memory.
+[04:51:34.243] [Info   :LateJoinPlus] Timing: Chinese font set-up took 17 ms and 1 MB.
+[04:51:34.244] [Info   :LateJoinPlus] Timing: the 3-second font scan took 2.5 ms (13 fonts).
+[04:51:34.268] [Info   :LateJoinPlus] Timing: slowest frame so far 6520 ms, 9 s after start.
+[04:51:44.796] [Info   :Unity Log] leaving photon
+[04:51:44.801] [Info   :Unity Log] Leave to Main Menu
+[04:52:02.263] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[04:52:02.284] [Warning:Unity Log] [2026-12-02T19:52:02] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[04:52:02.486] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #1, Steam ID not published by this lobby's host).
+[04:52:02.731] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[04:52:17.110] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[04:52:27.659] [Info   :LateJoinPlus] Timing: game memory 2605 MB of 65364 MB, 80 MB of it from mods and scripts; textures 480 MB of 8024 MB video memory.
+[04:54:22.695] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[04:54:22.800] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 30 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[04:54:27.670] [Info   :LateJoinPlus] Timing: game memory 3238 MB of 65364 MB, 79 MB of it from mods and scripts; textures 834 MB of 8024 MB video memory.
+[04:55:20.029] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 79 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[04:55:20.076] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:11:47.534] [Debug  :ShowEnemyHealth Fixed Edition] Handling exception in DelayedShowHealthUI: System.NullReferenceException: Object reference not set to an instance of an object
+  at ShowEnemyHealth.CustomEnemyHealthUI.Show (EnemyHealth enemyHealth, UnityEngine.Vector3 screenspaceOffset) [0x00040] in <82edf3c51b964650892580e9b5434ae5>:0 
+  at ShowEnemyHealth.Patches+<DelayedShowHealthUI>d__47.MoveNext () [0x0005b] in <82edf3c51b964650892580e9b5434ae5>:0 
+[05:11:48.065] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:11:48.549] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 153 messages/s (flood limit 500); most data from one player 30 KB/s (limit 100); 0 messages dropped.
+[05:12:31.607] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:12:31.668] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 132 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+[05:12:40.131] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:12:40.679] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 43 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[05:15:37.715] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:15:38.235] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 96 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[05:17:37.977] [Warning:Unity Log] Received RPC "DestroyObjectRPC" for viewID 439 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 14 times in total)
+[05:17:38.175] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:17:38.612] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 212 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[05:17:57.243] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:17:57.655] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 33 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[05:21:57.895] [Info   :LateJoinPlus] Timing: game memory 3781 MB of 65364 MB, 85 MB of it from mods and scripts; textures 962 MB of 8024 MB video memory.
+[05:24:54.979] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:24:55.053] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 123 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[05:26:10.594] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:26:11.375] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 159 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[05:26:22.880] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:26:23.409] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 64 messages/s (flood limit 500); most data from one player 8 KB/s (limit 100); 0 messages dropped.
+[05:35:24.216] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:35:24.283] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 127 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[05:38:13.882] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:38:13.997] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 152 messages/s (flood limit 500); most data from one player 19 KB/s (limit 100); 0 messages dropped.
+[05:38:25.942] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:38:26.028] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 88 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[05:49:53.227] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:49:53.507] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 112 messages/s (flood limit 500); most data from one player 23 KB/s (limit 100); 0 messages dropped.
+[05:52:53.407] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:52:54.247] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 139 messages/s (flood limit 500); most data from one player 23 KB/s (limit 100); 0 messages dropped.
+[05:53:13.525] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[05:53:14.357] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 105 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[06:05:54.312] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:05:54.349] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 127 messages/s (flood limit 500); most data from one player 29 KB/s (limit 100); 0 messages dropped.
+[06:05:58.200] [Info   :LateJoinPlus] Timing: game memory 4382 MB of 65364 MB, 100 MB of it from mods and scripts; textures 1096 MB of 8024 MB video memory.
+[06:07:56.467] [Error  :Unity Log] Screen position out of view frustum (screen pos 0.000000, 0.000000, 146.369995) (Camera rect 0 0 1024 1024)
+   (seen 2 times in total)
+[06:08:54.016] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:08:54.066] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 122 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[06:09:17.977] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:09:18.145] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 112 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[06:24:13.226] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:24:13.244] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 169 messages/s (flood limit 500); most data from one player 31 KB/s (limit 100); 0 messages dropped.
+[06:26:29.113] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:26:29.714] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 109 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[06:27:28.805] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:27:28.953] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 124 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[06:57:37.075] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[06:57:37.796] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 199 messages/s (flood limit 500); most data from one player 32 KB/s (limit 100); 0 messages dropped.
+[07:00:37.801] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[07:00:38.541] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 168 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[07:01:19.341] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[07:01:19.671] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 91 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[07:28:48.237] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[07:28:48.829] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 142 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[07:31:45.883] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[07:31:46.512] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 143 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
+[07:32:12.442] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[07:32:12.577] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 91 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[08:04:53.672] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[08:04:54.286] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 206 messages/s (flood limit 500); most data from one player 38 KB/s (limit 100); 0 messages dropped.
+[08:08:06.965] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 138 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[08:08:06.989] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+   (seen 2 times in total)
+[08:08:35.057] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 116 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[08:44:21.288] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 187 messages/s (flood limit 500); most data from one player 48 KB/s (limit 100); 0 messages dropped.
+[08:44:21.344] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[08:45:44.559] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 274 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[08:45:44.621] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[08:46:04.129] [Info   :Unity Log] leaving photon
+[08:46:04.156] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[08:46:04.159] [Info   :Unity Log] Leave to Main Menu
