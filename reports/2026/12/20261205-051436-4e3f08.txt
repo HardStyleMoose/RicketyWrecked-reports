@@ -1,0 +1,996 @@
+LateJoinPlus bug report 20261205-051436-4e3f08
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "When players join mid round, they are unable to store items in their inventory, and they s[awn without their upgrades"
+role: "menu"
+level: "Level - Main Menu"
+players: 0
+language: "en-US"
+test: false
+
+Mods (8):
+- "RoboUnion" | "Linkoid.Repo.RoboUnion" | "0.6"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.6.2"
+- "Cosmetics Radar" | "com.atakakota.cosmeticsradar" | "1.0.5"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Joining
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz (8 threads)
+Memory: 16196 MB
+Graphics: Intel(R) Iris(R) Xe Graphics (8098 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 5537 ms
+Most memory this game: 4812 MB
+Most texture memory this game: 760 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (10):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  GameManager.Awake: Linkoid.Repo.RoboUnion (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  GameManager.SetMaxPlayers: ricketywrecked.repo.latejoinplus (prefix), Linkoid.Repo.RoboUnion (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 18):
+  22:00:30 an error from Unity Log
+  22:03:29 Level built in 40 s. Slowest step: rooms, 13.3 s from the first player to the last, Player 2.
+  22:33:54 Level change waited 15 s for everyone's results screen; the last to finish: Player 5 (4 s after the others).
+  22:33:55 Level 'Level - Museum'
+  22:34:13 Level built in 17 s. Slowest step: valuables, 3.6 s from the first player to the last, Player 2.
+  22:38:23 Level built in 8 s. Slowest step: valuables, 3.5 s from the first player to the last, Player 2.
+  22:38:35 Everyone back to the lobby (You); Start picks up at the truck.
+  22:40:03 Level built in 22 s. Slowest step: rooms, 5.6 s from the first player to the last, Player 2.
+  23:04:51 an error from Unity Log
+  23:19:50 Level change waited 12 s for everyone's results screen; the last to finish: Player 9, Player 2, Player 5 (0 s after the others).
+  23:19:51 Level 'Level - Wizard'
+  23:20:03 Level built in 11 s. Slowest step: loading, 0 s from the first player to the last, Player 3.
+  23:26:11 Everyone back to the lobby (You); Start picks up at the truck.
+  23:28:38 Level built in 17 s. Slowest step: valuables, 0.5 s from the first player to the last, Player 2.
+  23:36:30 an error from Unity Log
+  00:10:55 Level change waited 12 s for everyone's results screen; the last to finish: Player 9, Player 3 (5 s after the others).
+  00:10:56 Level 'Level - Desert'
+  00:11:11 Level built in 15 s. Slowest step: rooms, 7.6 s from the first player to the last, Player 2.
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] RoboUnion is installed: LateJoinPlus Max Players (10) is used instead of its player limit; its other features are untouched.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 2483 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 2653 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 5537 ms, 6 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1570 MB of 16196 MB, 64 MB of it from mods and scripts; textures 88 MB of 8098 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 24 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 3.2 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-05T02:59:50] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 39 messages (about 93 bytes each).
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 5 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 103 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 93 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 97 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 98 bytes each).
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 38 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 2388 MB of 16196 MB, 82 MB of it from mods and scripts; textures 334 MB of 8098 MB video memory.
+[Info   :LateJoinPlus] [Run] Level built in 40 s. Slowest step: rooms, 13.3 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Phase Bridge/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Phase Bridge/1 out of slot 1 (0.7 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Phase Bridge/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Tranq/1 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Phase Bridge/1 out of slot 2 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Battery/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 6 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Drone Feather/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 9 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 24 level piece(s) once to Player 9 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 9 finished loading in 9.4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 9's map (82 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 34 messages (about 155 bytes each).
+[Info   :LateJoinPlus] Player 9 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Orb Zero Gravity/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 186 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 186 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 9 when they died: Valuable Museum Car(Clone) #139 7.6 m away, floor 0.11 m | state - | held by nobody | kinematic False collisions True colliders on 3/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 9 when they died: Valuable Museum Car(Clone) #139 7.6 m away, floor 0.04 m | state - | held by nobody | kinematic False collisions True colliders on 3/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 9 when they died: Valuable Museum Car(Clone) #139 7.5 m away, floor 0.04 m | state - | held by nobody | kinematic False collisions True colliders on 3/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Orb Battery/1 from slot 3: they're no longer here.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Gun Shotgun/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Drone Feather/1 from slot 2: they're no longer here.
+[Info   :LateJoinPlus] Dropped 3 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Orb Battery/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Orb Battery/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 7 times in total)
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Menu] Sent a Steam invite to a friend.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Orb Battery/1 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 6 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Orb Battery/1 out of slot 3 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] Sent the setup of 24 level piece(s) once to Player 6 (without LateJoinPlus).
+[Info   :LateJoinPlus] Timing: game memory 3110 MB of 16196 MB, 102 MB of it from mods and scripts; textures 430 MB of 8098 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 6 finished loading in 8.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 21 explored room(s) on Player 6's map (141 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 37 messages (about 151 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] Player 6 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Cart Small/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.2 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.8 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Melee Whip/1 was forced out of slot 1, as happens when someone dies (2.9 m away, 2.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #95 0.0 m away, floor 9.81 m | state Idle owner 5010 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate 0 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.8 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Staff Void/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Staff Void/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Staff Void/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.8 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 tried to put Item Staff Void/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Void/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (2 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 15 s for everyone's results screen; the last to finish: Player 5 (4 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 9.1 s, slowest 9.4 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (34 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 28 (slowest 146 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 54 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 17 s. Slowest step: valuables, 3.6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 14 times in total)
+[Info   :LateJoinPlus] [Admin] Host tumble Player 9: done - Knocked Player 9 over.
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 3' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 8 s. Slowest step: valuables, 3.5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Staff Void/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item ReviveItem/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item ReviveItem/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item ReviveItem/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item ReviveItem/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Run] Everyone back to the lobby (You); Start picks up at the truck.
+[Info   :LateJoinPlus] [Run] You asked to lobby: Everyone is going back to the lobby.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 42 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Staff Void/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Health Pack Medium/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Health Pack Medium/2 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item ReviveItem/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Void/1 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Orb Battery/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 3.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "ResetPhysPusher" for viewID 4038 but this PhotonView does not exist! Was remote PV. Owner called. By: #04 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 22 s. Slowest step: rooms, 5.6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item ReviveItem/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 3's Item Melee Frying Pan/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Staff Void/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 10 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (1.2 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (1.8 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 9's Item Melee Whip/1 was forced out of slot 1, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #555 0.0 m away, floor 0.02 m | state Idle owner 7038 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Melee Whip(Clone) #555 8.4 m away, floor 6.64 m | state Idle owner 7038 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Drone Indestructible/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (2.0 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Cube of Knowledge ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (2.4 m away, 2.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (0.9 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (2.3 m away, 2.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Drone Indestructible/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 6 when they died: Item Gun Shotgun(Clone) #568 1.1 m away, floor 0.03 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 6's Item ReviveItem/1 was forced out of slot 2, as happens when someone dies (1.3 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 was forced out of slot 3, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 6 when they died: Item Gun Shotgun(Clone) #568 1.0 m away, floor 0.04 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item ReviveItem(Clone) #569 0.0 m away, floor 1.39 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 5/5 | active False deactivate 0 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 0.0 m away, floor 0.09 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item ReviveItem(Clone) #569 2.3 m away, floor 0.05 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 5/5 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 0.5 m away, floor 0.22 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 6 when they died: Item Gun Shotgun(Clone) #568 2.3 m away, floor 0.00 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item ReviveItem(Clone) #569 1.5 m away, floor 1.19 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 5/5 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 0.5 m away, floor 0.15 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.1 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.1 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Staff Void/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Orb Battery/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 3's Item Melee Frying Pan/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 2 (1.6 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 was forced out of slot 1, as happens when someone dies (1.5 m away, 0.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 was forced out of slot 2, as happens when someone dies (1.2 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 0.0 m away, floor 0.31 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 0.0 m away, floor 0.40 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate -0.02 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 2.3 m away, floor 0.43 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 1.1 m away, floor 0.06 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 2.1 m away, floor 0.15 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 1.2 m away, floor 0.00 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 4 when they died: Rigidbody #629 3.6 m away, floor 0.37 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 4 when they died: Rigidbody #629 3.5 m away, floor 0.40 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 4 when they died: Rigidbody #629 2.1 m away, floor 0.36 m | state - | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] Sent the setup of 18 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 15.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 19 explored room(s) on Player 3's map (117 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 36 messages (about 66 bytes each).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 18 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 13.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Staff Void/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Staff Void/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 tried to put Item Staff Void/1 in slot 3, but it's in Player 4's slot 1.
+[Info   :LateJoinPlus] Uncovered 19 explored room(s) on Player 3's map (116 messages).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 29 messages (about 117 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.9 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 6 when they died: Rigidbody #617 1.8 m away, floor none below | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 was forced out of slot 2, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 6 when they died: Rigidbody #617 1.8 m away, floor none below | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 0.0 m away, floor 1.47 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate -0.02 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 0.0 m away, floor 1.53 m | state Idle owner 8038 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 7.6 m away, floor 2.19 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 2.5 m away, floor 3.65 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Staff Void/1 out of slot 1 (1.9 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 6 when they died: Rigidbody #617 1.5 m away, floor 0.01 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #568 4.7 m away, floor 0.04 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Orb Battery(Clone) #571 4.5 m away, floor 0.15 m | state Idle owner 8038 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.02 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Staff Void/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Orb Battery/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Staff Void/1 out of slot 1 (1.2 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Orb Battery/1 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Staff Void/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Orb Battery/1 out of slot 2 (0.3 m away, 0.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.1 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 18 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 12.3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] Uncovered 19 explored room(s) on Player 3's map (107 messages).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (0.3 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Shotgun/1 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 9 when they died: Player Death Head(Clone) #1165 3.9 m away, floor 0.09 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 9 when they died: Player Death Head(Clone) #1165 3.0 m away, floor 0.02 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 9 when they died: Player Death Head(Clone) #1165 2.9 m away, floor 0.05 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 18 level piece(s) once to Player 3 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 3 finished loading in 13.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 19 explored room(s) on Player 3's map (120 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Staff Void/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Staff Void/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (4 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 12 s for everyone's results screen; the last to finish: Player 9, Player 2, Player 5 (0 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 4 (0 with LateJoinPlus), loaded 4 (avg 13.5 s, slowest 15.0 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 4 (76 rooms) | extraction: opened for joiner 3, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 12 (slowest 122 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 101 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 11 s. Slowest step: loading, 0 s from the first player to the last, Player 3.
+[Info   :LateJoinPlus] Timing: game memory 3734 MB of 16196 MB, 133 MB of it from mods and scripts; textures 750 MB of 8098 MB video memory.
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 9 when they died: Item Mine Stun(Clone) #697 0.8 m away, floor 0.69 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 9 when they died: Item Mine Stun(Clone) #697 3.1 m away, floor 0.28 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 9 when they died: Item Mine Stun(Clone) #697 3.1 m away, floor 0.05 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 4052 but this PhotonView does not exist! Was remote PV. Owner called. By: #04 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Staff Void/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Run] Everyone back to the lobby (You); Start picks up at the truck.
+[Info   :LateJoinPlus] [Run] You asked to lobby: Everyone is going back to the lobby.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Moderators] Status: host; moderators here: none; with LateJoinPlus: 0; run starts in 0:03.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 40 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Staff Void/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Mine Explosive/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.4 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Orb Battery/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Battery/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Melee Whip/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 17 s. Slowest step: valuables, 0.5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] Player 6's Item Orb Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 3's Item Melee Frying Pan/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Tranq/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 9's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 9's Item Gun Handgun/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Mine Explosive/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Staff Void/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 12 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Mine Explosive/1 out of slot 3 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Orb Battery/1 from slot 2: they're no longer here.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Gun Shotgun/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] Dropped 2 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Orb Battery/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.1 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (2.4 m away, 2.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 6 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 24 level piece(s) once to Player 6 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 6 finished loading in 15.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 6 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 6 tried to put Item Orb Zero Gravity/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Uncovered 18 explored room(s) on Player 6's map (93 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.1 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.4 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Handgun/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.2 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Orb Battery/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 9's Item Melee Whip/1 was forced out of slot 1, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9's Item Gun Handgun/1 was forced out of slot 2, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #126 0.0 m away, floor 1.55 m | state Idle owner 7073 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate 0.02 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #137 0.0 m away, floor 1.53 m | state Idle owner 7073 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate 0 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Melee Whip(Clone) #126 2.6 m away, floor 3.92 m | state Idle owner 7073 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #137 9.7 m away, floor 7.83 m | state Idle owner 7073 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Melee Whip(Clone) #126 8.1 m away, floor 0.61 m | state Idle owner 7073 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #137 6.4 m away, floor 0.07 m | state Idle owner 7073 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.03 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.6 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Melee Inflatable Hammer/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Staff Void/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Staff Void/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Melee Inflatable Hammer/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Melee Inflatable Hammer/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Cart Small/2 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn Player 2: done - Spawned Duck ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 2 when they died: Item Cart Cannon(Clone) #132 1.1 m away, floor 0.49 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/1 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Drone Battery/1 was forced out of slot 2, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 2 when they died: Item Cart Cannon(Clone) #132 1.3 m away, floor 0.45 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #129 0.0 m away, floor 1.63 m | state Idle owner 4080 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate 0 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Drone Battery(Clone) #130 0.0 m away, floor 1.53 m | state Idle owner 4080 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0.02 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #129 6.8 m away, floor 1.56 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Drone Battery(Clone) #130 1.3 m away, floor 2.77 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 2 when they died: Item Cart Cannon(Clone) #132 1.3 m away, floor 0.46 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #129 6.9 m away, floor none below | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Drone Battery(Clone) #130 4.6 m away, floor 0.09 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Cart Small/2 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Cart Small/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Cart Small/2 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Cart Small/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Cart Small/2 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Cart Small/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Cart Small/2 out of slot 2 (1.6 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (1.8 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 14, Stamina 22, Speed 5, Strength 13, Range 11, Throw 0, ExtraJump 10, Launch 3, TumbleWings 4, TumbleClimb 1, CrouchRest 4, DeathHeadBattery 1, MapPlayerCount 1.
+[Info   :LateJoinPlus] [Slots] Player 3 put Item Melee Frying Pan/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 3 took Item Melee Frying Pan/1 out of slot 1 (2.5 m away, 2.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Melee Inflatable Hammer/1 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 9 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 9 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 9 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #140 0.0 m away, floor 0.02 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #140 1.5 m away, floor 0.04 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #140 15.0 m away, floor 0.01 m | state Idle owner 4080 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Tranq/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (4 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 12 s for everyone's results screen; the last to finish: Player 9, Player 3 (5 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Desert': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 15.2 s, slowest 15.2 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (18 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 26 (slowest 191 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 65 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 15 s. Slowest step: rooms, 7.6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Warning: Unity Log] RaiseEvent(201) failed. Your event is not being sent! Check if your are in a Room
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Report] Session (3 level(s) with activity): OK | joins 7 (0 with LateJoinPlus), loaded 7 (avg 12.5 s, slowest 15.2 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 7 (128 rooms) | extraction: opened for joiner 6, already had it 0, softlocks prevented 0, auto-presses ignored 7 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 66 (slowest 191 ms)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=True, level menu=True, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=True, level menu=True, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=True, level menu=True, typing=False).
