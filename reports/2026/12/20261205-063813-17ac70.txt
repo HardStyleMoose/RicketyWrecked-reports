@@ -1,0 +1,413 @@
+LateJoinPlus bug report 20261205-063813-17ac70
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Manor"
+players: 6
+language: "en-US"
+test: false
+
+Mods (21):
+- "DisableClientsideTimeout" | "DisableClientsideTimeout" | "1.1.0"
+- "FullHealth" | "FullHealth" | "1.9.0"
+- "ReviveHeadInTruckOrExtractionPoint" | "Hypn.ReviveHeadInTruckOrExtractionPoint" | "1.2.0"
+- "Revive_at_Cart" | "Kai.Revive_at_Cart" | "1.0"
+- "InfiniteEnergyCrystals" | "Lazarus.infiniteenergycrystals" | "1.0.1"
+- "MapValueTracker" | "MapValueTracker" | "1.3.1"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "BigFriendlyButton" | "Vippy.BigFriendlyButton" | "1.0.2"
+- "ScalerCore" | "Vippy.ScalerCore" | "1.1.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.6.2"
+- "ShopkeeperDiscounts" | "artrointel.ShopkeeperDiscounts" | "0.1.2"
+- "Native Enemy Health UI" | "chatgpt.repo.nativeenemyhealthui" | "1.1.0"
+- "CosmeticBoxConfig" | "cosmetic.box.config" | "1.0.0"
+- "CartSpeedSync" | "discjenny.CartSpeedSync" | "2.0.0"
+- "ShopCurator" | "hvg-solutions.ShopCurator" | "1.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "Admin Menu Button Position Fix" | "ricketywrecked.repo.adminmenubuttonfix" | "1.5.4"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "No Swap Drop" | "tomo.repo.noswapdrop" | "1.0.0"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 7
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: AMD Ryzen 9 5900X 12-Core Processor  (24 threads)
+Memory: 16308 MB
+Graphics: NVIDIA GeForce RTX 3070 Ti (8017 MB, Direct3D11)
+Screen: 3440x1440
+Slowest frame this game: 2270 ms
+Most memory this game: 4616 MB
+Most texture memory this game: 515 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (23):
+  PhysGrabCart.CartSteer: Vippy.ScalerCore (transpiler), discjenny.CartSpeedSync (postfix)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ExtractionPoint.OnShopClick: Vippy.BigFriendlyButton (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  LevelGenerator.GenerateDone: Tansinator.REPO.MapValueTracker (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuPageEsc.Start: ricketywrecked.repo.adminmenubuttonfix (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObject.DestroyPhysGrabObjectRPC: ricketywrecked.repo.latejoinplus (prefix), Tansinator.REPO.MapValueTracker (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: FullHealth (postfix), ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), FullHealth (postfix), Kai.Revive_at_Cart (postfix)
+  PlayerAvatar.Start: ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix)
+  PlayerDeathHead.Update: Hypn.ReviveHeadInTruckOrExtractionPoint (postfix), Vippy.ScalerCore (postfix)
+  PlayerHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.ScalerCore (postfix)
+  PlayerTumble.SetupDone: Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix), Vippy.ScalerCore (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.ScalerCore (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.ItemFetchName: ricketywrecked.repo.fixes (prefix), Vippy.ScalerCore (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.Start: Tansinator.REPO.MapValueTracker (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 23):
+  19:39:33 Level 'Level - Desert'
+  19:49:43 an error from Unity Log
+  19:54:11 Level 'Level - Wizard'
+  19:59:38 Level 'Level - Shop Forest'
+  20:09:45 Level 'Level - Desert'
+  20:32:35 Level change waited 8 s for everyone's results screen; the last to finish: Player 148, Player 139 (3 s after the others).
+  20:32:36 Level 'Level - Arctic'
+  20:38:39 an error from Unity Log
+  20:48:32 Level 'Level - Wizard'
+  20:52:27 Level 'Level - Shop Suburb'
+  21:02:59 an error from Unity Log
+  21:07:41 an error from Unity Log
+  21:07:43 an error from Unity Log
+  21:07:43 an error from Unity Log
+  21:16:54 an error from Unity Log
+  21:20:49 Level change waited 12 s for everyone's results screen; the last to finish: Player 35, Player 148 (7 s after the others).
+  21:20:50 Level 'Level - Desert'
+  21:24:27 Level 'Level - Shop Dead Forest'
+  21:38:56 Level change waited 11 s for everyone's results screen; the last to finish: Player 148, Player 147, Player 157, Player 168 (2 s after the others).
+  22:00:21 Level change waited 12 s for everyone's results screen; the last to finish: Player 148, Player 147, Player 168 (1 s after the others).
+  22:07:31 an error from Unity Log
+  22:33:05 Level change waited 11 s for everyone's results screen; the last to finish: Player 35, Player 126, Player 157 (3 s after the others).
+  22:33:06 Level 'Level - Museum'
+(end of settings)
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 88 tried to put Item Melee Whip/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 88 tried to put Item Melee Whip/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 88 tried to put Item Melee Whip/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 88 tried to put Item Melee Whip/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 88 tried to put Item Melee Whip/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/1 was forced out of slot 1, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Zero Gravity/1 was forced out of slot 3, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #72 0.0 m away, floor 0.10 m | state Idle owner 1634 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Drone Zero Gravity(Clone) #67 0.0 m away, floor 0.09 m | state Idle owner 1634 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #72 0.9 m away, floor 0.03 m | state Idle owner 1634 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Drone Zero Gravity(Clone) #67 0.7 m away, floor 2.76 m | state Idle owner 1634 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 7 times in total)
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Slots] Player 157 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Slots] Player 148 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 148 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 35 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 23 tried to put Item Grenade Human/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 126 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 88 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Handgun/2 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Tranq/1 out of slot 2 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Tranq/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Speed for You: 5 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 88 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 23 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 126 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 35 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 157 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 148 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 11, Stamina 17, Speed 4, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 148 (game id ok): Health 11, Stamina 17, Speed 5, Strength 8, Range 7, Throw 0, ExtraJump 2, Launch 1, TumbleWings 4, TumbleClimb 1, CrouchRest 11, DeathHeadBattery 1, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Speed for Player 148: 5 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 148: done - Player 148: Speed set to 4.
+[Info   :LateJoinPlus] [Death drop] Player 23 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 148 took Item Gun Revolver/1 out of slot 1 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 148 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 126 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 35 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 148 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35's Item Gun Handgun/2 was forced out of slot 1, as happens when someone dies (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 35's Item Gun Tranq/1 was forced out of slot 2, as happens when someone dies (1.9 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #150 0.0 m away, floor 0.08 m | state Idle owner 10108 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Tranq(Clone) #71 0.0 m away, floor 0.08 m | state Idle owner 10108 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 148's Item Gun Revolver/1 was forced out of slot 1, as happens when someone dies (2.6 m away, 2.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #150 11.1 m away, floor 11.93 m | state Idle owner 10108 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #70 0.0 m away, floor 0.13 m | state Idle owner 2178 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] Player 126 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 23 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Duck Bucket/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 126 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Duck Bucket/1 out of slot 1 (1.0 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 23 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 148 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 35 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 157 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 157's Item Melee Whip/1 was forced out of slot 2, as happens when someone dies (3.9 m away, -0.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #69 0.0 m away, floor 0.03 m | state Idle owner 8129 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Melee Whip(Clone) #69 5.2 m away, floor 0.39 m | state Idle owner 8129 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Melee Whip(Clone) #69 12.3 m away, floor 0.02 m | state Idle owner 8129 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 35 took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (5 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 11 s for everyone's results screen; the last to finish: Player 35, Player 126, Player 157 (3 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 3 (0 with LateJoinPlus), loaded 3 (avg 11.1 s, slowest 15.3 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 3 (32 rooms) | extraction: opened for joiner 3, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 6 (slowest 33 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 148's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 126's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 157's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 88's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 157' peaked at 73 messages/s (flood limit 500); most data from one player 7 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #10 'Player 35'
+   (seen 6 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #22 'Player 23'
+   (seen 6 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #02 'Player 148'
+   (seen 6 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #20 'Player 126'
+   (seen 6 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #23 'Player 88'
+   (seen 6 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1697 but this PhotonView does not exist! View was/is ours. Remote called. By: #08 'Player 157'
+   (seen 6 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 20066 but this PhotonView does not exist! Was remote PV. Owner called. By: #20 'Player 126' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 148's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 126's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 157's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 88's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 23' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 230 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 148' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 230 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 148' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 220 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 23' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 220 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 23' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Zero Gravity/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 88 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Tranq/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 88 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 88 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Tranq/1 out of slot 3 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Tranq/1 in slot 3.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "ResetPhysPusher" for viewID 20073 but this PhotonView does not exist! Was remote PV. Owner called. By: #20 'Player 126' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 148's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 126's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 157's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 88's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 23' peaked at 53 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyRobe and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 10 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 9 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 8 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 7 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 7 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 5 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadController and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyAttackStuckPhysObject and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateRoaming and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseBegin and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSneak and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChase and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseSlow and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseEnd and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateLookUnder and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadHalloween and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadow and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadowHalloween and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyAnimal and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyOogly and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeartHugger and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyGnome and name feetTransform
+   (seen 4 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+   (seen 4 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyThinMan and name feetTransform
+[Info   :LateJoinPlus] [Slots] Player 23's Item Gun Shockwave/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 88's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Zero Gravity/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 23's Item Gun Tranq/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 6 remembered item(s) are in their slots, 20 s into this level.
+=== Previous game session ===
+[Error  : Unity Log] AmbiguousMatchException: Ambiguous match found.
+Stack trace:
+System.RuntimeType.GetMethodImplCommon (System.String name, System.Int32 genericParameterCount, System.Reflection.BindingFlags bindingAttr, System.Reflection.Binder binder, System.Reflection.CallingConventions callConv, System.Type[] types, System.Reflection.ParameterModifier[] modifiers) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.RuntimeType.GetMethodImpl (System.String name, System.Reflection.BindingFlags bindingAttr, System.Reflection.Binder binder, System.Reflection.CallingConventions callConv, System.Type[] types, System.Reflection.ParameterModifier[] modifiers) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Type.GetMethod (System.String name, System.Reflection.BindingFlags bindingAttr) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+HarmonyLib.AccessTools.DeclaredMethod (System.Type type, System.String name, System.Type[] parameters, System.Type[] generics) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchTools.GetOriginalMethod (HarmonyLib.HarmonyMethod attr) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Ambiguous match for HarmonyMethod[(class=PunManager, methodname=ShopPopulat
+[19:19:34.926] [Info   :R.E.P.O Fixes+] [Mod guards] CartSpeedSync found; skipping its cart steering on carts this machine doesn't simulate.
+[19:19:35.172] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 56 patches applied, 0 failed.
+[19:19:38.406] [Warning:HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeMapValueTracker
+   (seen 2 times in total)
+[19:19:39.341] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[19:19:39.345] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[19:19:39.345] [Info   :LateJoinPlus] Timing: start-up took 1469 ms.
+[19:19:39.345] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[19:19:39.346] [Info   :LateJoinPlus] Timing: late patches took 935 ms.
+[19:19:39.379] [Warning:Unity Log] Unable to load font face for [] font asset.
+[19:19:39.690] [Info   :LateJoinPlus] Timing: slowest frame so far 2468 ms, 2 s after start.
+[19:19:39.691] [Info   :LateJoinPlus] Timing: game memory 1543 MB of 16308 MB, 77 MB of it from mods and scripts; textures 91 MB of 8017 MB video memory.
+[19:19:39.691] [Info   :LateJoinPlus] Timing: Chinese font set-up took 16 ms and 1 MB.
+[19:19:39.692] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.5 ms (13 fonts).
+[19:19:47.630] [Warning:LateJoinPlus] Key F8 is LateJoinPlus's Admin page key and also ShopCurator's Preview Key: one press does both. Change one of them.
+[19:19:50.369] [Info   :Unity Log] leaving photon
+[19:19:50.373] [Info   :Unity Log] Leave to Main Menu
+[19:20:38.335] [Info   :LateJoinPlus] Timing: game memory 2340 MB of 16308 MB, 99 MB of it from mods and scripts; textures 542 MB of 8017 MB video memory.
+[19:21:20.978] [Warning:HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeInvestor
+[19:21:20.978] [Warning:HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeStaminaRegen
+[19:21:20.978] [Warning:HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeUnstableCore
+[19:25:08.235] [Info   :Unity Log] leaving photon
+[19:25:08.236] [Info   :Unity Log] Leave to Main Menu
