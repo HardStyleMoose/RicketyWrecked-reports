@@ -1,0 +1,806 @@
+LateJoinPlus bug report 20261208-184001-66f098
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Shop Forest"
+players: 9
+language: "en-US"
+test: false
+
+Mods (14):
+- "ShrinkCart" | "AngelcoMilk.ShrinkCart" | "0.3.2"
+- "InfiniteAmmo" | "InfiniteAmmo" | "1.1.0"
+- "MapValueTracker" | "MapValueTracker" | "1.3.1"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "ScalerCore" | "Vippy.ScalerCore" | "1.1.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "MoreUIPanel" | "cn_xc.MoreUIPanel" | "0.3.0"
+- "CrewUpgrades" | "com.deegamenchill.crewupgrades" | "1.0.1"
+- "REPO Command Console" | "com.jameskieley.repo.commandconsole" | "2.3.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Enemy/Valuable Spawn Manager" | "soundedsquash.spawnmanager" | "[ip]"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 110
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 12
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: 12th Gen Intel(R) Core(TM) i7-12700F (20 threads)
+Memory: 32581 MB
+Graphics: NVIDIA GeForce RTX 3070 Ti (8017 MB, Direct3D11)
+Screen: 2560x1440
+Slowest frame this game: 4321 ms
+Most memory this game: 5977 MB
+Most texture memory this game: 1370 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (21):
+  EnemyDirector.Start: soundedsquash.spawnmanager (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemUpgrade.PlayerUpgrade: com.deegamenchill.crewupgrades (prefix), Vippy.SharedUpgradesPlus (prefix), com.deegamenchill.crewupgrades (postfix), Vippy.SharedUpgradesPlus (postfix), Vippy.SharedUpgradesPlus (finalizer)
+  LevelGenerator.GenerateDone: Tansinator.REPO.MapValueTracker (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObject.DestroyPhysGrabObjectRPC: ricketywrecked.repo.latejoinplus (prefix), Tansinator.REPO.MapValueTracker (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: Vippy.ScalerCore (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), Vippy.ScalerCore (postfix), com.deegamenchill.crewupgrades (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: Vippy.ScalerCore (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerTumble.SetupDone: Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), Vippy.ScalerCore (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.Awake: soundedsquash.spawnmanager (prefix), REPOLib (postfix)
+  RunManager.ChangeLevel: Vippy.ScalerCore (prefix), AngelcoMilk.ShrinkCart (prefix), ricketywrecked.repo.latejoinplus (prefix), soundedsquash.spawnmanager (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.ItemFetchName: Vippy.ScalerCore (prefix), ricketywrecked.repo.fixes (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.Start: Tansinator.REPO.MapValueTracker (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 15):
+  00:59:14 an error from HarmonyX
+  01:04:17 an error from Unity Log
+  01:05:19 Level 'Level - Shop Forest'
+  01:07:17 an error from Unity Log
+  01:07:29 an error from Unity Log
+  01:07:30 an error from Unity Log
+  01:16:04 Level 'Level - Wizard'
+  01:16:12 Level built in 8 s. Slowest step: rooms, 4 s from the first player to the last, Player 339.
+  01:19:18 Level built in 9 s. Slowest step: rooms, 4.5 s from the first player to the last, Player 339.
+  01:27:55 Level change has waited 45 s for Player 258 (still on the results screen, or their game isn't answering).
+  01:28:00 Level change waited 49 s for everyone's results screen; the last to finish: Player 258 (40 s after the others).
+  01:28:00 Level 'Level - Museum'
+  01:29:58 Level 'Level - Shop Harbor'
+  01:30:29 Level built in 11 s. Slowest step: rooms, 4 s from the first player to the last, Player 127.
+  01:39:35 Level 'Level - Manor'
+(end of settings)
+[Warning:  HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SteamManager and name LeaveLobby and parameters 
+[Error  : Unity Log] ArgumentException: Undefined target method for patch method static void CrewUpgrades.Patches.LobbyResetPatch::LeaveLobby_Postfix()
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+CrewUpgrades.Plugin.Awake () (at <f87c2721f7b04df4ac04c75d48192b4b>:0)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeMapValueTracker
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1775 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 15 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1033 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 2676 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1797 MB of 32581 MB, 83 MB of it from mods and scripts; textures 179 MB of 8017 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 13 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.7 ms (13 fonts).
+[Info   :LateJoinPlus] Timing: slowest frame so far 4321 ms, 7 s after start.
+[Warning:CrewUpgrades] Late-join sync for [steamid]: host avatar not found.
+   (seen 2 times in total)
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-08T17:59:58] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] CRAZY? I WAS CRAZY ONCE'; as typed: 'crazy? i was crazy once'.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 16 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 15 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 15 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 15 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 15 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 15 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 8 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 11 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 13 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 13 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+   (seen 6 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyTricycle and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPitCheck and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Timing: game memory 2898 MB of 32581 MB, 92 MB of it from mods and scripts; textures 426 MB of 8017 MB video memory.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+[Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 10 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host next: done - Going to the next level.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHunter and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyTick and name feetTransform
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Host next: done - Going to the next level.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadController and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyAttackStuckPhysObject and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateRoaming and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseBegin and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSneak and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChase and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseSlow and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseEnd and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateLookUnder and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadHalloween and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyGnome and name feetTransform
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host shop: done - Going to the shop.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $10K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $20K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $30K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $40K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $50K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $60K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $70K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $80K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $90K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $100K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $110K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $120K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $130K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $140K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $150K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $160K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $170K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $180K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $190K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $200K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $210K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $220K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $230K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $240K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $250K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $260K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $270K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $280K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $290K.
+[Info   :LateJoinPlus] [Admin] Host money.delta: done - Money set to $300K.
+[Info   :LateJoinPlus] Late joiner Player 186 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 186' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 186 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 186 finished loading in 7.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 33 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 33' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 33 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 33 finished loading in 7.5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 258 connected (shop). Catching them up.
+[Info   :LateJoinPlus] Late joiner Player 215 connected (shop). Catching them up.
+[Error  : Unity Log] RPC method 'UpdateAllDecorationsCompressed(Byte[], String[], String[], Byte[])' not found on object with PhotonView 4002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 186' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 34 messages (about 149 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 258' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 215' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 258 (without LateJoinPlus).
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 215 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 258 finished loading in 7.6 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'UpdateAllDecorationsCompressed' messages from 'Player 258' (player #4) (to object 4002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Late joiner Player 215 finished loading in 8.6 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 33' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 152 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 258' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 168 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 215' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 158 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 3412 MB of 32581 MB, 112 MB of it from mods and scripts; textures 569 MB of 8017 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 5 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Forest': OK | joins 4 (0 with LateJoinPlus), loaded 4 (avg 7.8 s, slowest 8.6 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 4, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 186' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 344 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 9 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 344 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 9 times in total)
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 5 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 33' peaked at 56 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyThinMan and name feetTransform
+[Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Timing: game memory 3930 MB of 32581 MB, 127 MB of it from mods and scripts; textures 895 MB of 8017 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 289 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 289' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] RPC method 'RPC_FlashlightFlicker(Boolean)' not found on object with PhotonView 6002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'RPC_FlashlightFlicker' messages from 'Player 289' (player #6) (to object 6002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 289 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 289 finished loading in 11.7 s (without LateJoinPlus).
+[Error  : Unity Log] RPC method 'RPC_FlashlightToggle(Boolean)' not found on object with PhotonView 6002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Error  : Unity Log] RPC method 'RPC_FlashlightColor(Single, Single, Single)' not found on object with PhotonView 6002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :LateJoinPlus] Uncovered 3 explored room(s) on Player 289's map (21 messages).
+[Info   :LateJoinPlus] Late joiner Player 233 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 233' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 233 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 233 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 3 explored room(s) on Player 233's map (19 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 289' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 233' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 6 KB in 41 messages (about 164 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 29 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 29' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 29 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 29 finished loading in 10.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 29's map (50 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 29' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 186 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 33 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 339 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 339' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 339 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 339 finished loading in 14.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 339's map (50 messages).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 339' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 25 messages (about 162 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 186 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 33 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 186 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 33 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :Lobby Guard] [Lobby Guard] Ignored 1 ReviveRPC message(s) from 'Player 258' (player #4): the game doesn't accept these from them, so it ignores them anyway (usually another mod, like GameTools' auto revive, not a cheat). Dropped before other mods react to them.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 186 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 4 (0 with LateJoinPlus), loaded 4 (avg 11.1 s, slowest 14.1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 4 (20 rooms) | extraction: opened for joiner 4, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 4 | slow catch-up steps 4 (slowest 25 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 215' peaked at 55 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 8 s. Slowest step: rooms, 4 s from the first player to the last, Player 339.
+[Info   :LateJoinPlus] Timing: game memory 4569 MB of 32581 MB, 135 MB of it from mods and scripts; textures 1329 MB of 8017 MB video memory.
+[Warning: Unity Log] [2026-12-08T18:18:25] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 8 not found when trying to remove
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 33' peaked at 37 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 339' peaked at 44 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: rooms, 4.5 s from the first player to the last, Player 339.
+[Info   :LateJoinPlus] [Slots] Player 339's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 339's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (2.2 m away, 2.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 240 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 240' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 240 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 240 finished loading in 8.1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 240's map (36 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 240' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 36 messages (about 144 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 343 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 343' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 343 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 343 finished loading in 9.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 10 explored room(s) on Player 343's map (70 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 343' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 45 messages (about 120 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 215 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 177 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 177' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 177 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 177 finished loading in 8.6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 10 explored room(s) on Player 177's map (76 messages).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 177' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 40 messages (about 92 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (6 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change has waited 45 s for Player 258 (still on the results screen, or their game isn't answering).
+[Info   :Lobby Guard] [Lobby Guard] You kicked 'Player 258' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Run] Level change waited 49 s for everyone's results screen; the last to finish: Player 258 (40 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 3 (0 with LateJoinPlus), loaded 3 (avg 8.8 s, slowest 9.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 3 (25 rooms) | extraction: opened for joiner 2, already had it 2, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 3 (slowest 24 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 339' peaked at 132 messages/s (flood limit 500); most data from one player 8 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 127 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 127' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 127 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 127 finished loading in 10.7 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 127' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Harbor': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 10.7 s, slowest 10.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 186' peaked at 66 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 339's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 339's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 33' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadow and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadowHalloween and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyOogly and name feetTransform
+[Info   :LateJoinPlus] [Run] Level built in 11 s. Slowest step: rooms, 4 s from the first player to the last, Player 127.
+[Info   :LateJoinPlus] [Slots] Player 339's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 339's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 177 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 4 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Warning:LateJoinPlus] Making a new Steam lobby so everyone can invite friends: 'Player 215' couldn't get into it (their game already holds this lobby's ID).
+[Info   :LateJoinPlus] New Steam lobby ready (109775242562537088); sent it to 7 player(s).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 128 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 128' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 128 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 128 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 10 explored room(s) on Player 128's map (72 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 128' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 29 messages (about 178 bytes each).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 755 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 240' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 755 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 240' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (2.0 m away, 1.7 m above their feet).
+[Warning:LateJoinPlus] Making a new Steam lobby so everyone can invite friends: 'Player 128' couldn't get into it (their game already holds this lobby's ID).
+[Info   :LateJoinPlus] New Steam lobby ready (109775242562817225); sent it to 8 player(s).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 177 took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 177 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 177 took Item Gun Tranq/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 177 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 177 took Item Gun Tranq/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 177 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 309 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 309' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 309 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 309 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Drone Indestructible/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 309's map (78 messages).
+[Info   :LateJoinPlus] [Slots] Player 339 put Item Drone Indestructible/1 in slot 2.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 309' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 37 messages (about 138 bytes each).
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 339 took Item Gun Shockwave/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (9 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 0 loading, 9 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 7.7 s, slowest 7.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (21 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 4 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 2, re-sent to players 19 | slow catch-up steps 2 (slowest 29 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 9 player(s) (0 on the results screen, 8 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 177' peaked at 63 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+=== Previous game session ===
+[21:18:39.780] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[21:18:42.894] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[21:18:42.894] [Warning:HarmonyX] AccessTools.Method: type is null
+[21:18:43.294] [Warning:HarmonyX] AccessTools.Field: Could not find field for type StatsManager and name playerUpgradeMapValueTracker
+   (seen 5 times in total)
+[21:18:47.428] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[21:18:47.431] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[21:18:47.431] [Info   :LateJoinPlus] Timing: start-up took 1964 ms.
+[21:18:47.432] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 15 Steam IDs, on).
+[21:18:47.432] [Info   :LateJoinPlus] Timing: late patches took 1066 ms.
+[21:18:47.469] [Warning:Unity Log] Unable to load font face for [] font asset.
+[21:18:47.755] [Info   :LateJoinPlus] Timing: slowest frame so far 2791 ms, 3 s after start.
+[21:18:47.755] [Info   :LateJoinPlus] Timing: game memory 1786 MB of 32581 MB, 63 MB of it from mods and scripts; textures 179 MB of 8017 MB video memory.
+[21:18:47.756] [Info   :LateJoinPlus] Timing: Chinese font set-up took 14 ms and 2 MB.
+[21:18:47.756] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.7 ms (13 fonts).
+[21:18:47.769] [Info   :LateJoinPlus] Timing: slowest frame so far 4550 ms, 7 s after start.
+[21:18:48.700] [Warning:CrewUpgrades] Late-join sync for [steamid]: host avatar not found.
+   (seen 5 times in total)
+[21:18:58.403] [Info   :Unity Log] leaving photon
+[21:18:58.406] [Info   :Unity Log] Leave to Main Menu
+[21:19:43.646] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 3 times in total)
+[21:20:21.333] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[21:20:21.350] [Warning:Unity Log] [2026-12-08T14:20:21] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Microphone (2- HyperX SoloCast)
+   (seen 5 times in total)
+[21:20:21.670] [Warning:Unity Log] Received RPC "UpdateMyPlayerVoiceChat" for viewID 16002 but this PhotonView does not exist! Was remote PV. Owner called. By: #16 'Player 191' Maybe GO was destroyed but RPC not cleaned up.
+[21:20:21.800] [Info   :LateJoinPlus] Waited 0.1 s for Player 191's Steam ID before loading their upgrades and name tag.
+[21:20:21.817] [Info   :LateJoinPlus] Waited 0.1 s for Player 212's Steam ID before loading their upgrades and name tag.
+[21:20:21.838] [Info   :LateJoinPlus] Waited 0.1 s for Player 61's Steam ID before loading their upgrades and name tag.
+[21:20:21.859] [Info   :LateJoinPlus] Waited 0.1 s for Player 164's Steam ID before loading their upgrades and name tag.
+[21:20:21.879] [Info   :LateJoinPlus] Waited 0.1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[21:20:23.255] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 61' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.256] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 255' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.257] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 150' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.257] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 212' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.258] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 121' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.259] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 184' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.259] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 164' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.260] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 72' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.260] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 191' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.260] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 118' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.262] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:20:23.263] [Info   :LateJoinPlus] Waited 0.1 s for Player 72's Steam ID before loading their upgrades and name tag.
+[21:20:23.264] [Info   :LateJoinPlus] Waited 0.1 s for Player 184's Steam ID before loading their upgrades and name tag.
+[21:20:23.264] [Info   :LateJoinPlus] Waited 0.1 s for Player 255's Steam ID before loading their upgrades and name tag.
+[21:20:23.264] [Info   :LateJoinPlus] Waited 0.1 s for Player 121's Steam ID before loading their upgrades and name tag.
+[21:20:23.265] [Info   :LateJoinPlus] Waited 0.1 s for Player 150's Steam ID before loading their upgrades and name tag.
+[21:20:24.349] [Warning:Unity Log] [2026-12-08T14:20:24] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 18008 found. Remote voice p#18 v#1 not linked.
+   (seen 3 times in total)
+[21:20:25.126] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 29 times in total)
+[21:20:25.127] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 25 times in total)
+[21:20:25.127] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 25 times in total)
+[21:20:25.128] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 25 times in total)
+[21:20:25.128] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 25 times in total)
+[21:20:25.128] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 25 times in total)
+[21:20:25.128] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 23 times in total)
+[21:20:25.129] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 23 times in total)
+[21:20:25.129] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 20 times in total)
+[21:20:25.130] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 23 times in total)
+[21:20:25.130] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 20 times in total)
+[21:20:25.130] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 22 times in total)
+[21:20:25.130] [Warning:HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+   (seen 5 times in total)
+[21:20:25.147] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeartHugger and name feetTransform
+   (seen 2 times in total)
+[21:20:25.153] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTick and name feetTransform
+[21:20:25.218] [Info   :LateJoinPlus] The host has not sent 12 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[21:20:25.650] [Error  :Unity Log] Failed to find a PhotonView with ID=610 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 3 times in total)
+[21:20:25.734] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[21:20:25.734] [Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 3 times in total)
+[21:20:25.734] [Info   :LateJoinPlus] Host room connections received: 12 matched our estimate, 0 corrected to the host's.
+[21:20:26.034] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[21:20:37.748] [Warning:Unity Log] BoxCollider does not support negative scale or size.
+   (seen 8 times in total)
+[21:20:43.183] [Info   :LateJoinPlus] Timing: game memory 2682 MB of 32581 MB, 100 MB of it from mods and scripts; textures 404 MB of 8017 MB video memory.
+[21:21:06.672] [Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 2 times in total)
+[21:21:06.672] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[21:25:01.917] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 642 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 164' Maybe GO was destroyed but RPC not cleaned up.
+[21:25:01.917] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 642 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 164' Maybe GO was destroyed but RPC not cleaned up.
+[21:29:11.850] [Info   :LateJoinPlus] Cosmetic boxes: 1 token(s) for this level, which you joined mid-level.
+[21:29:12.345] [Info   :Unity Log] leaving photon
+[21:29:12.407] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:29:12.412] [Info   :Unity Log] Leave to Main Menu
+[21:29:19.173] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[21:29:50.996] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 182' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:50.996] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 301' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:50.997] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 227' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:50.998] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 257' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:50.998] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 319' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:50.998] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 180' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:29:51.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 182's Steam ID before loading their upgrades and name tag.
+[21:29:51.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 227's Steam ID before loading their upgrades and name tag.
+[21:29:51.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 257's Steam ID before loading their upgrades and name tag.
+[21:29:51.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 301's Steam ID before loading their upgrades and name tag.
+[21:29:54.451] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyRobe and name feetTransform
+   (seen 3 times in total)
+[21:29:54.464] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyAnimal and name feetTransform
+[21:29:54.494] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyUpscream and name feetTransform
+[21:29:54.505] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTricycle and name feetTransform
+[21:29:54.511] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPitCheck and name feetTransform
+[21:29:54.511] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+[21:29:54.578] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyThinMan and name feetTransform
+   (seen 3 times in total)
+[21:29:54.667] [Info   :LateJoinPlus] The host has not sent 22 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[21:29:55.050] [Info   :LateJoinPlus] Waited 0.1 s for Player 319's Steam ID before loading their upgrades and name tag.
+[21:29:55.147] [Info   :LateJoinPlus] Waited 0.1 s for Player 180's Steam ID before loading their upgrades and name tag.
+[21:29:55.170] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[21:29:55.296] [Info   :LateJoinPlus] Host room connections received: 22 matched our estimate, 0 corrected to the host's.
+[21:29:55.351] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[21:30:13.268] [Info   :LateJoinPlus] Timing: game memory 3246 MB of 32581 MB, 109 MB of it from mods and scripts; textures 473 MB of 8017 MB video memory.
+[21:31:22.864] [Info   :LateJoinPlus] Waited 0.1 s for Player 182's Steam ID before loading their upgrades and name tag.
+[21:31:22.931] [Info   :LateJoinPlus] Waited 0.1 s for Player 180's Steam ID before loading their upgrades and name tag.
+[21:31:22.944] [Info   :LateJoinPlus] Waited 0.1 s for Player 227's Steam ID before loading their upgrades and name tag.
+[21:31:22.984] [Info   :LateJoinPlus] Waited 0.1 s for Player 319's Steam ID before loading their upgrades and name tag.
+[21:31:23.001] [Info   :LateJoinPlus] Waited 0.1 s for Player 301's Steam ID before loading their upgrades and name tag.
+[21:31:23.023] [Info   :LateJoinPlus] Waited 0.1 s for Player 257's Steam ID before loading their upgrades and name tag.
+[21:31:23.453] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 182' peaked at 685 messages/s (flood limit 500); most data from one player 126 KB/s (limit 100); 0 messages dropped.
+[21:34:12.157] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:34:41.197] [Info   :Unity Log] leaving photon
+[21:34:41.239] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:34:41.243] [Info   :Unity Log] Leave to Main Menu
+[21:34:47.893] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[21:35:01.043] [Info   :LateJoinPlus] Waited 0.1 s for Player 109's Steam ID before loading their upgrades and name tag.
+[21:35:01.114] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[21:35:01.153] [Info   :LateJoinPlus] Waited 0.1 s for Player 328's Steam ID before loading their upgrades and name tag.
+[21:35:01.238] [Info   :LateJoinPlus] [Moderators] Roles from the host: 1 moderator(s), 0 protected, 3 with LateJoinPlus.
+[21:35:01.311] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 109' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:35:01.311] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 328' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:35:56.393] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 109' peaked at 43 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[21:35:56.399] [Error  :Unity Log] RPC method 'UpdateAllDecorationsCompressed(Byte[], String[], String[], Byte[])' not found on object with PhotonView 2010. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[21:35:56.420] [Info   :LateJoinPlus] Waited 0.1 s for Player 109's Steam ID before loading their upgrades and name tag.
+[21:35:56.486] [Info   :LateJoinPlus] Waited 0.1 s for Player 328's Steam ID before loading their upgrades and name tag.
+[21:35:59.905] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'UpdateAllDecorationsCompressed' messages from 'Player 328' (player #2) (to object 2010): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[21:36:13.801] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 53 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 328' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[21:36:13.802] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 53 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 328' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[21:36:53.348] [Info   :LateJoinPlus] Waited 0.1 s for Player 109's Steam ID before loading their upgrades and name tag.
+[21:36:53.367] [Info   :LateJoinPlus] Waited 0.1 s for Player 328's Steam ID before loading their upgrades and name tag.
+[21:36:53.545] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 109' peaked at 256 messages/s (flood limit 500); most data from one player 29 KB/s (limit 100); 0 messages dropped.
+[21:37:05.249] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadController and name feetTransform
+   (seen 2 times in total)
+[21:37:05.253] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyAttackStuckPhysObject and name feetTransform
+   (seen 2 times in total)
+[21:37:05.254] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateRoaming and name feetTransform
+   (seen 2 times in total)
+[21:37:05.255] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseBegin and name feetTransform
+   (seen 2 times in total)
+[21:37:05.255] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSneak and name feetTransform
+   (seen 2 times in total)
+[21:37:05.255] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChase and name feetTransform
+   (seen 2 times in total)
+[21:37:05.255] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseSlow and name feetTransform
+   (seen 2 times in total)
+[21:37:05.256] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseEnd and name feetTransform
+   (seen 2 times in total)
+[21:37:05.256] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateLookUnder and name feetTransform
+   (seen 2 times in total)
+[21:37:05.257] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadHalloween and name feetTransform
+   (seen 2 times in total)
+[21:37:05.366] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHunter and name feetTransform
+[21:37:05.488] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHidden and name feetTransform
+[21:37:05.528] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTumbler and name feetTransform
+   (seen 2 times in total)
+[21:37:05.587] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyValuableThrower and name feetTransform
+[21:37:05.728] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyDuck and name feetTransform
+[21:39:34.914] [Warning:Unity Log] Item Item Health Pack Large/3 already exists in the dictionary
+[21:42:54.699] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:43:23.758] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 153 bytes each).
+[21:50:53.416] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 334' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:51:23.494] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 334' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 80 messages (about 73 bytes each).
+[21:54:21.065] [Info   :Unity Log] leaving photon
+[21:54:21.186] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:54:21.195] [Info   :Unity Log] Leave to Main Menu
+[21:54:33.971] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[21:54:34.217] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 327' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:54:48.661] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[21:55:07.444] [Error  :Unity Log] Ev Destroy Failed. Could not find PhotonView with instantiationId 12. Sent by actorNr: 1
+   (seen 299 times in total)
+[21:55:10.245] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 33 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[21:55:10.267] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[21:57:20.481] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 103 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[21:57:20.613] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[21:58:42.283] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[21:58:42.635] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 109 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[21:58:56.954] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[21:58:57.725] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 42 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[22:04:03.245] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 137 messages/s (flood limit 500); most data from one player 29 KB/s (limit 100); 0 messages dropped.
+[22:04:03.342] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:05:41.434] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:05:41.564] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 494 messages/s (flood limit 500); most data from one player 89 KB/s (limit 100); 0 messages dropped.
+[22:05:57.884] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:05:58.594] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 68 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[22:06:00.463] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBeamer and name feetTransform
+[22:08:14.870] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 165' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:08:44.924] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 165' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 156 bytes each).
+[22:10:55.352] [Info   :R.E.P.O Fixes+] Pupil size messages: held back 27 in the last minute (at most 10 a second go out).
+[22:11:15.090] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:11:15.117] [Info   :LateJoinPlus] Waited 0.1 s for Player 165's Steam ID before loading their upgrades and name tag.
+[22:11:15.238] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 128 messages/s (flood limit 500); most data from one player 27 KB/s (limit 100); 0 messages dropped.
+[22:13:18.935] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:13:18.954] [Info   :LateJoinPlus] Waited 0.1 s for Player 165's Steam ID before loading their upgrades and name tag.
+[22:13:19.607] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 351 messages/s (flood limit 500); most data from one player 57 KB/s (limit 100); 0 messages dropped.
+[22:13:39.074] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:13:39.094] [Info   :LateJoinPlus] Waited 0.1 s for Player 165's Steam ID before loading their upgrades and name tag.
+[22:13:39.645] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 66 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[22:14:05.721] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 297' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:14:18.974] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 4 times in total)
+[22:14:35.795] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 297' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 5 messages (about 84 bytes each).
+[22:15:09.920] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 99' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:15:39.977] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 99' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[22:17:39.263] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 297' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:17:46.766] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[22:18:09.330] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 297' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 13 messages (about 111 bytes each).
+[22:20:02.822] [Info   :LateJoinPlus] Waited 0.1 s for Player 327's Steam ID before loading their upgrades and name tag.
+[22:20:02.899] [Info   :LateJoinPlus] Waited 0.1 s for Player 99's Steam ID before loading their upgrades and name tag.
+[22:20:03.381] [Info   :LateJoinPlus] Waited 0.1 s for Player 297's Steam ID before loading their upgrades and name tag.
+[22:20:03.626] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 327' peaked at 219 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+[22:22:16.154] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 33' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
