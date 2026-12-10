@@ -1,0 +1,1232 @@
+LateJoinPlus bug report 20261210-091717-59f801
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Desert"
+players: 7
+language: "en-US"
+test: false
+
+Mods (13):
+- "NoItemSpawnLimit" | "HeroHanex.NoItemSpawnLimit" | "1.0.9"
+- "InfiniteAmmo" | "InfiniteAmmo" | "1.1.0"
+- "More Shop Items" | "Jettcodey.MoreShopItems" | "4.3.2"
+- "NoGunSpread" | "Lazarus.NoGunSpread" | "1.0.0"
+- "ScalerCore" | "Vippy.ScalerCore" | "1.1.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "Medic Mod" | "com.callmehill.medic" | "1.1.4"
+- "Pocket Cart" | "com.sunwu.pocket_cart" | "2.2.0"
+- "Minimum One Box" | "minimum.one.box" | "1.0.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 7 7435HS  (16 threads)
+Memory: 11972 MB
+Graphics: NVIDIA GeForce RTX 4060 Laptop GPU (7956 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 3370 ms
+Most memory this game: 5971 MB
+Most texture memory this game: 1231 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (21):
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemGun.Update: InfiniteAmmo (prefix), Lazarus.NoGunSpread (postfix)
+  LevelGenerator.GenerateDone: HeroHanex.NoItemSpawnLimit (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.Instantiate: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.InstantiateRoomObject: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObject.Awake: com.sunwu.pocket_cart (postfix), Vippy.ScalerCore (postfix)
+  PlayerAvatar.Awake: com.callmehill.medic (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix)
+  PlayerHealth.Hurt: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.SharedUpgradesPlus (postfix), Vippy.ScalerCore (postfix)
+  PlayerTumble.SetupDone: Vippy.SharedUpgradesPlus (postfix), Vippy.ScalerCore (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix), Vippy.ScalerCore (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.Start: Jettcodey.MoreShopItems (postfix), Vippy.ScalerCore (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  PunManager.TruckPopulateItemVolumes: HeroHanex.NoItemSpawnLimit (prefix), Jettcodey.MoreShopItems (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (postfix)
+  RunManager.ChangeLevel: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.SharedUpgradesPlus (postfix), Vippy.ScalerCore (postfix)
+  ShopManager.ShopInitialize: Vippy.SharedUpgradesPlus (prefix), Jettcodey.MoreShopItems (prefix)
+Timeline (last 22):
+  15:02:32 an error from HarmonyX
+  15:09:19 an error from Unity Log
+  16:31:33 an error from Unity Log
+  16:31:33 an error from Unity Log
+  17:06:20 an error from Unity Log
+  17:12:01 an error from Unity Log
+  17:12:41 an error from Unity Log
+  17:16:29 an error from Unity Log
+  17:16:44 an error from Unity Log
+  17:17:05 an error from Unity Log
+  17:17:29 an error from Unity Log
+  17:24:23 an error from Unity Log
+  17:37:52 an error from Unity Log
+  17:38:13 an error from Unity Log
+  17:42:01 an error from Unity Log
+  17:42:19 an error from Unity Log
+  17:44:14 an error from Unity Log
+  17:45:09 an error from Unity Log
+  17:51:37 an error from Unity Log
+  17:59:29 an error from Unity Log
+  18:04:41 an error from Unity Log
+  18:13:22 an error from Unity Log
+(end of settings)
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 2255 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1214 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 3370 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1462 MB of 11972 MB, 90 MB of it from mods and scripts; textures 90 MB of 7956 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 16 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.7 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 2045 MB of 11972 MB, 79 MB of it from mods and scripts; textures 310 MB of 7956 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-10T06:09:18] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 35' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 26' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 39' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 7001. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 12 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+   (seen 23 times in total)
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 60 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 40 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyTricycle and name feetTransform
+   (seen 3 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 36 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 36 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 36 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 36 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 36 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 24 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 24 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 33 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 33 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPitCheck and name feetTransform
+   (seen 5 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+   (seen 5 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 10' (player #7) (to object 7009): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Timing: game memory 2622 MB of 11972 MB, 87 MB of it from mods and scripts; textures 469 MB of 7956 MB video memory.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 10' peaked at 141 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 106 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 76 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyBeamer and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 20 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 30 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyGnome and name feetTransform
+   (seen 8 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+   (seen 10 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 143 messages/s (flood limit 500); most data from one player 27 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 3294 MB of 11972 MB, 102 MB of it from mods and scripts; textures 588 MB of 7956 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 131 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 327 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 26' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 327 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 26' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 81 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemySnatcher and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemySnatcherBackKickHurt and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemySpinny and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyValuableExplosion and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type ParticleScriptExplosion and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyDuck and name feetTransform
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 132 messages/s (flood limit 500); most data from one player 32 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 106 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 83 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyUpscream and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyThinMan and name feetTransform
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "OverrideDisableSpecialGrabPowersSetRPC" for viewID 4073 but this PhotonView does not exist! Was remote PV. Owner called. By: #04 'Player 39' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 153 messages/s (flood limit 500); most data from one player 36 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 663 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 663 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 39' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 663 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 10' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 663 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 26' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 138 messages/s (flood limit 500); most data from one player 23 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "ImpactLightRPC" for viewID 697 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 77 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadow and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyShadowHalloween and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeartHugger and name feetTransform
+[Warning: Unity Log] Received RPC "UpdatePlayerTargetRPC" for viewID 888 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 156 messages/s (flood limit 500); most data from one player 34 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 91 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 39's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 26's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 35' peaked at 119 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyBombThrower and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyTumbler and name feetTransform
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyTick and name feetTransform
+[Info   :LateJoinPlus] Timing: game memory 3915 MB of 11972 MB, 118 MB of it from mods and scripts; textures 955 MB of 7956 MB video memory.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 3350 MB of 11972 MB, 97 MB of it from mods and scripts; textures 729 MB of 7956 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning: Unity Log] Received RPC "UpdateMyPlayerVoiceChat" for viewID 7002 but this PhotonView does not exist! Was remote PV. Owner called. By: #07 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for R's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'R' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 28' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 54' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 55' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 42' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 52' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-10T07:31:32] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 8008 found. Remote voice p#8 v#1 not linked.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] The host has not sent 9 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'R' (player #1) (to object 1092): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 37' (player #4) (to object 4023): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Host room connections received: 9 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 36' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Timing: game memory 3979 MB of 11972 MB, 103 MB of it from mods and scripts; textures 942 MB of 7956 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 36' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 152 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 22' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 22' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 26 messages (about 168 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Ignored 1 HealOtherRPC message(s) from 'Player 37' (player #4): the game doesn't accept these from them, so it ignores them anyway (usually another mod, like GameTools' auto revive, not a cheat). Dropped before other mods react to them.
+[Info   :LateJoinPlus] Cosmetic boxes: 1 token(s) for this level, which you joined mid-level.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for R's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 52's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 22's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'R' peaked at 404 messages/s (flood limit 500); most data from one player 83 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'R' peaked at 151 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for R's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 22's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 52's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 42's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for R's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 52's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 22's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'R' peaked at 110 messages/s (flood limit 500); most data from one player 19 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHunter and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyValuableThrower and name feetTransform
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 527 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 55' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 527 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 55' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] [2026-12-10T07:50:21] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 4 not found when trying to remove
+   (seen 11 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for R's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 28's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 22's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'R' peaked at 213 messages/s (flood limit 500); most data from one player 43 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 40' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[Warning: Unity Log] [2026-12-10T08:03:49] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 마이크 배열 (Realtek(R) Audio)
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] [L'; as typed: '[L'.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Warning: Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_10_17_03_45
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 50' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 15 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 50' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 26 messages (about 79 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 29 messages (about 123 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 37' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 26 messages (about 127 bytes each).
+[Info   : Unity Log] Master client left...
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] Server name on the list: '[NO MOD]KR MIC ON 20++'; as typed: '[L'.
+[Info   :LateJoinPlus] Asked for the server list name '[LateJoinPlus] [NO MOD]KR MIC ON 20++'.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Error  : Unity Log] Failed to join room: Game closed
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadController and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyAttackStuckPhysObject and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateRoaming and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseBegin and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSneak and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChase and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseSlow and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseEnd and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyStateLookUnder and name feetTransform
+   (seen 2 times in total)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadHalloween and name feetTransform
+   (seen 2 times in total)
+[Info   :LateJoinPlus] The host has not sent 6 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 37' (player #1) (to object 1017): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] Host room connections received: 6 matched our estimate, 0 corrected to the host's.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 20' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 96 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 9' (player #4) (to object 4001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 159 bytes each).
+[Info   :LateJoinPlus] Cosmetic boxes: 1 token(s) for this level, which you joined mid-level.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 184 messages/s (flood limit 500); most data from one player 27 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 154 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 154 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 9' (player #5) (to object 1047): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 435 messages/s (flood limit 500); most data from one player 80 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 90 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemySlowMouth and name feetTransform
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 30' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 398 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 398 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 30' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 163 bytes each).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 157 messages/s (flood limit 500); most data from one player 32 KB/s (limit 100); 0 messages dropped.
+[Warning:Lobby Guard] [Lobby Guard] 'Player 37' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]) is flooding the lobby (615 messages per second; limit 500). Tell the host; no local player block applied.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 53' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 15 messages (about 87 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 53' (player #7) (to object 1119): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 621 messages/s (flood limit 500); most data from one player 92 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 584 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 584 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 143 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadGrabber and name feetTransform
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 53' (player #8) (to object 1166): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 53' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 11 messages (about 109 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 13' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 163 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 152 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 14 messages (about 106 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 3' (player #11) (to object 11001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 21' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 21' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 8's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 235 messages/s (flood limit 500); most data from one player 29 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 43' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 43' (player #13) (to object 1200): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #13' (player #13, Steam ID unknown), first 30 s: busiest second 4 KB in 28 messages (about 163 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 4548 MB of 11972 MB, 144 MB of it from mods and scripts; textures 1231 MB of 7956 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 20' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 152 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 510 messages/s (flood limit 500); most data from one player 89 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 120 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joined: '몽' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner '몽' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 159 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 18' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 18' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 31 messages (about 168 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 53' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 16 messages (about 96 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 31' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #18' (player #18, Steam ID unknown), first 30 s: busiest second 2 KB in 17 messages (about 127 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 7' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 159 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 56' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 56' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 168 bytes each).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 181 messages/s (flood limit 500); most data from one player 38 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 44' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 44' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 53' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 17 messages (about 111 bytes each).
+[Warning: Unity Log] Received RPC "PlayerExpressionStopRPC" for viewID 22002 but this PhotonView does not exist! Was remote PV. Owner called. By: #22 'Player 53' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 451 messages/s (flood limit 500); most data from one player 72 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 56's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 37' peaked at 161 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+=== Previous game session ===
+(earlier lines left out)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[07:30:42.935] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[07:30:42.937] [Warning:HarmonyX] AccessTools.Method: type is null
+[07:30:44.741] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[07:30:44.746] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[07:30:44.746] [Info   :LateJoinPlus] Timing: start-up took 2126 ms.
+[07:30:44.746] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[07:30:44.747] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[07:30:44.747] [Info   :LateJoinPlus] Timing: late patches took 1317 ms.
+[07:30:44.786] [Warning:Unity Log] Unable to load font face for [] font asset.
+[07:30:45.134] [Info   :LateJoinPlus] Timing: slowest frame so far 3443 ms, 3 s after start.
+[07:30:45.134] [Info   :LateJoinPlus] Timing: game memory 1480 MB of 11972 MB, 103 MB of it from mods and scripts; textures 90 MB of 7956 MB video memory.
+[07:30:45.134] [Info   :LateJoinPlus] Timing: Chinese font set-up took 19 ms and 1 MB.
+[07:30:45.135] [Info   :LateJoinPlus] Timing: the 3-second font scan took 2.2 ms (13 fonts).
+[07:30:55.943] [Info   :Unity Log] leaving photon
+[07:30:55.954] [Info   :Unity Log] Leave to Main Menu
+[07:31:13.311] [Info   :LateJoinPlus] Timing: game memory 2281 MB of 11972 MB, 88 MB of it from mods and scripts; textures 360 MB of 7956 MB video memory.
+[07:32:20.841] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[07:32:26.193] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[07:32:29.451] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[07:32:29.475] [Warning:Unity Log] [2026-12-09T22:32:29] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 마이크 배열 (Realtek(R) Audio)
+   (seen 2 times in total)
+[07:32:29.780] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 49' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:32:29.780] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 48' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:32:29.780] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 41' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:32:29.780] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 33' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:32:32.707] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:32:32.708] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:32:32.708] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:32:32.709] [Info   :LateJoinPlus] Waited 0.1 s for Player 41's Steam ID before loading their upgrades and name tag.
+[07:32:36.281] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 221 times in total)
+[07:32:36.281] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyRobe and name feetTransform
+   (seen 7 times in total)
+[07:32:36.281] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 205 times in total)
+[07:32:36.283] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 205 times in total)
+[07:32:36.283] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 205 times in total)
+[07:32:36.283] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 205 times in total)
+[07:32:36.284] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 205 times in total)
+[07:32:36.284] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 184 times in total)
+[07:32:36.284] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 194 times in total)
+[07:32:36.285] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 189 times in total)
+[07:32:36.285] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 136 times in total)
+[07:32:36.285] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 136 times in total)
+[07:32:36.285] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 119 times in total)
+[07:32:36.415] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBeamer and name feetTransform
+   (seen 7 times in total)
+[07:32:36.542] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBang and name feetTransform
+   (seen 18 times in total)
+[07:32:36.544] [Warning:HarmonyX] AccessTools.Field: Could not find field for type ParticleScriptExplosion and name feetTransform
+   (seen 21 times in total)
+[07:32:36.545] [Warning:HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+   (seen 71 times in total)
+[07:32:36.745] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeartHugger and name feetTransform
+   (seen 5 times in total)
+[07:32:36.874] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyGnome and name feetTransform
+   (seen 24 times in total)
+[07:32:37.064] [Error  :Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 1288. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[07:32:37.184] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 49' (player #1) (to object 1296): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[07:32:37.341] [Error  :Unity Log] Failed to find a PhotonView with ID=261 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 3 times in total)
+[07:32:37.558] [Warning:Unity Log] Received RPC "ModuleConnectionSetRPC" for viewID 258 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 49' Maybe GO was destroyed but RPC not cleaned up.
+[07:32:40.354] [Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+   (seen 60 times in total)
+[07:32:45.999] [Warning:LateJoinPlus] Joined mid-level: the host's late-join mod set up 1 level piece(s) that never reached this game (no floors or walls there). Nothing on this side can rebuild them; the next level loads fresh.
+[07:32:46.913] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[07:33:31.896] [Info   :Unity Log] leaving photon
+[07:33:31.982] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[07:33:31.986] [Info   :Unity Log] Leave to Main Menu
+[07:33:42.953] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[07:33:54.815] [Warning:Unity Log] [2026-12-09T22:33:54] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[07:33:56.018] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 29' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.018] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.018] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 46' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.018] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 34' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.019] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 51' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.019] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 47' (player #31, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.019] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:33:56.020] [Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[07:33:56.020] [Info   :LateJoinPlus] Waited 0.1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[07:33:56.020] [Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[07:33:56.021] [Info   :LateJoinPlus] Waited 0.1 s for Player 51's Steam ID before loading their upgrades and name tag.
+[07:33:56.021] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[07:33:58.165] [Warning:Unity Log] [2026-12-09T22:33:58] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 31008 found. Remote voice p#31 v#7 not linked.
+   (seen 2 times in total)
+[07:33:59.540] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBombThrower and name feetTransform
+   (seen 7 times in total)
+[07:33:59.723] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyOogly and name feetTransform
+   (seen 6 times in total)
+[07:33:59.725] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+   (seen 19 times in total)
+[07:33:59.801] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyUpscream and name feetTransform
+   (seen 8 times in total)
+[07:33:59.873] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTick and name feetTransform
+   (seen 6 times in total)
+[07:33:59.952] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemySlowMouth and name feetTransform
+   (seen 7 times in total)
+[07:34:00.029] [Info   :LateJoinPlus] The host has not sent 16 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[07:34:00.536] [Info   :LateJoinPlus] Waited 0.1 s for Player 47's Steam ID before loading their upgrades and name tag.
+[07:34:00.653] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[07:34:00.803] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[07:34:00.803] [Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+[07:34:01.044] [Info   :LateJoinPlus] Host room connections received: 16 matched our estimate, 0 corrected to the host's.
+[07:34:01.044] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[07:34:13.341] [Info   :LateJoinPlus] Timing: game memory 2965 MB of 11972 MB, 113 MB of it from mods and scripts; textures 771 MB of 7956 MB video memory.
+[07:37:01.964] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 29' peaked at 676 messages/s (flood limit 500); most data from one player 125 KB/s (limit 100); 0 messages dropped.
+[07:37:02.062] [Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[07:37:02.068] [Info   :LateJoinPlus] Waited 0.1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[07:37:02.097] [Info   :LateJoinPlus] Waited 0.1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[07:37:02.119] [Info   :LateJoinPlus] Waited 0.1 s for Player 51's Steam ID before loading their upgrades and name tag.
+[07:37:02.126] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[07:37:02.148] [Info   :LateJoinPlus] Waited 0.1 s for Player 47's Steam ID before loading their upgrades and name tag.
+[07:37:02.197] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[07:37:43.384] [Info   :LateJoinPlus] Timing: game memory 3670 MB of 11972 MB, 119 MB of it from mods and scripts; textures 881 MB of 7956 MB video memory.
+[07:39:09.703] [Info   :Unity Log] leaving photon
+[07:39:09.798] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[07:39:09.804] [Info   :Unity Log] Leave to Main Menu
+[07:39:21.481] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[07:39:42.104] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game closed"); retrying the same lobby in 5s (1/4).
+[07:39:43.375] [Info   :LateJoinPlus] Timing: game memory 3106 MB of 11972 MB, 101 MB of it from mods and scripts; textures 615 MB of 7956 MB video memory.
+[07:39:47.163] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game closed"); retrying the same lobby in 5s (2/4).
+[07:39:52.683] [Info   :R.E.P.O Fixes+] [Lobby join retry] Joined after 2 retries.
+[07:39:53.411] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:39:53.411] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:39:53.412] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:39:53.413] [Info   :LateJoinPlus] Waited 0.1 s for Player 41's Steam ID before loading their upgrades and name tag.
+[07:39:53.671] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 49' (player #1) (to object 1346): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[07:39:53.763] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 49' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:39:53.763] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 48' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:39:53.765] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 41' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:39:53.765] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 33' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:40:07.724] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[07:40:17.099] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 473 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 48' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[07:40:17.100] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 473 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 48' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[07:40:24.274] [Error  :Unity Log] Ev Destroy Failed. Could not find PhotonView with instantiationId 1354. Sent by actorNr: 1
+   (seen 3744 times in total)
+[07:40:27.571] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:40:27.591] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:40:27.604] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:40:27.862] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 83 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[07:40:27.945] [Info   :LateJoinPlus] Waited 0.1 s for Player 41's Steam ID before loading their upgrades and name tag.
+[07:40:37.484] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHunter and name feetTransform
+   (seen 9 times in total)
+[07:40:37.584] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadGrabber and name feetTransform
+   (seen 7 times in total)
+[07:40:37.627] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyThinMan and name feetTransform
+   (seen 5 times in total)
+[07:42:13.410] [Info   :LateJoinPlus] Timing: game memory 3651 MB of 11972 MB, 112 MB of it from mods and scripts; textures 810 MB of 7956 MB video memory.
+[07:45:40.622] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 45' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:45:43.622] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 24' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[07:45:51.025] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 10 times in total)
+[07:46:10.800] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 45' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 9 messages (about 105 bytes each).
+[07:46:12.811] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 24' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 27 messages (about 94 bytes each).
+[07:52:20.988] [Warning:Unity Log] Received RPC "SetDisabledRPC" for viewID 1358 but this PhotonView does not exist! Was remote PV. Owner called. By: #01 'Player 49' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[07:52:21.332] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:52:21.382] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:52:21.438] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:52:21.508] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[07:52:21.524] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[07:52:21.796] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 169 messages/s (flood limit 500); most data from one player 34 KB/s (limit 100); 0 messages dropped.
+[07:52:41.291] [Error  :Unity Log] Screen position out of view frustum (screen pos 0.000000, 0.000000, 265.299988) (Camera rect 0 0 1024 1024)
+   (seen 6 times in total)
+[07:54:03.337] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:54:03.405] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:54:03.430] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:54:03.486] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[07:54:03.528] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[07:54:03.586] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 98 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[07:54:25.927] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[07:54:25.965] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[07:54:26.045] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[07:54:26.089] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[07:54:26.126] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[07:54:26.696] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 104 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[07:54:38.450] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyShadow and name feetTransform
+   (seen 6 times in total)
+[07:54:38.454] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyShadowHalloween and name feetTransform
+   (seen 6 times in total)
+[07:54:38.532] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTumbler and name feetTransform
+   (seen 5 times in total)
+[07:54:38.565] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyValuableThrower and name feetTransform
+   (seen 7 times in total)
+[07:54:38.590] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBirthdayBoy and name feetTransform
+   (seen 8 times in total)
+[07:54:38.642] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyTricycle and name feetTransform
+   (seen 6 times in total)
+[07:54:38.646] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPitCheck and name feetTransform
+   (seen 13 times in total)
+[08:05:01.146] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:05:01.187] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:05:01.229] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:05:01.308] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[08:05:01.350] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[08:05:01.643] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 225 messages/s (flood limit 500); most data from one player 38 KB/s (limit 100); 0 messages dropped.
+[08:08:45.580] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:08:45.606] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:08:45.675] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:08:45.744] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[08:08:45.766] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[08:08:46.418] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at Player 42 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[08:09:34.532] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:09:34.548] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:09:34.621] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 113 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[08:09:34.670] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:09:34.682] [Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[08:09:47.443] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemySnatcher and name feetTransform
+   (seen 7 times in total)
+[08:09:47.447] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemySnatcherBackKickHurt and name feetTransform
+   (seen 7 times in total)
+[08:09:47.552] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHidden and name feetTransform
+   (seen 6 times in total)
+[08:09:47.595] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyAnimal and name feetTransform
+   (seen 7 times in total)
+[08:09:47.600] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBowtie and name feetTransform
+   (seen 5 times in total)
+[08:09:59.984] [Warning:Unity Log] [2026-12-09T23:09:59] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #1 of player 17 not found when trying to remove
+   (seen 3 times in total)
+[08:20:48.141] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 27' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:20:48.141] [Warning:Lobby Guard] [Lobby Guard] Suspicious name: 'Player 27', player #18 (name shortened: 2 odd characters).
+[08:21:18.285] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 27' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 9 messages (about 106 bytes each).
+[08:22:18.216] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:22:18.251] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:22:18.272] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:22:18.559] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 186 messages/s (flood limit 500); most data from one player 36 KB/s (limit 100); 0 messages dropped.
+[08:23:13.866] [Info   :LateJoinPlus] Timing: game memory 4201 MB of 11972 MB, 122 MB of it from mods and scripts; textures 1071 MB of 7956 MB video memory.
+[08:25:31.415] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:25:31.441] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:25:31.499] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:25:31.800] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 120 messages/s (flood limit 500); most data from one player 19 KB/s (limit 100); 0 messages dropped.
+[08:26:00.348] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:26:00.396] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:26:00.416] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:26:00.903] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 114 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[08:26:08.798] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadController and name feetTransform
+   (seen 7 times in total)
+[08:26:08.802] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyAttackStuckPhysObject and name feetTransform
+   (seen 7 times in total)
+[08:26:08.803] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateRoaming and name feetTransform
+   (seen 7 times in total)
+[08:26:08.803] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseBegin and name feetTransform
+   (seen 7 times in total)
+[08:26:08.804] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSneak and name feetTransform
+   (seen 7 times in total)
+[08:26:08.804] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChase and name feetTransform
+   (seen 7 times in total)
+[08:26:08.804] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseSlow and name feetTransform
+   (seen 7 times in total)
+[08:26:08.804] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateChaseEnd and name feetTransform
+   (seen 7 times in total)
+[08:26:08.804] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateLookUnder and name feetTransform
+   (seen 7 times in total)
+[08:26:08.805] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHeadHalloween and name feetTransform
+   (seen 7 times in total)
+[08:33:43.189] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 153 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[08:33:43.271] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:33:43.291] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:33:43.319] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:35:59.924] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:35:59.966] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:35:59.986] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:36:00.227] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at Player 42 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[08:36:04.421] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 541 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 25 times in total)
+[08:36:04.421] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 541 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 25 times in total)
+[08:36:37.052] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:36:37.066] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:36:37.079] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:36:37.401] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 112 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[08:36:44.983] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyDuck and name feetTransform
+   (seen 6 times in total)
+[08:37:56.936] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 46' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:38:26.143] [Info   :Lobby Guard] [Lobby Guard] Joiner 'player #19' (player #19, Steam ID unknown), first 30 s: busiest second 5 KB in 31 messages (about 168 bytes each).
+[08:39:34.701] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 38' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:40:04.810] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 38' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[08:47:32.781] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:47:32.801] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[08:47:32.815] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:47:32.837] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:47:33.081] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 198 messages/s (flood limit 500); most data from one player 38 KB/s (limit 100); 0 messages dropped.
+[08:49:03.792] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:49:33.980] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[08:50:29.316] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 109 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[08:50:29.384] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[08:50:29.398] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:50:29.419] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:50:29.599] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:51:00.339] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[08:51:00.359] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[08:51:00.374] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[08:51:00.437] [Info   :LateJoinPlus] Waited 0.1 s for Player 48's Steam ID before loading their upgrades and name tag.
+[08:51:00.464] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 138 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[08:55:07.861] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:55:38.009] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 168 bytes each).
+[08:57:02.357] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[08:57:31.477] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 160 bytes each).
+[09:00:08.095] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:00:08.129] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:00:08.152] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:00:08.251] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:00:08.266] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 201 messages/s (flood limit 500); most data from one player 39 KB/s (limit 100); 0 messages dropped.
+[09:02:13.710] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:02:13.744] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:02:13.758] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:02:13.873] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:02:14.035] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 111 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[09:02:20.464] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 144 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 11' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 32 times in total)
+[09:02:20.465] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 144 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 11' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 32 times in total)
+[09:02:32.651] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:02:32.700] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:02:32.723] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:02:32.820] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:02:33.094] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 125 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[09:14:13.656] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:14:13.676] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:14:13.710] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:14:13.794] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:14:14.009] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 228 messages/s (flood limit 500); most data from one player 50 KB/s (limit 100); 0 messages dropped.
+[09:16:40.893] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 128 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[09:16:40.948] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:16:40.975] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:16:40.989] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:16:41.078] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:16:57.439] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:16:57.451] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:16:57.475] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:16:57.601] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:16:57.988] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 129 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[09:21:15.071] [Info   :Lobby Guard] [Lobby Guard] Joined: '웅' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[09:21:44.313] [Info   :Lobby Guard] [Lobby Guard] Joiner '웅' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 28 messages (about 73 bytes each).
+[09:26:35.236] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:26:35.265] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:26:35.300] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:26:35.362] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 280 messages/s (flood limit 500); most data from one player 54 KB/s (limit 100); 0 messages dropped.
+[09:26:35.398] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:28:37.199] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 146 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[09:28:37.281] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:28:37.300] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:28:37.328] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:28:37.418] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:28:56.699] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:28:56.719] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:28:56.747] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:28:56.837] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:28:57.419] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 159 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+[09:30:56.096] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 32' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[09:31:26.416] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 32' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[09:35:52.759] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[09:36:14.299] [Warning:Unity Log] Received RPC "DiscoverRPC" for viewID 979 but this PhotonView does not exist! Was remote PV. Remote called. By: #10 'Player 33' Maybe GO was destroyed but RPC not cleaned up.
+[09:36:22.956] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 25 messages (about 128 bytes each).
+[09:38:44.288] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:38:44.292] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:38:44.313] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:38:44.383] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:38:44.460] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:38:44.775] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 202 messages/s (flood limit 500); most data from one player 35 KB/s (limit 100); 0 messages dropped.
+[09:40:52.773] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:40:52.798] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:40:52.808] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:40:52.876] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:40:52.896] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:40:53.543] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 100 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[09:41:09.984] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:41:09.997] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:41:10.024] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:41:10.037] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:41:10.113] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:41:10.652] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 166 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
+[09:54:36.589] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:54:36.615] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:54:36.650] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:54:36.661] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:54:36.682] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 254 messages/s (flood limit 500); most data from one player 49 KB/s (limit 100); 0 messages dropped.
+[09:54:36.739] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:57:21.492] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:57:21.518] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:57:21.527] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:57:21.539] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:57:21.616] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:57:21.809] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 119 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[09:57:40.766] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[09:57:40.806] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[09:57:40.848] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[09:57:40.860] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[09:57:40.896] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 158 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+[09:57:40.936] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[09:57:47.777] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemySpinny and name feetTransform
+   (seen 3 times in total)
+[09:57:47.781] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyValuableExplosion and name feetTransform
+   (seen 3 times in total)
+[10:06:40.755] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:06:40.796] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:06:40.802] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 211 messages/s (flood limit 500); most data from one player 47 KB/s (limit 100); 0 messages dropped.
+[10:06:40.803] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:06:40.816] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:06:40.879] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:06:45.118] [Info   :LateJoinPlus] Timing: game memory 4747 MB of 11972 MB, 146 MB of it from mods and scripts; textures 1186 MB of 7956 MB video memory.
+[10:08:32.262] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:08:32.276] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:08:32.297] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:08:32.338] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:08:32.421] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:08:32.584] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 116 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[10:09:03.450] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:09:03.463] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:09:03.484] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:09:03.504] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:09:03.601] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:09:03.773] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 163 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[10:21:19.186] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:21:19.192] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:21:19.213] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:21:19.234] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:21:19.277] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:21:19.842] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 171 messages/s (flood limit 500); most data from one player 30 KB/s (limit 100); 0 messages dropped.
+[10:22:24.413] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:22:24.427] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:22:24.454] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:22:24.516] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:22:24.579] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:22:25.186] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 125 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[10:22:45.162] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:22:45.175] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:22:45.196] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:22:45.217] [Info   :LateJoinPlus] Waited 0.1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[10:22:45.278] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 176 messages/s (flood limit 500); most data from one player 27 KB/s (limit 100); 0 messages dropped.
+[10:22:45.341] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:29:12.148] [Warning:Unity Log] Received RPC "DollarValueSetRPC" for viewID 465 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 49' Maybe GO was destroyed but RPC not cleaned up.
+[10:30:08.055] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[10:30:38.249] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 16' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 29 messages (about 87 bytes each).
+[10:33:32.881] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:33:32.960] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:33:32.973] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:33:33.056] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:33:33.407] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 181 messages/s (flood limit 500); most data from one player 38 KB/s (limit 100); 0 messages dropped.
+[10:35:07.913] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:35:07.925] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:35:07.938] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:35:07.996] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:35:08.141] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 126 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[10:35:32.269] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 25' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[10:35:35.285] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 129 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[10:35:35.414] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:35:35.451] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:35:35.475] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:35:35.575] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:35:35.637] [Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[10:36:01.507] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 25' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 25 messages (about 168 bytes each).
+[10:46:12.420] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:46:12.440] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:46:12.464] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:46:12.560] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:46:12.679] [Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[10:46:13.180] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 284 messages/s (flood limit 500); most data from one player 56 KB/s (limit 100); 0 messages dropped.
+[10:49:01.075] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:49:01.117] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:49:01.143] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:49:01.251] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:49:01.313] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 125 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[10:49:01.340] [Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[10:49:18.933] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[10:49:19.001] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[10:49:19.027] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[10:49:19.127] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[10:49:19.224] [Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[10:49:19.391] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 154 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[11:01:13.671] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:01:13.710] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:01:13.724] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:01:13.800] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:01:14.013] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 204 messages/s (flood limit 500); most data from one player 36 KB/s (limit 100); 0 messages dropped.
+[11:02:46.884] [Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[11:03:02.027] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:03:02.054] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:03:02.069] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:03:02.124] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:03:02.736] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at Player 42 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[11:03:26.351] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:03:26.363] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:03:26.411] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:03:26.501] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:03:26.809] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 140 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[11:10:27.239] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:10:57.387] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 145 bytes each).
+[11:11:34.296] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:11:34.316] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:11:34.357] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:11:34.447] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:11:34.481] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:11:34.615] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 214 messages/s (flood limit 500); most data from one player 33 KB/s (limit 100); 0 messages dropped.
+[11:12:37.444] [Warning:Unity Log] BoxCollider does not support negative scale or size.
+[11:12:53.286] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:12:53.348] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:12:53.361] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:12:53.488] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:12:53.523] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:12:54.109] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 129 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[11:13:00.216] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 761 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 13 times in total)
+[11:13:00.218] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 761 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 13 times in total)
+[11:13:11.153] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:13:11.196] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 160 messages/s (flood limit 500); most data from one player 24 KB/s (limit 100); 0 messages dropped.
+[11:13:11.200] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:13:11.235] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:13:11.326] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:13:11.367] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:24:06.103] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:24:06.152] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:24:06.189] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:24:06.230] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 223 messages/s (flood limit 500); most data from one player 43 KB/s (limit 100); 0 messages dropped.
+[11:24:06.306] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:24:06.362] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:26:06.600] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:26:06.612] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:26:06.640] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:26:06.729] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:26:06.791] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:26:07.312] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 141 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[11:26:25.281] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:26:25.289] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:26:25.310] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:26:25.354] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 172 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[11:26:25.425] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:26:25.475] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:38:16.697] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 275 messages/s (flood limit 500); most data from one player 46 KB/s (limit 100); 0 messages dropped.
+[11:38:16.711] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:38:16.730] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:38:16.786] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:38:16.914] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:38:16.928] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:39:33.921] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:39:33.935] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:39:33.958] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:39:34.093] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:39:34.114] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:39:34.327] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 138 messages/s (flood limit 500); most data from one player 23 KB/s (limit 100); 0 messages dropped.
+[11:39:49.894] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:39:49.907] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:39:49.944] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:39:50.045] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:39:50.071] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:39:50.507] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 164 messages/s (flood limit 500); most data from one player 23 KB/s (limit 100); 0 messages dropped.
+[11:49:40.357] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:49:40.376] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:49:40.405] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:49:40.457] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 286 messages/s (flood limit 500); most data from one player 59 KB/s (limit 100); 0 messages dropped.
+[11:49:40.504] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:49:40.539] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:53:16.590] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:53:16.633] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:53:16.653] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:53:16.780] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:53:16.801] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:53:17.303] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 130 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[11:53:35.710] [Info   :LateJoinPlus] Waited 0.1 s for Player 49's Steam ID before loading their upgrades and name tag.
+[11:53:35.752] [Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[11:53:35.777] [Info   :LateJoinPlus] Waited 0.1 s for Player 33's Steam ID before loading their upgrades and name tag.
+[11:53:35.874] [Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[11:53:35.917] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:53:36.402] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 141 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
