@@ -1,0 +1,509 @@
+LateJoinPlus bug report 20261210-175849-9c7142
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "menu"
+level: "Level - Manor"
+players: 0
+language: "pt-BR"
+test: false
+
+Mods (12):
+- "NoItemSpawnLimit" | "HeroHanex.NoItemSpawnLimit" | "1.0.9"
+- "More Shop Items" | "Jettcodey.MoreShopItems" | "4.3.2"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "HealthRegen" | "Xmods.healthregen" | "2.8.7"
+- "R.O.P.E" | "br.impga.repogeral" | "0.7.1"
+- "ExtractionPointConfirmButton" | "com.github.zehsteam.ExtractionPointConfirmButton" | "1.2.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "Auto Health Regen" | "repo.healthregen" | "1.0.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: Intel(R) Core(TM) i5-2400S CPU @ 2.50GHz (4 threads)
+Memory: 8145 MB
+Graphics: NVIDIA GeForce GTX 550 Ti (4031 MB, Direct3D11)
+Screen: 1440x900
+Slowest frame this game: 25332 ms
+Most memory this game: 5390 MB
+Most texture memory this game: 434 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (35):
+  PlayerController.FixedUpdate: local.repogeral.movement (transpiler), br.impga.repogeral.voo (transpiler), br.impga.repogeral.voo (prefix), local.repogeral.movement (postfix), br.impga.repogeral.voo (postfix), br.impga.repogeral.voo (finalizer)
+  PlayerAvatar.OnPhotonSerializeView: br.impga.repogeral.incomingmovement (transpiler), br.impga.repogeral.upgradereadiness (postfix)
+  PlayerAvatar.Start: br.impga.repogeral.latejoin (transpiler), Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerController.Update: local.repogeral.movement (transpiler), br.impga.repogeral.voo (prefix), br.impga.repogeral.voo (finalizer)
+  EnemyHealth.Hurt: br.impga.repogeral.personal (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemUpgrade.PlayerUpgrade: br.impga.repogeral.teamupgrades (prefix), Vippy.SharedUpgradesPlus (prefix), br.impga.repogeral.teamupgrades (postfix), Vippy.SharedUpgradesPlus (postfix), Vippy.SharedUpgradesPlus (finalizer)
+  LevelGenerator.GenerateDone: HeroHanex.NoItemSpawnLimit (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  LevelGenerator.Start: br.impga.repogeral.upgradereadiness (prefix), br.impga.repogeral.latejoin (prefix), ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.latejoinplus (finalizer)
+  MenuPlayerListed.Update: ricketywrecked.repo.latejoinplus (prefix), br.impga.repogeral.lobbyroster (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerEnteredRoom: br.impga.repogeral.latejoin (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: br.impga.repogeral.latejoin (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabber.LateStart: br.impga.repogeral.upgradereadiness (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.Spawn: br.impga.repogeral.latejoin (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.UpdateMyPlayerVoiceChat: br.impga.repogeral.upgradereadiness (postfix), br.impga.repogeral.latejoin (postfix)
+  PlayerCosmetics.SetupCosmetics: br.impga.repogeral.skinpreview (prefix), REPOLib (prefix)
+  PlayerHealth.Hurt: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerHealth.Start: repo.healthregen (postfix), Xmods.healthregen (postfix)
+  PlayerTumble.TumbleSet: br.impga.repogeral.hosttools (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  PunManager.TruckPopulateItemVolumes: HeroHanex.NoItemSpawnLimit (prefix), Jettcodey.MoreShopItems (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (postfix)
+  RoundDirector.RequestExtractionPointActivationRPC: br.impga.repogeral.latejoin (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  RunManager.Awake: REPOLib (postfix), Jettcodey.MoreShopItems (postfix)
+  RunManager.ChangeLevel: br.impga.repogeral.latejoin (prefix), Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (prefix), br.impga.repogeral.latejoin (postfix), Vippy.SharedUpgradesPlus (postfix)
+  RunManager.UpdateLevel: com.github.zehsteam.ExtractionPointConfirmButton (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  ShopManager.ShopInitialize: Vippy.SharedUpgradesPlus (prefix), Jettcodey.MoreShopItems (prefix)
+  StatsManager.LoadGame: br.impga.repogeral.teamupgrades (prefix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.ResetAllStats: br.impga.repogeral.teamupgrades (postfix), ricketywrecked.repo.fixes (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+  SteamLobbyManager.LockLobby: ricketywrecked.repo.latejoinplus (prefix), br.impga.repogeral.latejoin (postfix)
+Timeline (last 3):
+  14:38:21 an error from HarmonyX
+  14:45:27 an error from Unity Log
+  14:45:27 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 56 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 2469 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 3898 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Warning:   R.O.P.E] Rotina lenta: Continuidade · 16,2 ms. Registro de desempenho; não comprova a causa de uma desconexão.
+[Info   :LateJoinPlus] Timing: slowest frame so far 13869 ms, 14 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1394 MB of 8145 MB, 73 MB of it from mods and scripts; textures 101 MB of 4031 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 108 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 3,0 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 2671 MB of 8145 MB, 68 MB of it from mods and scripts; textures 130 MB of 4031 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Timing: game memory 1703 MB of 8145 MB, 70 MB of it from mods and scripts; textures 130 MB of 4031 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-10T17:44:15] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 46' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 105' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 115' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 132' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 122' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] Received RPC "UpdateStateRPC" for viewID 613 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 46' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 105's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: slowest frame so far 20620 ms, 387 s after start.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 115's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 132's Steam ID before loading their upgrades and name tag.
+[Warning:   R.O.P.E] Rotina lenta: Carregamento · 31,0 ms. Registro de desempenho; não comprova a causa de uma desconexão.
+[Error  : Unity Log] OperationResponse 230: ReturnCode: 32736 (No auth request during expected wait time). Parameters: {} Server: MasterServer Address: [ip]:27001
+[Error  : Unity Log] [2026-12-10T17:45:27] [Error] [PunVoiceClient] [PunVoiceClient(Clone)] Voice authentication failed. Error: 32736. Message: No auth request during expected wait time.
+[Warning: Unity Log] [2026-12-10T17:46:15] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 15008 found. Remote voice p#14 v#2 not linked.
+[Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] The host has not sent 14 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 122's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player jump02" will not be played.
+   (seen 46 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep stone light03" will not be played.
+   (seen 46 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "upgrade extra jump01" will not be played.
+   (seen 16 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Phys - Cardboard - Impact - Light03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player land02" will not be played.
+   (seen 43 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep stone medium03" will not be played.
+   (seen 43 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "phys grabber off01" will not be played.
+   (seen 29 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "ambience breaker global14" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player tumble start" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player slide" will not be played.
+   (seen 7 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material slide stone03" will not be played.
+   (seen 7 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact heavy03" will not be played.
+   (seen 13 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - break heavy03" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone heavy01" will not be played.
+   (seen 14 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player tumble stop" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "phys grabber on01" will not be played.
+   (seen 28 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Drone Deploy" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Light02" will not be played.
+   (seen 17 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Impact - Light02" will not be played.
+   (seen 32 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "health pack large" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player heal" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Impact - Heavy03" will not be played.
+   (seen 21 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Break - Heavy02" will not be played.
+   (seen 11 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact wood heavy01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Medium01" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Break - Light01" will not be played.
+   (seen 6 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone light01" will not be played.
+   (seen 6 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Impact - Medium03" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Big - Break - Medium02" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone medium02" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "health pack small" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player death explosion buildup" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player hurt short01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Heavy03" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood Hollow Medium - Impact - Heavy03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact small03" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood Hollow Medium - Impact - Light02" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact medium02" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - break medium01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "snd_global_footstep_metal02" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - break light02" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Light03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Medium01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item stun gun shoot03" will not be played.
+   (seen 6 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "electricity zap medium01" will not be played.
+   (seen 12 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Battery Charge Beep" will not be played.
+   (seen 6 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Heavy03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood hollow Medium - Impact - Light01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood Hollow Medium - Impact - Medium01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Impact - Light01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player spectate head start" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Impact - Heavy01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Break- Heavy02" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Drone Close" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player spectate head stop" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Impact - Medium01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact wood light02" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep rubble medium01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Destroy03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "valuable blender blend stop" will not be played.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 6 times in total)
+[Info   :LateJoinPlus] Host room connections received: 14 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] Timing: slowest frame so far 25332 ms, 525 s after start.
+[Info   :LateJoinPlus] Timing: game memory 2389 MB of 8145 MB, 102 MB of it from mods and scripts; textures 344 MB of 4031 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 55' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 55' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 159 bytes each).
+[Info   :R.E.P.O Fixes+] [Voice fix] Player 46's voice was arriving but not playing; restarted their voice playback.
+[Info   :R.E.P.O Fixes+] [Voice fix] Player 122's voice was arriving but not playing; restarted their voice playback.
+[Info   :R.E.P.O Fixes+] [Voice fix] Player 132's voice was arriving but not playing; restarted their voice playback.
+[Warning: Unity Log] Received RPC "UpdatePlayerTargetRPC" for viewID 784 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 46' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 46' peaked at 10493 messages/s (flood limit 500); most data from one player 2136 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 105's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 115's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 122's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 132's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls.
+[Info   :LateJoinPlus] Timing: game memory 2922 MB of 8145 MB, 133 MB of it from mods and scripts; textures 429 MB of 4031 MB video memory.
+[Info   :R.E.P.O Fixes+] [Voice fix] Player 105's voice was arriving but not playing; restarted their voice playback.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 105's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 115's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 122's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 132's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 46' peaked at 190 messages/s (flood limit 500); most data from one player 28 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 46's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 105's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 122's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 115's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 132's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 46' peaked at 162 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   : Unity Log] Disconnected from server for reason DisconnectByServerLogic
+=== Previous game session ===
+[11:10:05.604] [Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[11:10:05.605] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 56 patches applied, 0 failed.
+[11:10:14.904] [Error  :HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[11:10:16.497] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[11:10:16.499] [Warning:HarmonyX] AccessTools.Method: type is null
+[11:10:20.242] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[11:10:20.249] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[11:10:20.250] [Info   :LateJoinPlus] Timing: start-up took 2119 ms.
+[11:10:20.250] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[11:10:20.250] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[11:10:20.252] [Info   :LateJoinPlus] Timing: late patches took 5589 ms.
+[11:10:20.328] [Warning:Unity Log] Unable to load font face for [] font asset.
+[11:10:20.663] [Warning:R.O.P.E] Rotina lenta: Continuidade · 30,3 ms. Registro de desempenho; não comprova a causa de uma desconexão.
+[11:10:21.130] [Info   :LateJoinPlus] Timing: slowest frame so far 11800 ms, 12 s after start.
+[11:10:21.131] [Info   :LateJoinPlus] Timing: game memory 1405 MB of 8145 MB, 99 MB of it from mods and scripts; textures 101 MB of 4031 MB video memory.
+[11:10:21.132] [Info   :LateJoinPlus] Timing: Chinese font set-up took 28 ms and 1 MB.
+[11:10:21.133] [Info   :LateJoinPlus] Timing: the 3-second font scan took 3,0 ms (13 fonts).
+[11:10:30.684] [Warning:R.O.P.E] Rotina lenta: Carregamento · 19,6 ms. Registro de desempenho; não comprova a causa de uma desconexão.
+   (seen 2 times in total)
+[11:10:41.224] [Info   :Unity Log] leaving photon
+[11:10:41.231] [Info   :Unity Log] Leave to Main Menu
+[11:10:47.718] [Info   :LateJoinPlus] Timing: game memory 1932 MB of 8145 MB, 93 MB of it from mods and scripts; textures 130 MB of 4031 MB video memory.
+[11:15:00.384] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[11:15:23.949] [Error  :Unity Log] Failed to join room: UserId found in excluded list
+   (seen 2 times in total)
+[11:15:23.955] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[11:15:23.959] [Info   :Unity Log] Leave to Main Menu
+[11:15:36.172] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[11:15:55.990] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[11:15:55.997] [Info   :Unity Log] Leave to Main Menu
+[11:16:06.949] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[11:16:28.965] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[11:16:29.011] [Warning:Unity Log] [2026-12-08T14:16:29] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[11:16:29.018] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 111' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:16:34.146] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:16:38.827] [Warning:R.O.P.E] Lista nativa ainda não coincide com a sala; aguardando PlayerAdd/PlayerRemove do jogo, sem ocultar ou inventar participantes.
+   (seen 10 times in total)
+[11:16:44.235] [Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+   (seen 21 times in total)
+[11:17:03.533] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[11:22:13.541] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 123' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:22:34.897] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 67' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:22:43.074] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 123' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 14 KB in 157 messages (about 94 bytes each).
+[11:23:03.388] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 32' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:23:06.627] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 67' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 17 KB in 189 messages (about 96 bytes each).
+[11:23:33.036] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 32' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 9 KB in 98 messages (about 94 bytes each).
+[11:23:58.602] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:24:02.024] [Warning:Unity Log] [2026-12-08T14:24:02] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 7008 found. Remote voice p#7 v#2 not linked.
+[11:24:28.448] [Info   :Lobby Guard] [Lobby Guard] Joiner 'player #7' (player #7, Steam ID unknown), first 30 s: busiest second 7 KB in 77 messages (about 102 bytes each).
+[11:25:44.615] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 98 messages/s (flood limit 500); most data from one player 8 KB/s (limit 100); 0 messages dropped.
+[11:25:44.704] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:25:44.720] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:25:44.805] [Info   :LateJoinPlus] Waited 0,1 s for Player 67's Steam ID before loading their upgrades and name tag.
+[11:25:44.806] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:26:11.730] [Warning:Unity Log] [2026-12-08T14:26:11] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #8 of player 5 not found when trying to remove
+   (seen 4 times in total)
+[11:26:49.440] [Info   :LateJoinPlus] Timing: game memory 2451 MB of 8145 MB, 121 MB of it from mods and scripts; textures 468 MB of 4031 MB video memory.
+[11:32:54.005] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 415 messages/s (flood limit 500); most data from one player 33 KB/s (limit 100); 0 messages dropped.
+[11:32:54.095] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:32:54.149] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:32:54.203] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:35:19.764] [Info   :LateJoinPlus] Timing: game memory 2994 MB of 8145 MB, 144 MB of it from mods and scripts; textures 530 MB of 4031 MB video memory.
+[11:35:36.313] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:35:36.374] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:35:36.406] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:35:36.705] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 511 messages/s (flood limit 500); most data from one player 40 KB/s (limit 100); 0 messages dropped.
+[11:36:09.183] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:36:09.198] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:36:09.237] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 194 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[11:36:09.269] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:45:18.544] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 577 messages/s (flood limit 500); most data from one player 44 KB/s (limit 100); 0 messages dropped.
+[11:45:18.573] [Info   :LateJoinPlus] Waited 0,2 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:45:18.604] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:45:18.656] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:49:13.319] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:49:13.381] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:49:13.748] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 403 messages/s (flood limit 500); most data from one player 31 KB/s (limit 100); 0 messages dropped.
+[11:49:49.731] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:49:49.789] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:49:50.281] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 180 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[11:55:49.682] [Error  :Unity Log] RPC method 'UpdateHealthRPC' found on object with PhotonView 3052 but has wrong parameters. Implement as 'UpdateHealthRPC(Int32, Int32, Boolean)'. PhotonMessageInfo is optional as final parameter.Return type must be void or IEnumerator (if you enable RunRpcCoroutines).
+   (seen 7 times in total)
+[11:55:57.412] [Error  :Auto Health Regen] [Regen] Erro ao aplicar cura: System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---> System.NullReferenceException: Object reference not set to an instance of an object
+  at PlayerHealth.Heal (System.Int32 healAmount, System.Boolean effect) [0x0001a] in <96f57d40dcbf47f69f2dc2b21df972b3>:0 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b2ed3aa968d84284a17b07ec9195055c>:0 
+   --- End of inner exception stack trace ---
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <b2ed3aa968d84284a17b07ec9195055c>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <b2ed3aa968d84284a17b07ec9195055c>:0 
+  at AutoHealthRegen+RegenUpdater.RegenTick () [0x000d5] in <49f681b561fc45ab8ac97efb2c39d331>:0 
+   (seen 2 times in total)
+[11:56:11.295] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:56:11.362] [Info   :LateJoinPlus] Waited 0,1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[11:56:11.864] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 666 messages/s (flood limit 500); most data from one player 53 KB/s (limit 100); 0 messages dropped.
+[11:57:29.120] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 672 messages/s (flood limit 500); most data from one player 57 KB/s (limit 100); 0 messages dropped.
+[11:57:29.135] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:57:47.451] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 123' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:57:49.477] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 98' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:57:57.540] [Info   :LateJoinPlus] Timing: game memory 3856 MB of 8145 MB, 154 MB of it from mods and scripts; textures 550 MB of 4031 MB video memory.
+[11:57:57.544] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 43' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:57:57.545] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 159' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:58:11.970] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[11:58:11.981] [Info   :LateJoinPlus] Waited 0,1 s for Player 159's Steam ID before loading their upgrades and name tag.
+[11:58:12.016] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[11:58:12.033] [Info   :LateJoinPlus] Waited 0,1 s for Player 43's Steam ID before loading their upgrades and name tag.
+[11:58:12.090] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[11:58:12.762] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 131 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[11:58:17.824] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 123' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 51 messages (about 104 bytes each).
+[11:58:19.833] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 98' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 19 KB in 211 messages (about 96 bytes each).
+[11:58:19.834] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 43' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 21 KB in 226 messages (about 97 bytes each).
+[11:58:20.842] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 159' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 56 messages (about 97 bytes each).
+[11:58:27.515] [Info   :LateJoinPlus] Timing: game memory 2940 MB of 8145 MB, 165 MB of it from mods and scripts; textures 465 MB of 4031 MB video memory.
+[12:03:53.773] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:03:53.824] [Info   :LateJoinPlus] Waited 0,1 s for Player 159's Steam ID before loading their upgrades and name tag.
+[12:03:53.842] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 315 messages/s (flood limit 500); most data from one player 30 KB/s (limit 100); 0 messages dropped.
+[12:03:53.861] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:03:54.059] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:06:34.720] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:06:34.756] [Info   :LateJoinPlus] Waited 0,1 s for Player 159's Steam ID before loading their upgrades and name tag.
+[12:06:34.782] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:06:34.871] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:06:35.200] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 326 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[12:07:05.250] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:07:05.317] [Info   :LateJoinPlus] Waited 0,1 s for Player 159's Steam ID before loading their upgrades and name tag.
+[12:07:05.331] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:07:05.435] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:07:05.662] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 126 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[12:18:19.562] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:18:19.622] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 236 messages/s (flood limit 500); most data from one player 35 KB/s (limit 100); 0 messages dropped.
+[12:18:19.623] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:18:19.639] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:18:28.161] [Info   :LateJoinPlus] Timing: game memory 3675 MB of 8145 MB, 158 MB of it from mods and scripts; textures 605 MB of 4031 MB video memory.
+[12:22:18.621] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 151 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[12:22:18.664] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:22:18.675] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:22:18.713] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:22:47.727] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:22:47.806] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:22:47.815] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:22:48.030] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 98 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[12:33:57.229] [Info   :LateJoinPlus] Waited 0,2 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:33:57.243] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:33:57.380] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:33:57.594] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 307 messages/s (flood limit 500); most data from one player 50 KB/s (limit 100); 0 messages dropped.
+[12:36:09.979] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 925 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 98' Maybe GO was destroyed but RPC not cleaned up.
+[12:36:10.017] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 925 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 123' Maybe GO was destroyed but RPC not cleaned up.
+[12:38:06.958] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:38:07.048] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:38:07.063] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:38:07.744] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 138 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[12:39:00.538] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:39:00.558] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:39:00.593] [Info   :LateJoinPlus] Waited 0,1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[12:39:00.995] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 102 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[12:52:18.986] [Info   :LateJoinPlus] Waited 0,1 s for Player 111's Steam ID before loading their upgrades and name tag.
+[12:52:19.055] [Info   :LateJoinPlus] Waited 0,1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[12:52:19.608] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 111' peaked at 264 messages/s (flood limit 500); most data from one player 25 KB/s (limit 100); 0 messages dropped.
+[12:56:30.741] [Info   :Unity Log] Master client left...
+[12:56:31.417] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[12:56:31.856] [Info   :LateJoinPlus] Server name on the list: 'SO BR VAMOS '; as typed: ''.
+[12:56:31.857] [Info   :LateJoinPlus] Asked for the server list name '[LateJoinPlus] SO BR VAMOS '.
+[12:56:32.555] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[12:56:32.868] [Info   :Unity Log] leaving photon
+[12:56:33.035] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[12:56:33.040] [Info   :Unity Log] Leave to Main Menu
+[12:56:59.433] [Info   :LateJoinPlus] Timing: game memory 3138 MB of 8145 MB, 137 MB of it from mods and scripts; textures 405 MB of 4031 MB video memory.
