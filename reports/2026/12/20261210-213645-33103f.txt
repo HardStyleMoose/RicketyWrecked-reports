@@ -1,0 +1,1121 @@
+LateJoinPlus bug report 20261210-213645-33103f
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Shop Harbor"
+players: 9
+language: "en-US"
+test: false
+
+Mods (6):
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "ScaleInCart" | "bulletbot.scaleincart" | "1.2.3"
+- "TruckAlwaysSpawn" | "com.truckalwaysspawn.repo" | "1.2.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: Intel(R) Core(TM) i5-14600K (20 threads)
+Memory: 65298 MB
+Graphics: NVIDIA GeForce RTX 5080 (15979 MB, Direct3D11)
+Screen: 3840x2160
+Slowest frame this game: 1910 ms
+Most memory this game: 4677 MB
+Most texture memory this game: 905 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  PhysGrabObject.ResetMass: bulletbot.scaleincart (postfix)
+  PhysGrabObject.Update: bulletbot.scaleincart (postfix)
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (12):
+  EnemyDirector.SetInvestigate: com.truckalwaysspawn.repo (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  EnemyDirector.Start: com.truckalwaysspawn.repo (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObjectImpactDetector.Break: com.truckalwaysspawn.repo (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: com.truckalwaysspawn.repo (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: bulletbot.scaleincart (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 7):
+  22:00:12 an error from HarmonyX
+  22:18:09 an error from Unity Log
+  22:21:23 an error from Unity Log
+  22:21:23 an error from Unity Log
+  22:34:25 an error from Unity Log
+  22:35:13 an error from Unity Log
+  22:36:04 an error from Unity Log
+(end of settings)
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 54 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1157 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 756 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 1910 ms, 2 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1840 MB of 65298 MB, 63 MB of it from mods and scripts; textures 226 MB of 15979 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 8 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1,5 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-10T21:00:41] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 32 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 13' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 22 times in total)
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] Timing: game memory 2539 MB of 65298 MB, 68 MB of it from mods and scripts; textures 247 MB of 15979 MB video memory.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 36 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for You: 0 -> 5; max health on the host 100,00 -> 200,00 (expected 200,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 5.
+[Info   :LateJoinPlus] [Admin] Health for You: 5 -> 30; max health on the host 200,00 -> 700,00 (expected 700,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 30.
+[Info   :LateJoinPlus] [Admin] Speed for You: 0 -> 2.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 2.
+[Info   :LateJoinPlus] [Admin] Speed for You: 2 -> 3.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 3.
+[Info   :LateJoinPlus] [Admin] Speed for You: 3 -> 4.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 4.
+[Info   :LateJoinPlus] [Admin] Stamina for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Stamina set to 30.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 34 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 44 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Range for You: 0 -> 26; grab range on the host 2,50 -> 28,50 (expected 28,50)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Range set to 26.
+[Info   :LateJoinPlus] [Admin] Range for You: 26 -> 25; grab range on the host 28,50 -> 27,50 (expected 27,50)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Range set to 25.
+[Info   :LateJoinPlus] [Admin] Strength for You: 0 -> 30; grab strength on the host 1,00 -> 7,00 (expected 7,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 30.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Uranium Petri Dish ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Uranium Petri Dish ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Uranium Petri Dish ×1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 13 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for Player 13: 0 -> 7; max health on the host 100,00 -> 240,00 (expected 240,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Health set to 7.
+[Info   :LateJoinPlus] [Admin] Health for Player 13: 7 -> 30; max health on the host 240,00 -> 700,00 (expected 700,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Health set to 30.
+[Info   :LateJoinPlus] [Admin] Stamina for Player 13: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Stamina set to 30.
+[Info   :LateJoinPlus] [Admin] Strength for Player 13: 0 -> 30; grab strength on the host 1,00 -> 7,00 (expected 7,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Strength set to 30.
+[Info   :LateJoinPlus] [Admin] Throw for Player 13: 0 -> 30; throw strength on the host 0,00 -> 9,00 (expected 9,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Throw set to 30.
+[Info   :LateJoinPlus] [Admin] Launch for Player 13: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Launch set to 30.
+[Info   :LateJoinPlus] [Admin] Range for Player 13: 0 -> 30; grab range on the host 2,50 -> 32,50 (expected 32,50)
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Range set to 30.
+[Info   :LateJoinPlus] [Admin] Speed for Player 13: 0 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Speed set to 6.
+[Info   :LateJoinPlus] [Admin] ExtraJump for Player 13: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: ExtraJump set to 30.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Uncommon box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Common box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 41 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 36 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 41 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 30, Stamina 30, Speed 4, Strength 30, Range 25, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Speed for You: 4 -> 6.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 6.
+[Info   :LateJoinPlus] [Admin] Speed for You: 6 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 5.
+[Info   :LateJoinPlus] [Admin] Throw for You: 0 -> 30; throw strength on the host 0,00 -> 9,00 (expected 9,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Throw set to 30.
+[Info   :LateJoinPlus] [Admin] Launch for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Launch set to 30.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: DeathHeadBattery set to 30.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleClimb set to 30.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: CrouchRest set to 30.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleWings set to 30.
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 30.
+[Info   :LateJoinPlus] [Admin] Range for You: 25 -> 30; grab range on the host 27,50 -> 32,50 (expected 32,50)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Range set to 30.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Slots] Player 13 put Item Gun Shotgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 13 took Item Gun Shotgun/2 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Timing: game memory 3555 MB of 65298 MB, 88 MB of it from mods and scripts; textures 557 MB of 15979 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 35 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 48 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Snow globe ×1.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Error  : Unity Log] KeyNotFoundException: The given key 'Rigidbody (PhysGrabObject)' was not present in the dictionary.
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].get_Item (TKey key) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+ScaleInCart.Patches.PhysGrabObjectPatch.ResetMass (PhysGrabObject __instance) (at <35b048d1b56a4fcd88bdd455bdd442ff>:0)
+(wrapper dynamic-method) PhysGrabObject.DMD<PhysGrabObject::ResetMass>(PhysGrabObject)
+PhysGrabObject.OverrideTimersTick () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+(wrapper dynamic-method) PhysGrabObject.DMD<PhysGrabObject::Update>(PhysGrabObject)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 38 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 21' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: '?' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0,1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for ?'s Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   : Unity Log] You were kicked by the server.
+[Error  : Unity Log] Got DisconnectMessage. Code: 104 Msg: "Ban". Debug Info: {}
+[Info   : Unity Log] Disconnected from server for reason DisconnectByDisconnectMessage
+[Error  : Unity Log] network disconnect report: cause=DisconnectByDisconnectMessage, summary=none, build=0.5.4, scene=Main, game=Outro, loading=0,0s, receiveGap=15ms, rtt=25ms, rttVariance=7ms, resends=2
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 22' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0,1 s for Player 15's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-10T21:22:41] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 16008 found. Remote voice p#16 v#4 not linked.
+[Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[Info   : Unity Log] Master client left...
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 19' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 18' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+   (seen 10 times in total)
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 19' peaked at 129 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 142 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 142 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 145 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 18' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 145 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 18' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 19' peaked at 93 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 17' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 164 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 16' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 31 messages (about 71 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 12001. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 10' (player #12) (to object 1128): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 76 messages (about 76 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 16' (player #11) (to object 11001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 19' peaked at 186 messages/s (flood limit 500); most data from one player 32 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 13's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 16's Steam ID before loading their upgrades and name tag.
+=== Previous game session ===
+[19:37:04.889] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[19:37:04.889] [Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[19:37:04.900] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 54 patches applied, 0 failed.
+[19:37:05.091] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[19:37:06.699] [Error  :HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[19:37:06.933] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[19:37:06.934] [Warning:HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[19:37:07.767] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[19:37:07.772] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[19:37:07.772] [Info   :LateJoinPlus] Timing: start-up took 1079 ms.
+[19:37:07.773] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[19:37:07.773] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[19:37:07.773] [Info   :LateJoinPlus] Timing: late patches took 770 ms.
+[19:37:07.794] [Warning:Unity Log] Unable to load font face for [] font asset.
+[19:37:07.989] [Info   :LateJoinPlus] Timing: slowest frame so far 1955 ms, 2 s after start.
+[19:37:07.989] [Info   :LateJoinPlus] Timing: game memory 1841 MB of 65298 MB, 63 MB of it from mods and scripts; textures 226 MB of 15979 MB video memory.
+[19:37:07.989] [Info   :LateJoinPlus] Timing: Chinese font set-up took 7 ms and 1 MB.
+[19:37:07.990] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1,5 ms (13 fonts).
+[19:37:18.499] [Info   :Unity Log] leaving photon
+[19:37:18.505] [Info   :Unity Log] Leave to Main Menu
+[19:37:41.876] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[19:37:43.396] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[19:37:43.414] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[19:37:49.202] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[19:37:49.202] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[19:37:49.369] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[19:37:49.440] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[19:37:49.446] [Warning:Unity Log] [2026-12-10T18:37:49] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[19:38:02.280] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:38:27.443] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:38:32.446] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 13' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 94 bytes each).
+[19:38:57.475] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 102 bytes each).
+[19:39:32.010] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[19:39:37.187] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[19:39:38.034] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[19:39:38.877] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[19:39:39.046] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[19:39:39.597] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 36 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[19:40:25.597] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 90 times in total)
+[19:40:29.304] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 2 player(s) to you.
+[19:41:03.342] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[19:41:03.467] [Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[19:41:15.958] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[19:41:17.813] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[19:41:18.283] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[19:41:44.846] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $20K.
+[19:42:36.521] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[19:43:53.669] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $10K.
+[19:43:54.579] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $0K.
+[19:43:59.333] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 2 player(s) to you.
+[19:45:52.988] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $10K.
+[19:46:40.393] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[19:46:41.262] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[19:46:41.405] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[19:46:41.917] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 61 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[19:47:07.250] [Info   :LateJoinPlus] Timing: game memory 2677 MB of 65298 MB, 76 MB of it from mods and scripts; textures 348 MB of 15979 MB video memory.
+[19:47:54.513] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[19:47:55.248] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[19:47:55.422] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[19:47:56.084] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 49 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[19:48:02.613] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 161 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+[19:48:02.616] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 161 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+[19:48:10.599] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[19:48:11.279] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[19:48:11.418] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[19:48:12.117] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 58 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[19:49:25.120] [Error  :Unity Log] NullReferenceException: Object reference not set to an instance of an object.
+Stack trace:
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <398789c008484afa80c3315b7c00257b>:0)
+UnityEngine.Object.GetName () (at <398789c008484afa80c3315b7c00257b>:0)
+UnityEngine.Object.get_name () (at <398789c008484afa80c3315b7c00257b>:0)
+ScaleInCart.Patches.PhysGrabObjectPatch+<>c__DisplayClass3_1.<Update>b__2 (System.String y) (at <35b048d1b56a4fcd88bdd455bdd442ff>:0)
+System.Linq.Enumerable.Any[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) (at <81c5c8bf15b24e768953dea9073a410f>:0)
+ScaleInCart.Patches.PhysGrabObjectPatch+<>c__DisplayClass3_0.<Update>b__0 (System.Collections.Generic.KeyValuePair`2[TKey,TValue] x) (at <35b048d1b56a4fcd88bdd455bdd442ff>:0)
+System.Linq.Enumerable.Any[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) (at <81c5c8bf15b24e768953dea9073a410f>:0)
+ScaleInCart.Patches.PhysGrabObjectPatch.Update (PhysGrabObject __instance, System.Boolean ___isValuable) (at <35b048d1b56a4fcd88bdd455bdd442ff>:0)
+(wrapper dynamic-method) PhysGrabObject.DMD<PhysGrabObject::Update>(PhysGrabObject)
+   (seen 630 times in total)
+[19:51:39.790] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[19:56:20.656] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $32K.
+[19:56:31.104] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $35K.
+[19:56:39.818] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $45K.
+[19:57:47.809] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $55K.
+[19:58:00.360] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[19:58:01.276] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[19:58:01.342] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[19:58:02.138] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:42:11.016] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $65K.
+[20:42:12.364] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $75K.
+[20:42:13.203] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $85K.
+[20:42:14.167] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $95K.
+[20:42:15.150] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $105K.
+[20:42:16.555] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $205K.
+[20:42:21.707] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $55K.
+[20:42:49.435] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[20:43:14.850] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:43:24.319] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[20:43:25.013] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[20:43:33.729] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $24K.
+[20:43:45.414] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $21K.
+[20:44:20.202] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:44:20.976] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[20:44:21.129] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:44:22.056] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 56 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:44:49.315] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:44:50.012] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[20:44:50.159] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:44:51.112] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 49 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:47:05.821] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:47:10.301] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[20:48:26.292] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[20:52:46.388] [Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[20:53:31.493] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[20:54:51.998] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $34K.
+[20:57:08.482] [Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[20:57:25.552] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:57:26.427] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[20:57:26.567] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:57:27.017] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 60 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[20:58:16.171] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[20:58:24.586] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $79K.
+[20:59:26.650] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:59:27.432] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[20:59:27.577] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:59:28.171] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:59:58.263] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:59:58.952] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[20:59:59.096] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:59:59.219] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:12:45.621] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:13:26.048] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $94K.
+[21:13:59.053] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:14:00.069] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 3 loading, 0 ready); the players panel is up.
+[21:14:00.211] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[21:14:01.041] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:14:19.625] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+   (seen 6 times in total)
+[21:14:31.055] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:31.927] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:32.151] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 5 times in total)
+[21:14:33.399] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:33.594] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:34.566] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:34.991] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 3 times in total)
+[21:14:35.696] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:35.917] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:36.801] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:36.999] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 5 times in total)
+[21:14:38.056] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:38.239] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:39.591] [Info   :LateJoinPlus] [Admin] Host truck Player 6: done - Sent Player 6 to the truck.
+[21:14:43.998] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+   (seen 3 times in total)
+[21:14:48.639] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+[21:14:49.171] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:49.719] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+[21:14:50.308] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:50.691] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:51.553] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:14:51.757] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: not done - Player 6 is already on the floor.
+   (seen 4 times in total)
+[21:14:52.649] [Info   :LateJoinPlus] [Admin] Host tumble Player 6: done - Knocked Player 6 over.
+[21:15:38.614] [Info   :LateJoinPlus] [Admin] Host heal Player 6: done - Healed Player 6.
+[21:15:39.228] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:15:41.836] [Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 1 item(s).
+[21:15:41.836] [Info   :LateJoinPlus] [Admin] Host kill Player 6: done - Player 6 was killed.
+[21:15:41.988] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 6 when they died: Item Gun Laser(Clone) #701 1,3 m away, floor 0,00 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:15:42.340] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 6 when they died: Item Gun Laser(Clone) #701 1,2 m away, floor 0,03 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:15:44.833] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 6 when they died: Item Gun Laser(Clone) #701 7,5 m away, floor 0,01 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:15:44.925] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:15:51.027] [Info   :LateJoinPlus] [Admin] Host revive Player 6: done - Revived Player 6.
+[21:15:52.266] [Info   :LateJoinPlus] [Admin] Host heal Player 6: done - Healed Player 6.
+[21:15:53.446] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:16:33.530] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $104K.
+[21:16:34.595] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $114K.
+[21:16:36.369] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $124K.
+[21:16:58.585] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:16:58.676] [Error  :Unity Log] KeyNotFoundException: The given key 'Player Tumble(Clone) (PhysGrabObject)' was not present in the dictionary.
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].get_Item (TKey key) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+ScaleInCart.Patches.PhysGrabObjectPatch.ResetMass (PhysGrabObject __instance) (at <35b048d1b56a4fcd88bdd455bdd442ff>:0)
+(wrapper dynamic-method) PhysGrabObject.DMD<PhysGrabObject::ResetMass>(PhysGrabObject)
+PhysGrabObject.OverrideTimersTick () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+(wrapper dynamic-method) PhysGrabObject.DMD<PhysGrabObject::Update>(PhysGrabObject)
+[21:16:59.362] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:16:59.496] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:16:59.572] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:17:11.653] [Info   :LateJoinPlus] [Slots] Player 13 put Item Melee Inflatable Hammer/1 in slot 1.
+[21:17:12.532] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[21:17:14.085] [Info   :LateJoinPlus] [Slots] Player 13 took Item Melee Inflatable Hammer/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[21:17:15.287] [Info   :LateJoinPlus] [Slots] Player 13 put Item Melee Inflatable Hammer/1 in slot 1.
+[21:17:16.787] [Info   :LateJoinPlus] [Slots] Player 13 took Item Melee Inflatable Hammer/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[21:17:23.676] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:17:24.372] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:17:24.595] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:17:24.615] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 37 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:17:28.138] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[21:17:38.931] [Info   :LateJoinPlus] [Slots] Player 13 put Item Melee Inflatable Hammer/1 in slot 1.
+[21:17:48.650] [Info   :LateJoinPlus] [Slots] Player 13 took Item Melee Inflatable Hammer/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[21:17:48.718] [Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[21:17:53.807] [Info   :LateJoinPlus] [Slots] Player 13 put Item Melee Inflatable Hammer/1 in slot 1.
+[21:18:44.327] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:19:28.701] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:19:29.195] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 was forced out of slot 1, as happens when someone dies (0.5 m away, 0.5 m above their feet).
+[21:19:29.350] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #887 0,0 m away, floor 0,02 m | state Idle owner 1199 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[21:19:29.698] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Laser(Clone) #887 0,8 m away, floor 0,06 m | state Idle owner 1199 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[21:19:32.206] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[21:19:34.478] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:19:37.037] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:19:39.031] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:19:42.879] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:19:43.489] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 2 times in total)
+[21:19:44.803] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:19:53.228] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:19:53.555] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:19:54.331] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:19:57.028] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:19:57.562] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:20:02.599] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:20:24.129] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Photon Blaster.
+[21:20:30.649] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[21:20:30.655] [Warning:Unity Log] Item Item Gun Laser/1 already exists in the dictionary
+[21:20:35.921] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[21:21:46.030] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[21:22:00.214] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[21:22:12.249] [Info   :LateJoinPlus] [Slots] Player 13 took Item Melee Inflatable Hammer/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[21:22:13.679] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 1 item(s).
+[21:22:13.836] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 13 when they died: Item Melee Inflatable Hammer(Clone) #888 6,0 m away, floor 0,51 m | state Idle owner 2094 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:22:14.180] [Info   :LateJoinPlus] [Death drop] An item held by Player 13 when they died is gone (destroyed or picked up into a slot).
+[21:22:26.139] [Info   :LateJoinPlus] [Admin] Host bring Player 13: done - Moved Player 13 to You.
+[21:22:26.878] [Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[21:22:32.666] [Info   :LateJoinPlus] [Admin] Host heal Player 13: done - Healed Player 13.
+[21:25:26.825] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[21:26:01.069] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:26:08.795] [Info   :LateJoinPlus] [Admin] Host bring Player 13: done - Moved Player 13 to You.
+[21:26:09.701] [Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[21:26:10.968] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:26:11.803] [Info   :LateJoinPlus] [Admin] Host heal Player 13: done - Healed Player 13.
+[21:26:28.298] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[21:26:37.249] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:26:37.748] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 was forced out of slot 1, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[21:26:37.906] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #935 0,3 m away, floor 5,17 m | state Idle owner 1199 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:26:38.249] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Laser(Clone) #935 1,3 m away, floor 4,08 m | state Idle owner 1199 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:26:40.748] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[21:26:47.236] [Info   :LateJoinPlus] [Admin] Host goto Player 13: done - Moved You to Player 13.
+[21:26:50.735] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:26:51.851] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:27:03.891] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+   (seen 17 times in total)
+[21:27:12.811] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/16 in slot 1.
+[21:27:14.031] [Info   :LateJoinPlus] [Slots] Player 13 put Item Gun Laser/11 in slot 1.
+[21:27:15.530] [Info   :LateJoinPlus] [Slots] Player 13 took Item Gun Laser/11 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[21:27:17.188] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/14 in slot 2.
+[21:27:29.818] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/2 in slot 3.
+[21:27:40.069] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Climb Upgrade ×1.
+[21:27:40.517] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×1.
+[21:27:41.504] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Map Player Count Upgrade ×1.
+[21:27:41.971] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[21:27:42.471] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+   (seen 5 times in total)
+[21:27:43.707] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Map Player Count Upgrade ×1.
+   (seen 2 times in total)
+[21:27:44.261] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+   (seen 3 times in total)
+[21:27:45.623] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Large Health Pack (100) ×1.
+   (seen 3 times in total)
+[21:27:46.389] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Death Head Battery Upgrade ×1.
+   (seen 4 times in total)
+[21:27:47.389] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×1.
+   (seen 3 times in total)
+[21:27:48.226] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Climb Upgrade ×1.
+   (seen 4 times in total)
+[21:27:49.823] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Map Player Count Upgrade ×1.
+[21:27:50.318] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Death Head Battery Upgrade ×1.
+   (seen 2 times in total)
+[21:27:51.019] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Large Health Pack (100) ×1.
+   (seen 4 times in total)
+[21:27:54.265] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 976 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 13' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 7 times in total)
+[21:27:54.266] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 976 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 13' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 7 times in total)
+[21:27:54.603] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×1.
+   (seen 4 times in total)
+[21:27:55.629] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Wings Upgrade ×1.
+   (seen 2 times in total)
+[21:27:56.350] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Death Head Battery Upgrade ×1.
+   (seen 2 times in total)
+[21:27:57.167] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+   (seen 2 times in total)
+[21:27:57.731] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Map Player Count Upgrade ×1.
+   (seen 2 times in total)
+[21:27:58.478] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[21:27:58.690] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+   (seen 3 times in total)
+[21:27:59.283] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+   (seen 10 times in total)
+[21:28:03.717] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+   (seen 3 times in total)
+[21:28:04.949] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Keycard ×1.
+[21:28:05.327] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+[21:28:05.687] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Phone ×1.
+[21:28:05.989] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Uranium Petri Dish ×1.
+[21:28:06.350] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Pills ×1.
+[21:28:06.664] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Coffee Cup ×1.
+[21:28:07.670] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Smartwatch ×1.
+[21:28:07.908] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[21:28:08.162] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Coin ×1.
+[21:28:08.585] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Valuable Tracker ×1.
+   (seen 2 times in total)
+[21:28:09.062] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Phase Bridge ×1.
+[21:28:09.474] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned POCKET C.A.R.T. ×1.
+[21:28:09.689] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shockwave Mine ×1.
+[21:28:10.148] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Prodzap ×1.
+[21:28:10.559] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Baseball Bat ×1.
+[21:28:10.927] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Staff ×1.
+[21:28:11.407] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Inflatable Hammer ×1.
+[21:28:11.823] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Orb ×1.
+[21:28:12.626] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Leaf Blower ×1.
+[21:28:14.135] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Void Staff ×1.
+[21:28:48.050] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/16 out of slot 1 (1.1 m away, 0.3 m above their feet).
+[21:29:05.079] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Void Staff ×1.
+   (seen 2 times in total)
+[21:29:22.284] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/2 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[21:29:22.401] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/14 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[21:29:45.736] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Ice Block ×1.
+[21:30:11.803] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+   (seen 19 times in total)
+[21:31:06.173] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:31:40.678] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 9 times in total)
+[21:32:04.828] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Coin ×1.
+   (seen 5 times in total)
+[21:32:05.974] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Smartwatch ×1.
+[21:32:06.397] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+[21:32:06.879] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Horse Shoe ×1.
+   (seen 2 times in total)
+[21:32:07.687] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Magnet ×1.
+[21:32:08.315] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[21:32:08.516] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Usb stick ×1.
+[21:32:08.955] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+   (seen 8 times in total)
+[21:32:10.809] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Tooth ×1.
+[21:32:34.390] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Smartwatch ×1.
+[21:32:34.910] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Pills ×1.
+[21:32:38.541] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Diamond ×1.
+   (seen 16 times in total)
+[21:33:15.580] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 11 times in total)
+[21:33:25.596] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Eraser ×1.
+   (seen 21 times in total)
+[21:33:30.179] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+[21:34:16.619] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 2 times in total)
+[21:34:27.838] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Glowing Jar ×1.
+   (seen 2 times in total)
+[21:34:30.982] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Small Potion ×1.
+   (seen 5 times in total)
+[21:35:00.991] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+   (seen 2 times in total)
+[21:35:04.058] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[21:35:04.647] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+   (seen 4 times in total)
+[21:35:40.346] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+   (seen 26 times in total)
+[21:35:45.024] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+   (seen 3 times in total)
+[21:36:19.012] [Info   :LateJoinPlus] [Slots] Player 13 put Item Gun Laser/16 in slot 1.
+[21:36:22.452] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:36:27.992] [Info   :LateJoinPlus] [Slots] Player 13 took Item Gun Laser/16 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[21:36:28.049] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:36:31.522] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:36:33.136] [Info   :LateJoinPlus] [Slots] Player 13 put Item Gun Laser/16 in slot 1.
+[21:37:07.196] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:37:07.686] [Info   :LateJoinPlus] [Slots] Player 13's Item Gun Laser/16 was forced out of slot 1, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[21:37:07.848] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #951 0,3 m away, floor 0,02 m | state Idle owner 2094 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[21:37:08.200] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Laser(Clone) #951 1,1 m away, floor 0,14 m | state Idle owner 2094 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[21:37:10.698] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[21:37:14.494] [Info   :LateJoinPlus] [Admin] Host bring Player 13: done - Moved Player 13 to You.
+[21:37:15.025] [Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[21:37:24.887] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 3 times in total)
+[21:37:32.787] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+   (seen 2 times in total)
+[21:37:39.527] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Smartwatch ×1.
+   (seen 14 times in total)
+[21:37:42.869] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+   (seen 18 times in total)
+[21:37:54.145] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[21:37:56.262] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+   (seen 3 times in total)
+[21:38:16.032] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:38:22.105] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:38:23.102] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:38:25.996] [Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[21:38:25.996] [Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[21:38:26.588] [Info   :LateJoinPlus] [Admin] Host power You: done - Enemies ignore them for You: on.
+[21:38:27.291] [Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: on.
+[21:38:27.713] [Info   :LateJoinPlus] [Admin] Our powers from the host: God mode, Endless stamina.
+[21:38:27.714] [Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[21:38:32.928] [Info   :LateJoinPlus] [Admin] Host goto Player 13: done - Moved You to Player 13.
+[21:38:36.150] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:38:48.824] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Photon Blaster.
+   (seen 2 times in total)
+[21:38:49.206] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Stamina Upgrade.
+[21:38:49.394] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Health Upgrade.
+[21:38:49.576] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Photon Blaster.
+[21:38:49.742] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Crouch Rest Upgrade.
+[21:38:49.925] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 5 of Large Health Pack (100).
+[21:38:50.099] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 4 of Death Head Battery Upgrade.
+[21:38:50.295] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 4 of Stamina Upgrade.
+[21:38:50.468] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Energy Crystal.
+[21:38:50.654] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Health Upgrade.
+[21:38:50.835] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Photon Blaster.
+[21:38:51.015] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Range Upgrade.
+[21:38:51.186] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 3 of Void Staff.
+[21:38:51.386] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 2 of Inflatable Hammer.
+[21:38:51.658] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 2 of Map Player Count Upgrade.
+[21:38:52.527] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 2 of Tumble Wings Upgrade.
+[21:38:52.692] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 2 of Valuable Tracker.
+[21:38:52.899] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Baseball Bat.
+[21:38:53.086] [Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+   (seen 9 times in total)
+[21:38:57.753] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Leaf Blower.
+[21:38:59.652] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Phase Bridge.
+[21:39:00.058] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of POCKET C.A.R.T..
+[21:39:00.408] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Prodzap.
+[21:39:00.606] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Strength Upgrade.
+[21:39:00.798] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Zero Gravity Orb.
+[21:39:01.029] [Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+   (seen 4 times in total)
+[21:39:02.329] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Zero Gravity Staff.
+[21:39:03.123] [Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+   (seen 3 times in total)
+[21:39:07.963] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 13 (game id ok): Health 12, Stamina 24, Speed 21, Strength 8, Range 5, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 6, CrouchRest 4, DeathHeadBattery 4, MapPlayerCount 5.
+[21:39:11.839] [Info   :LateJoinPlus] [Admin] Speed for Player 13: 21 -> 9.
+[21:39:11.839] [Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Speed set to 9.
+[21:39:14.507] [Info   :LateJoinPlus] [Admin] Stamina for Player 13: 24 -> 30.
+[21:39:14.508] [Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Stamina set to 30.
+[21:39:15.833] [Info   :LateJoinPlus] [Admin] Health for Player 13: 12 -> 30; max health on the host 340,00 -> 700,00 (expected 700,00)
+[21:39:15.834] [Info   :LateJoinPlus] [Admin] Host upgrade Player 13: done - Player 13: Health set to 30.
+[21:39:27.419] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 12, Stamina 24, Speed 21, Strength 8, Range 5, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 6, CrouchRest 4, DeathHeadBattery 4, MapPlayerCount 5.
+[21:39:33.219] [Info   :LateJoinPlus] [Admin] Host power Player 13: done - Enemies ignore them for Player 13: on.
+[21:39:33.659] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:39:33.898] [Info   :LateJoinPlus] [Admin] Host power Player 13: done - No tumbling for Player 13: on.
+[21:39:34.416] [Info   :LateJoinPlus] [Admin] Host power Player 13: done - No tumbling for Player 13: off.
+[21:39:38.568] [Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[21:39:40.017] [Info   :LateJoinPlus] [Admin] Host heal Player 13: done - Healed Player 13.
+[21:39:40.497] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:39:41.326] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:39:43.531] [Info   :LateJoinPlus] [Admin] Host bring Player 13: done - Moved Player 13 to You.
+[21:39:44.323] [Info   :LateJoinPlus] [Admin] Host revive Player 13: done - Revived Player 13.
+[21:39:45.314] [Info   :LateJoinPlus] [Admin] Host heal Player 13: done - Healed Player 13.
+[21:39:48.456] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 13 (game id ok): Health 30, Stamina 30, Speed 9, Strength 8, Range 5, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 6, CrouchRest 4, DeathHeadBattery 4, MapPlayerCount 5.
+[21:39:50.373] [Info   :LateJoinPlus] [Admin] Host upgrade Player 13: not done - Player 13 already has that.
+[21:39:50.688] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 12, Stamina 24, Speed 21, Strength 8, Range 5, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 6, CrouchRest 4, DeathHeadBattery 4, MapPlayerCount 5.
+[21:39:52.141] [Info   :LateJoinPlus] [Admin] Health for You: 12 -> 29; max health on the host 340,00 -> 680,00 (expected 680,00)
+[21:39:52.141] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 29.
+[21:39:53.127] [Info   :LateJoinPlus] [Admin] Speed for You: 21 -> 9.
+[21:39:53.128] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 9.
+[21:39:54.211] [Info   :LateJoinPlus] [Admin] Health for You: 29 -> 30; max health on the host 680,00 -> 700,00 (expected 700,00)
+[21:39:54.212] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 30.
+[21:39:54.942] [Info   :LateJoinPlus] [Admin] Stamina for You: 24 -> 30.
+[21:39:54.942] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Stamina set to 30.
+[21:39:56.903] [Info   :LateJoinPlus] [Admin] Strength for You: 8 -> 28; grab strength on the host 2,60 -> 6,60 (expected 6,60)
+[21:39:56.908] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 28.
+[21:40:13.342] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Smartwatch ×1.
+   (seen 12 times in total)
+[21:40:33.641] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[21:40:36.086] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[21:41:27.637] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:41:37.039] [Info   :LateJoinPlus] [Admin] Host sendto You: done - Moved You to Player 13.
+[21:41:50.653] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 2 times in total)
+[21:42:06.487] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 3 times in total)
+[21:42:39.959] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Horse ×1.
+[21:43:11.676] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 2 times in total)
+[21:43:22.219] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Keycard ×1.
+[21:43:33.902] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Diamond ×1.
+   (seen 10 times in total)
+[21:43:57.582] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:43:58.363] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+[21:44:15.706] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:44:16.913] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:44:16.991] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:44:17.530] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 54 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:45:30.125] [Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+   (seen 4 times in total)
+[21:45:40.813] [Info   :LateJoinPlus] Timing: game memory 3227 MB of 65298 MB, 99 MB of it from mods and scripts; textures 534 MB of 15979 MB video memory.
+[21:45:42.796] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1062K.
+[21:47:01.096] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:47:05.895] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 1 player(s).
+[21:47:06.360] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:47:06.704] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[21:47:38.681] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:47:39.567] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:47:39.700] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:47:40.038] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 53 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:48:03.688] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:48:04.400] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:48:04.548] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:48:05.026] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 36 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:48:22.083] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+   (seen 3 times in total)
+[21:48:44.007] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Traffic Light ×1.
+[21:50:52.255] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+   (seen 2 times in total)
+[21:50:57.750] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[21:51:40.790] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[21:51:56.455] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[21:52:07.446] [Info   :LateJoinPlus] [Admin] Host crown You: done - You has the crown.
+[21:52:23.245] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[21:52:31.040] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[21:52:36.379] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+   (seen 4 times in total)
+[21:52:38.963] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+   (seen 2 times in total)
+[21:53:00.920] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Cryo Pod ×1.
+   (seen 3 times in total)
+[21:53:12.451] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:53:24.749] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:53:38.597] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Pills ×1.
+   (seen 18 times in total)
+[21:54:01.958] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+   (seen 2 times in total)
+[21:54:04.015] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[21:54:41.175] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:54:44.715] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Uranium Mug ×1.
+   (seen 10 times in total)
+[21:54:57.178] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[21:55:06.960] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:55:07.867] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[21:55:29.313] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Common box ×1.
+[21:55:29.652] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Uncommon box ×1.
+[21:55:32.652] [Info   :LateJoinPlus] [Death drop] Player 13 died; the host shows them holding 0 item(s).
+[21:55:42.831] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:55:43.220] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[21:55:43.655] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 1 player(s) to you.
+[21:55:53.215] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Stapler ×1.
+   (seen 8 times in total)
+[21:56:20.280] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[21:56:36.497] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Uncommon box ×1.
+[21:56:36.983] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Common box ×1.
+[21:56:37.522] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:56:39.259] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Rare box ×1.
+[21:56:46.436] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Ultra rare box ×1.
+[21:57:02.173] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Golden Coin ×1.
+   (seen 28 times in total)
+[21:57:30.980] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - Every extraction point is done.
+[21:57:32.807] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+[21:57:36.373] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 2 player(s) to the truck.
+   (seen 2 times in total)
+[21:57:54.489] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:57:55.587] [Info   :LateJoinPlus] [Run] Level change waited 11 s for everyone's results screen; the last to finish: Player 13 (0 s after the others).
+[21:57:55.666] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 2 loading, 0 ready); the players panel is up.
+[21:57:55.750] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[21:57:56.521] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 13' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:59:10.936] [Info   :LateJoinPlus] Timing: game memory 3847 MB of 65298 MB, 113 MB of it from mods and scripts; textures 1058 MB of 15979 MB video memory.
+[21:59:39.795] [Error  :Unity Log] Screen position out of view frustum (screen pos 1024.000000, 0.000000, 301.000000) (Camera rect 0 0 1024 1024)
+   (seen 2 times in total)
+[21:59:54.085] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
