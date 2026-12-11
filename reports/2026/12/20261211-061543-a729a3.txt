@@ -1,0 +1,500 @@
+LateJoinPlus bug report 20261211-061543-a729a3
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Desert"
+players: 9
+language: "en-US"
+test: false
+
+Mods (15):
+- "REPO Scanner" | "Kistras-Scanner" | "1.4.3"
+- "MapValueTracker" | "MapValueTracker" | "1.3.1"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "CartFix" | "Vippy.CartFix" | "1.0.6"
+- "Fog HD" | "com.antigravity.repovision" | "1.0.2"
+- "StickyGun" | "com.sinan.stickygun" | "1.0.0"
+- "CrystalPerspectiveLock" | "lch.crystalperspectivelock" | "0.1.1"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "Always Visible Nametags" | "nilaier.alwaysvisiblenametags" | "1.1.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "No Swap Drop" | "tomo.repo.noswapdrop" | "1.0.0"
+- "MorePlayerList" | "yazirushi.MorePlayerList" | "0.9.95"
+- "CarryFriend" | "zichen.carryfriend" | "1.0.5"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = false
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Manor
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = false
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 11
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz (12 threads)
+Memory: 16227 MB
+Graphics: NVIDIA GeForce GTX 1060 (6031 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 4983 ms
+Most memory this game: 6393 MB
+Most texture memory this game: 391 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (15):
+  MenuPageEsc.PlayerGainSlidersUpdate: yazirushi.MorePlayerList (transpiler), ricketywrecked.repo.latejoinplus (postfix)
+  MenuPlayerListed.Update: yazirushi.MorePlayerList (transpiler), ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  EnvironmentDirector.AmbientLightLogic: com.antigravity.repovision (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnvironmentDirector.FogLogic: com.antigravity.repovision (postfix), ricketywrecked.repo.fixes (finalizer)
+  LevelGenerator.GenerateDone: Tansinator.REPO.MapValueTracker (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObject.DestroyPhysGrabObjectRPC: ricketywrecked.repo.latejoinplus (prefix), Tansinator.REPO.MapValueTracker (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), zichen.carryfriend (postfix)
+  PlayerAvatar.Start: ricketywrecked.repo.latejoinplus (postfix), zichen.carryfriend (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  WorldSpaceUIPlayerName.Update: nilaier.alwaysvisiblenametags (postfix), ricketywrecked.repo.latejoinplus (postfix)
+Timeline (last 47):
+  01:12:51 an error from Unity Log
+  01:13:01 an error from Unity Log
+  01:13:01 an error from Unity Log
+  01:13:01 an error from Unity Log
+  01:13:01 an error from Unity Log
+  01:13:03 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+  01:15:11 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 3613 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1839 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 4983 ms, 5 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1545 MB of 16227 MB, 63 MB of it from mods and scripts; textures 88 MB of 6031 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 24 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.6 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-11T06:12:33] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 171' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 95' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 271' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 164' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 181' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 18' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 60' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 202' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 171's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 18's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 164's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 95's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 271's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 181's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-11T06:12:43] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 23008 found. Remote voice p#23 v#2 not linked.
+   (seen 5 times in total)
+[Error  : Unity Log] [2026-12-11T06:12:51] [Error] [Recorder] [Voice(Clone)] [PV] MicWrapper: Microphone is no longer recording
+[Info   :LateJoinPlus] The host has not sent 16 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 60's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: game memory 2856 MB of 16227 MB, 100 MB of it from mods and scripts; textures 391 MB of 6031 MB video memory.
+[Error  : Unity Log] Failed to find a PhotonView with ID=443 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 45 times in total)
+[Error  : Unity Log] RPC method 'PocketDimensionSyncStoredTotals(Int32, Int32)' not found on object with PhotonView 639. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 5 times in total)
+[Info   :LateJoinPlus] Host room connections received: 16 matched our estimate, 0 corrected to the host's.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'PocketDimensionSyncStoredTotals' messages from 'Player 171' (player #1) (to object 639): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 222' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 146' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 84' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 218' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 150' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 24' (player #34, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 339' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 42' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 243' (player #40, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] [2026-12-11T06:13:55] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 146' peaked at 5 messages/s (flood limit 500); most data from one player 0 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 146's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 218's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 150's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 339's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 84's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 257' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 353' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 38' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 193' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 209' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 272' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 102' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 296' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 257's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 193's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 353's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 209's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 272's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 296's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Received RPC "ImpactMediumRPC" for viewID 193 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 257' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 37 times in total)
+[Warning: Unity Log] Received RPC "ImpactHeavyRPC" for viewID 193 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 257' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 59 times in total)
+[Warning: Unity Log] Received RPC "ModuleConnectionSetRPC" for viewID 210 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 257' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "ImpactLightRPC" for viewID 193 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 257' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 20 times in total)
+[Warning: Unity Log] Received RPC "NextClipRPC" for viewID 152 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 257' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+=== Previous game session ===
+[00:32:51.631] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[00:32:55.900] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[00:32:56.441] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[00:32:57.169] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[00:32:57.169] [Warning:HarmonyX] AccessTools.Method: type is null
+[00:32:59.598] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[00:32:59.604] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[00:32:59.605] [Info   :LateJoinPlus] Timing: start-up took 2855 ms.
+[00:32:59.605] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[00:32:59.606] [Info   :LateJoinPlus] Timing: late patches took 1703 ms.
+[00:32:59.656] [Warning:Unity Log] Unable to load font face for [] font asset.
+[00:33:00.158] [Info   :LateJoinPlus] Timing: slowest frame so far 4634 ms, 5 s after start.
+[00:33:00.158] [Info   :LateJoinPlus] Timing: game memory 1556 MB of 16227 MB, 63 MB of it from mods and scripts; textures 88 MB of 6031 MB video memory.
+[00:33:00.159] [Info   :LateJoinPlus] Timing: Chinese font set-up took 23 ms and 1 MB.
+[00:33:00.159] [Info   :LateJoinPlus] Timing: the 3-second font scan took 3.2 ms (13 fonts).
+[00:33:11.112] [Info   :Unity Log] leaving photon
+[00:33:11.116] [Info   :Unity Log] Leave to Main Menu
+[00:33:56.391] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[00:35:03.142] [Info   :LateJoinPlus] Timing: slowest frame so far 7545 ms, 130 s after start.
+[00:36:11.614] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[00:37:17.064] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game full"); retrying the same lobby in 5s (1/4).
+[00:37:22.141] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game full"); retrying the same lobby in 5s (2/4).
+[00:37:27.192] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game full"); retrying the same lobby in 5s (3/4).
+[00:37:32.262] [Info   :R.E.P.O Fixes+] [Lobby join retry] Join failed ("Game full"); retrying the same lobby in 5s (4/4).
+[00:37:37.301] [Info   :R.E.P.O Fixes+] [Lobby join retry] Still "Game full" after 4 retries; giving up.
+[00:37:37.302] [Error  :Unity Log] Failed to join room: Game full
+[00:37:37.306] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[00:37:37.309] [Info   :Unity Log] Leave to Main Menu
+[00:38:39.887] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[00:39:10.538] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[00:39:10.579] [Warning:Unity Log] [2026-12-10T05:39:10] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 2 times in total)
+[00:39:11.144] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 292' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.144] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 229' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.145] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 316' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.146] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 91' (player #41, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.147] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 298' (player #42, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.148] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 238' (player #45, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.148] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 357' (player #47, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.149] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 340' (player #50, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.150] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 75' (player #51, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[00:39:11.484] [Info   :LateJoinPlus] Waited 0.1 s for Player 292's Steam ID before loading their upgrades and name tag.
+[00:39:11.510] [Info   :LateJoinPlus] Waited 0.1 s for Player 229's Steam ID before loading their upgrades and name tag.
+[00:39:11.537] [Info   :LateJoinPlus] Waited 0.1 s for Player 238's Steam ID before loading their upgrades and name tag.
+[00:39:11.537] [Info   :LateJoinPlus] Waited 0.1 s for Player 340's Steam ID before loading their upgrades and name tag.
+[00:39:11.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[00:39:11.558] [Info   :LateJoinPlus] Waited 0.1 s for Player 316's Steam ID before loading their upgrades and name tag.
+[00:39:17.655] [Info   :LateJoinPlus] Waited 0.1 s for Player 357's Steam ID before loading their upgrades and name tag.
+[00:39:19.235] [Info   :LateJoinPlus] Waited 0.1 s for Player 91's Steam ID before loading their upgrades and name tag.
+[00:39:19.236] [Info   :LateJoinPlus] Waited 0.1 s for Player 298's Steam ID before loading their upgrades and name tag.
+[00:39:23.747] [Error  :Unity Log] [2026-12-10T05:39:23] [Error] [Recorder] [Voice(Clone)] [PV] MicWrapper: Microphone is no longer recording
+[00:39:29.483] [Info   :LateJoinPlus] The host has not sent 13 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[00:39:31.460] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[00:39:31.461] [Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 3 times in total)
+[00:39:33.117] [Info   :LateJoinPlus] Host room connections received: 13 matched our estimate, 0 corrected to the host's.
+[00:39:33.118] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 3 with LateJoinPlus.
+[00:39:34.397] [Info   :LateJoinPlus] Timing: game memory 3058 MB of 16227 MB, 104 MB of it from mods and scripts; textures 413 MB of 6031 MB video memory.
+[00:40:39.414] [Info   :Unity Log] leaving photon
+[00:40:39.603] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[00:40:39.615] [Info   :Unity Log] Leave to Main Menu
+[00:40:50.018] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[00:41:04.245] [Info   :LateJoinPlus] Timing: game memory 2367 MB of 16227 MB, 84 MB of it from mods and scripts; textures 144 MB of 6031 MB video memory.
+[00:41:42.754] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 12 times in total)
+[01:00:24.583] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 221' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.584] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 308' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.585] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 291' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.585] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 123' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.587] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 102' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.588] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 175' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.589] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 294' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.590] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 79' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:00:24.920] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:00:24.946] [Info   :LateJoinPlus] Waited 0.1 s for Player 175's Steam ID before loading their upgrades and name tag.
+[01:00:28.059] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:00:28.060] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:00:28.632] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:00:29.050] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:00:29.051] [Info   :LateJoinPlus] Waited 0.1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[01:00:29.051] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:00:34.699] [Info   :LateJoinPlus] The host has not sent 10 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[01:00:35.792] [Error  :Unity Log] Failed to find a PhotonView with ID=295 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 2 times in total)
+[01:00:36.142] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[01:00:36.143] [Info   :LateJoinPlus] Host room connections received: 10 matched our estimate, 0 corrected to the host's.
+[01:03:05.920] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 358' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:03:05.921] [Warning:Lobby Guard] [Lobby Guard] Suspicious name: 'Player 358', player #14 (name shortened: 2 odd characters).
+[01:03:35.362] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 358' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 26 messages (about 168 bytes each).
+[01:06:48.923] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 295 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 5 times in total)
+[01:06:48.925] [Warning:Unity Log] Received RPC "AddToGrabbersList" for viewID 295 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 6 times in total)
+[01:06:48.996] [Warning:Unity Log] Received RPC "RemoveFromGrabbersList" for viewID 295 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 6 times in total)
+[01:09:48.881] [Warning:Unity Log] Received RPC "UpgradeTumbleWingsVisualsActiveRPC" for viewID 3052 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 291' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 14 times in total)
+[01:09:48.882] [Warning:Unity Log] Received RPC "UpgradeTumbleWingsVisualsActiveRPC" for viewID 2052 but this PhotonView does not exist! Was remote PV. Owner called. By: #02 'Player 308' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 8 times in total)
+[01:09:48.883] [Warning:Unity Log] Received RPC "UpgradeTumbleWingsVisualsActiveRPC" for viewID 1170 but this PhotonView does not exist! Was remote PV. Owner called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 20 times in total)
+[01:09:48.884] [Warning:Unity Log] Received RPC "UpgradeTumbleWingsVisualsActiveRPC" for viewID 2052 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 37 times in total)
+[01:09:48.890] [Warning:Unity Log] Received RPC "OverridePupilSizeActivateRPC" for viewID 1170 but this PhotonView does not exist! Was remote PV. Owner called. By: #01 'Player 221' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[01:09:49.441] [Info   :LateJoinPlus] Waited 0.1 s for Player 175's Steam ID before loading their upgrades and name tag.
+[01:09:49.470] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:09:49.480] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:09:49.492] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:09:49.508] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 821 messages/s (flood limit 500); most data from one player 146 KB/s (limit 100); 0 messages dropped.
+[01:09:49.541] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:09:49.554] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:09:49.566] [Info   :LateJoinPlus] Waited 0.1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[01:09:49.645] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:10:04.825] [Info   :LateJoinPlus] Timing: game memory 3334 MB of 16227 MB, 110 MB of it from mods and scripts; textures 378 MB of 6031 MB video memory.
+[01:11:03.719] [Info   :LateJoinPlus] [Menu] Call phone opened.
+[01:11:03.721] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[01:11:47.298] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 448 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 308' Maybe GO was destroyed but RPC not cleaned up.
+[01:11:47.300] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 448 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 291' Maybe GO was destroyed but RPC not cleaned up.
+[01:11:47.301] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 448 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 79' Maybe GO was destroyed but RPC not cleaned up.
+[01:11:47.303] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 448 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 102' Maybe GO was destroyed but RPC not cleaned up.
+[01:11:47.491] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 448 but this PhotonView does not exist! Was remote PV. Remote called. By: #11 'Player 294' Maybe GO was destroyed but RPC not cleaned up.
+[01:12:18.388] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 175' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.434] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 308' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.436] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #12 'Player 79' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.438] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 123' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.483] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 291' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.485] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 102' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:18.624] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1240 but this PhotonView does not exist! Was remote PV. Remote called. By: #11 'Player 294' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[01:12:27.471] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 317' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:12:37.295] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 2 times in total)
+[01:12:57.345] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 317' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 15 messages (about 101 bytes each).
+[01:12:58.168] [Warning:Unity Log] Received RPC "ToggleItemRPC" for viewID 1244 but this PhotonView does not exist! Was remote PV. Remote called. By: #15 'Player 317' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 5 times in total)
+[01:14:29.436] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 97' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:14:58.917] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 97' (player #16, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 154 bytes each).
+[01:15:13.470] [Info   :LateJoinPlus] Waited 0.1 s for Player 317's Steam ID before loading their upgrades and name tag.
+[01:15:13.549] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:15:13.561] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:15:13.573] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:15:13.595] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:15:13.621] [Info   :LateJoinPlus] Waited 0.1 s for Player 175's Steam ID before loading their upgrades and name tag.
+[01:15:13.659] [Info   :LateJoinPlus] Waited 0.1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[01:15:13.747] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:15:13.881] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:15:14.069] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 122 messages/s (flood limit 500); most data from one player 18 KB/s (limit 100); 0 messages dropped.
+[01:15:51.582] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 67' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:15:52.510] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 195' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:15:58.708] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 169 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[01:15:58.709] [Info   :LateJoinPlus] Waited 0.1 s for Player 317's Steam ID before loading their upgrades and name tag.
+[01:15:58.787] [Info   :LateJoinPlus] Waited 0.1 s for Player 175's Steam ID before loading their upgrades and name tag.
+[01:15:58.836] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:15:58.893] [Info   :LateJoinPlus] Waited 0.1 s for Player 195's Steam ID before loading their upgrades and name tag.
+[01:15:59.055] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:15:59.115] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:15:59.115] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:15:59.116] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:15:59.198] [Info   :LateJoinPlus] Waited 0.1 s for Player 67's Steam ID before loading their upgrades and name tag.
+[01:15:59.220] [Info   :LateJoinPlus] Waited 0.1 s for Player 123's Steam ID before loading their upgrades and name tag.
+[01:15:59.256] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:16:20.886] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 67' (player #17, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 59 messages (about 88 bytes each).
+[01:16:21.899] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 195' (player #18, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 61 messages (about 99 bytes each).
+[01:19:23.689] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 214' (player #19, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:19:27.074] [Warning:Unity Log] [2026-12-10T06:19:27] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 19008 found. Remote voice p#19 v#2 not linked.
+[01:19:54.025] [Info   :Lobby Guard] [Lobby Guard] Joiner 'player #19' (player #19, Steam ID unknown), first 30 s: busiest second 0 KB in 1 messages (about 110 bytes each).
+[01:27:20.794] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 535 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 291' Maybe GO was destroyed but RPC not cleaned up.
+[01:29:20.424] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 118' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:29:49.708] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 118' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 164 bytes each).
+[01:30:56.687] [Warning:Unity Log] [2026-12-10T06:30:56] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #6 of player 8 not found when trying to remove
+[01:31:24.140] [Warning:Unity Log] Received RPC "FlashlightFlickerRPC" for viewID 13024 but this PhotonView does not exist! View was/is ours. Remote called. By: #01 'Player 221'
+[01:31:24.869] [Info   :LateJoinPlus] Waited 0.1 s for Player 317's Steam ID before loading their upgrades and name tag.
+[01:31:24.870] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:31:24.949] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:31:24.989] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:31:25.003] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:31:25.004] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:31:25.016] [Info   :LateJoinPlus] Waited 0.1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[01:31:25.108] [Info   :LateJoinPlus] Waited 0.1 s for Player 67's Steam ID before loading their upgrades and name tag.
+[01:31:25.176] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:31:25.537] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 152 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[01:32:17.680] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 351' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:32:21.831] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[01:32:48.332] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 351' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[01:32:51.341] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 33 messages (about 158 bytes each).
+[01:33:38.766] [Warning:Unity Log] Received RPC "EyeMaterialOverrideRPC" for viewID 11045 but this PhotonView does not exist! Was remote PV. Owner called. By: #11 'Player 294' Maybe GO was destroyed but RPC not cleaned up.
+[01:33:39.276] [Info   :LateJoinPlus] Waited 0.1 s for Player 317's Steam ID before loading their upgrades and name tag.
+[01:33:39.299] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 132 messages/s (flood limit 500); most data from one player 22 KB/s (limit 100); 0 messages dropped.
+[01:33:39.299] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:33:39.342] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:33:39.353] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:33:39.371] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:33:39.380] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:33:39.414] [Info   :LateJoinPlus] Waited 0.1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[01:33:39.429] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:33:49.793] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 723 but this PhotonView does not exist! Was remote PV. Remote called. By: #15 'Player 317' Maybe GO was destroyed but RPC not cleaned up.
+[01:33:49.794] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 723 but this PhotonView does not exist! Was remote PV. Remote called. By: #15 'Player 317' Maybe GO was destroyed but RPC not cleaned up.
+[01:33:59.593] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 221' peaked at 97 messages/s (flood limit 500); most data from one player 14 KB/s (limit 100); 0 messages dropped.
+[01:33:59.720] [Info   :LateJoinPlus] Waited 0.1 s for Player 317's Steam ID before loading their upgrades and name tag.
+[01:33:59.750] [Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[01:33:59.761] [Info   :LateJoinPlus] Waited 0.1 s for Player 291's Steam ID before loading their upgrades and name tag.
+[01:33:59.762] [Info   :LateJoinPlus] Waited 0.1 s for Player 102's Steam ID before loading their upgrades and name tag.
+[01:33:59.771] [Info   :LateJoinPlus] Waited 0.1 s for Player 308's Steam ID before loading their upgrades and name tag.
+[01:33:59.808] [Info   :LateJoinPlus] Waited 0.1 s for Player 118's Steam ID before loading their upgrades and name tag.
+[01:33:59.817] [Info   :LateJoinPlus] Waited 0.1 s for Player 221's Steam ID before loading their upgrades and name tag.
+[01:33:59.853] [Info   :LateJoinPlus] Waited 0.1 s for Player 294's Steam ID before loading their upgrades and name tag.
+[01:35:01.291] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 248' (player #23, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
