@@ -1,0 +1,786 @@
+LateJoinPlus bug report 20261212-160747-4fedb4
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "other"
+description: "I’m running LateJoinPlus as the host on v0.5.4. Players who join after the run has started can enter the game, but they can’t use their inventory slots or open cosmetic boxes. The mod description says late joiners should be able to use their inventory. Thanks!"
+role: "menu"
+level: "Level - Main Menu"
+players: 0
+language: "en-US"
+test: false
+
+Mods (6):
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "SaveKeeper" | "zichen.savekeeper" | "1.4.0"
+
+Log:
+Player picked: Something else
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = true
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 3
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.28000)
+CPU: 12th Gen Intel(R) Core(TM) i5-12400F (12 threads)
+Memory: 16220 MB
+Graphics: NVIDIA GeForce RTX 3060 Ti (8024 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 3027 ms
+Most memory this game: 2561 MB
+Most texture memory this game: 124 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (17):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnConnectedToMaster: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (postfix)
+  NetworkConnect.OnJoinRoomFailed: ricketywrecked.repo.fixes (prefix), zichen.savekeeper.patch (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), zichen.savekeeper.patch (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: ricketywrecked.repo.latejoinplus (postfix), zichen.savekeeper.patch (postfix)
+  PlayerAvatar.Revive: zichen.savekeeper.patch (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), zichen.savekeeper.patch (prefix), Vippy.SharedUpgradesPlus (postfix), zichen.savekeeper.patch (postfix)
+  RunManager.RestartScene: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (prefix), zichen.savekeeper.patch (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.LoadGame: Vippy.SharedUpgradesPlus (postfix), zichen.savekeeper.patch (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 2):
+  23:58:21 an error from HarmonyX
+  23:58:22 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1579 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1239 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 3027 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1447 MB of 16220 MB, 67 MB of it from mods and scripts; textures 88 MB of 8024 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 16 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.1 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List.
+=== Previous game session ===
+[21:30:47.316] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[21:30:50.769] [Error  :HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[21:30:51.088] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[21:30:51.088] [Warning:HarmonyX] AccessTools.Method: type is null
+[21:30:51.771] [Error  :Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[21:30:52.445] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[21:30:52.449] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[21:30:52.450] [Info   :LateJoinPlus] Timing: start-up took 1715 ms.
+[21:30:52.450] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[21:30:52.450] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[21:30:52.450] [Info   :LateJoinPlus] Timing: late patches took 1089 ms.
+[21:30:52.485] [Warning:Unity Log] Unable to load font face for [] font asset.
+[21:30:52.787] [Info   :LateJoinPlus] Timing: slowest frame so far 2762 ms, 3 s after start.
+[21:30:52.787] [Info   :LateJoinPlus] Timing: game memory 1470 MB of 16220 MB, 66 MB of it from mods and scripts; textures 88 MB of 8024 MB video memory.
+[21:30:52.787] [Info   :LateJoinPlus] Timing: Chinese font set-up took 16 ms and 1 MB.
+[21:30:52.788] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.3 ms (13 fonts).
+[21:31:03.335] [Info   :Unity Log] leaving photon
+[21:31:03.338] [Info   :Unity Log] Leave to Main Menu
+[21:31:17.799] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:31:23.118] [Warning:SaveKeeper] 新存档首次保存，放行: REPO_SAVE_2026_12_12_21_31_20
+[21:31:32.692] [Error  :Unity Log] Connection lost. OnStatusChanged to TimeoutDisconnect. Client state was: ConnectingToGameServer. SCS v0 UDP SocketError: 0 
+[21:31:32.692] [Info   :Unity Log] Disconnected from server for reason ClientTimeout
+[21:31:32.694] [Error  :Unity Log] network disconnect report: cause=ClientTimeout, summary=SCS v0 UDP SocketError: 0  (458752), build=0.5.4, scene=Main, game=EndWait, loading=7.8s, receiveGap=6290ms, rtt=200ms, rttVariance=5ms, resends=9
+[21:31:32.694] [Info   :Unity Log] leaving photon
+[21:31:32.696] [Info   :Unity Log] Leave to Main Menu
+[21:31:42.270] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:31:52.329] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[21:31:52.329] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[21:31:52.573] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[21:31:52.599] [Warning:Unity Log] [2026-12-12T13:31:52] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 3 times in total)
+[21:32:07.873] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:32:17.887] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:32:21.395] [Info   :LateJoinPlus] Timing: game memory 2772 MB of 16220 MB, 98 MB of it from mods and scripts; textures 647 MB of 8024 MB video memory.
+[21:32:37.940] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 23 messages (about 111 bytes each).
+[21:32:45.964] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:32:46.965] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:32:47.971] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 21 messages (about 127 bytes each).
+[21:33:16.015] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 30 messages (about 101 bytes each).
+[21:33:17.020] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 30 messages (about 91 bytes each).
+[21:34:35.229] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:35:05.289] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 97 bytes each).
+[21:36:17.466] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:36:46.602] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 103 bytes each).
+[21:37:26.810] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 11 times in total)
+[21:37:30.997] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 4 times in total)
+[21:37:31.476] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+[21:37:31.969] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+[21:37:33.125] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[21:37:38.353] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+[21:37:39.674] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings (as host).
+[21:37:45.745] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:37:58.482] [Info   :LateJoinPlus] [Run] Run starts in 3 s (You). Click Start again to call it off, Shift-click to start now.
+[21:38:01.486] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[21:38:02.509] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:38:03.738] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 0 loading, 8 ready); the players panel is up.
+[21:38:04.192] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[21:38:04.799] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 36 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[21:38:15.833] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 17 messages (about 137 bytes each).
+[21:39:20.703] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 42% (extras, last message 0 s ago), Player 15 57% (props, last message 0 s ago), Player 12 57% (props, last message 0 s ago), Player 5 57% (props, last message 0 s ago), Player 8 57% (props, last message 0 s ago), Player 14 57% (props, last message 0 s ago), Player 2 57% (props, last message 0 s ago), You 57% (props).
+[21:39:31.286] [Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 15 57% (props, last message 0 s ago), Player 12 57% (props, last message 0 s ago), Player 5 57% (props, last message 0 s ago), Player 8 57% (props, last message 0 s ago), Player 14 57% (props, last message 0 s ago), Player 2 57% (props, last message 0 s ago), Player 3 57% (props, last message 0 s ago), You 57% (props).
+[21:40:17.099] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 57% (props, last message 0 s ago), Player 15 71% (spawning, last message 0 s ago), Player 12 71% (spawning, last message 0 s ago), Player 5 71% (spawning, last message 0 s ago), Player 8 71% (spawning, last message 0 s ago), Player 14 71% (spawning, last message 0 s ago), Player 2 71% (spawning, last message 0 s ago), You 71% (spawning).
+[21:41:24.960] [Info   :Lobby Guard] [Lobby Guard] You kicked 'Player 3' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:41:25.544] [Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 15 85% (enemies, last message 0 s ago), Player 12 85% (enemies, last message 0 s ago), Player 5 85% (enemies, last message 0 s ago), Player 8 85% (enemies, last message 0 s ago), Player 14 85% (enemies, last message 0 s ago), Player 2 85% (enemies, last message 0 s ago), You 85% (enemies).
+[21:41:26.399] [Info   :LateJoinPlus] [Run] Level built in 202 s. Slowest step: extras, 56.4 s from the first player to the last, Player 3.
+[21:41:32.429] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 25 times in total)
+[21:41:40.593] [Info   :LateJoinPlus] [Menu] Sent a Steam invite to a friend.
+   (seen 4 times in total)
+[21:42:11.821] [Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Manor). Catching them up.
+[21:42:12.665] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:42:14.829] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 3 (without LateJoinPlus).
+[21:42:22.610] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 10 times in total)
+[21:42:34.697] [Warning:Unity Log] BoxCollider does not support negative scale or size.
+   (seen 15 times in total)
+[21:42:40.544] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 28.7 s (without LateJoinPlus).
+[21:42:42.454] [Info   :LateJoinPlus] Uncovered 3 explored room(s) on Player 3's map (21 messages).
+[21:42:42.740] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 15 messages (about 168 bytes each).
+[21:42:51.460] [Info   :LateJoinPlus] Timing: game memory 3290 MB of 16220 MB, 99 MB of it from mods and scripts; textures 1042 MB of 8024 MB video memory.
+[21:43:28.479] [Info   :LateJoinPlus] Late joiner Player 12 connected (level Level - Manor). Catching them up.
+[21:43:28.890] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:43:31.503] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 12 (without LateJoinPlus).
+[21:43:36.109] [Info   :LateJoinPlus] Late joiner Player 12 finished loading in 7.6 s (without LateJoinPlus).
+[21:43:38.975] [Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 12's map (43 messages).
+[21:43:59.009] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 164 bytes each).
+[21:44:06.364] [Info   :LateJoinPlus] [Death drop] Player 8 died; the host shows them holding 0 item(s).
+[21:44:12.262] [Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[21:44:21.397] [Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[21:45:40.336] [Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[21:46:07.627] [Warning:SaveKeeper] 检测到单人死亡，已临时阻止存档覆盖。
+   (seen 7 times in total)
+[21:46:07.637] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:49:35.715] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:49:36.990] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[21:49:37.402] [Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 18.2 s, slowest 28.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (9 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 1 (slowest 23 ms)
+[21:49:37.412] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[21:49:38.131] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 8' peaked at 47 messages/s (flood limit 500); most data from one player 7 KB/s (limit 100); 0 messages dropped.
+[21:51:08.577] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step PlayerSpawn, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 83% (spawning, last message 0 s ago), Player 15 99% (finishing, last message 0 s ago), Player 5 99% (finishing, last message 0 s ago), Player 8 99% (finishing, last message 0 s ago), Player 14 99% (finishing, last message 0 s ago), Player 2 99% (finishing, last message 0 s ago), Player 12 99% (finishing, last message 0 s ago), You 99% (finishing).
+[21:51:13.685] [Info   :Unity Log] leaving photon
+[21:51:13.709] [Warning:Unity Log] RaiseEvent(201) failed. Your event is not being sent! Check if your are in a Room
+   (seen 2 times in total)
+[21:51:13.717] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:51:13.718] [Info   :Unity Log] Leave to Main Menu
+[21:51:13.722] [Info   :LateJoinPlus] [Run] Level building never finished: left after 96 s, waiting for Player 3. Where everyone was: Player 3 83% (spawning, last message 0 s ago), Player 15 99% (finishing, last message 0 s ago), Player 5 99% (finishing, last message 0 s ago), Player 8 99% (finishing, last message 0 s ago), Player 14 99% (finishing, last message 0 s ago), Player 2 99% (finishing, last message 0 s ago), Player 12 99% (finishing, last message 0 s ago), You 99% (finishing).
+[21:51:14.040] [Info   :LateJoinPlus] [Report] Session (1 level(s) with activity): OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 18.2 s, slowest 28.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (9 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 1 (slowest 23 ms)
+[21:51:39.172] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[21:51:53.798] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[21:51:53.798] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[21:52:04.608] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:14.619] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:14.620] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:21.633] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:26.643] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:34.670] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 114 bytes each).
+[21:52:44.692] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 58 messages (about 77 bytes each).
+[21:52:44.692] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 22 messages (about 108 bytes each).
+[21:52:47.697] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:52:51.708] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 91 bytes each).
+[21:52:56.726] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 100 bytes each).
+[21:53:17.777] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 101 bytes each).
+[21:54:21.888] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:54:33.000] [Info   :LateJoinPlus] [Run] Run starts in 3 s (You). Click Start again to call it off, Shift-click to start now.
+[21:54:36.007] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[21:54:37.011] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:54:38.066] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[21:54:38.449] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[21:54:38.941] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 8' peaked at 57 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[21:54:51.961] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 25 messages (about 106 bytes each).
+[21:55:43.380] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 33% (valuables, last message 0 s ago), Player 15 50% (extras, last message 0 s ago), Player 8 50% (extras, last message 0 s ago), Player 12 50% (extras, last message 0 s ago), Player 5 50% (extras, last message 0 s ago), Player 2 50% (extras, last message 0 s ago), Player 14 50% (extras, last message 0 s ago), You 50% (extras).
+[21:56:07.488] [Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 15 66% (props, last message 0 s ago), Player 8 66% (props, last message 0 s ago), Player 12 66% (props, last message 0 s ago), Player 5 66% (props, last message 0 s ago), Player 2 66% (props, last message 0 s ago), Player 14 66% (props, last message 0 s ago), Player 3 66% (props, last message 0 s ago), You 66% (props).
+[21:56:08.874] [Info   :LateJoinPlus] [Run] Level built in 90 s. Slowest step: valuables, 69.4 s from the first player to the last, Player 3.
+[21:56:41.978] [Info   :LateJoinPlus] Late joiner Player 3 connected (shop). Catching them up.
+[21:56:42.311] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:56:44.990] [Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 3 (without LateJoinPlus).
+[21:57:05.242] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 23.3 s (without LateJoinPlus).
+[21:57:12.461] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 16 messages (about 124 bytes each).
+[21:58:43.707] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:58:44.830] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[21:58:45.041] [Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 23.3 s, slowest 23.3 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[21:58:45.051] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[21:58:45.882] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 8' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:59:14.297] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[21:59:24.884] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[21:59:46.620] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:00:10.861] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:00:13.100] [Info   :LateJoinPlus] [Slots] You put Item Grenade Shockwave/1 in slot 2.
+[22:00:32.262] [Info   :LateJoinPlus] Late joiner Player 3 connected (truck). Catching them up.
+[22:00:33.146] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:00:35.274] [Info   :LateJoinPlus] Sent the setup of 0 level piece(s) once to Player 3 (without LateJoinPlus).
+[22:00:37.274] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 5.0 s (without LateJoinPlus).
+[22:00:48.271] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[22:00:49.584] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[22:00:49.947] [Info   :LateJoinPlus] [Report] Level 'Level - Lobby': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 5.0 s, slowest 5.0 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[22:00:49.957] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[22:00:50.204] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[22:01:03.229] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 30 messages (about 108 bytes each).
+[22:02:04.939] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 28% (valuables, last message 0 s ago), Player 15 42% (extras, last message 0 s ago), Player 8 42% (extras, last message 0 s ago), Player 12 42% (extras, last message 0 s ago), Player 5 42% (extras, last message 0 s ago), Player 2 42% (extras, last message 0 s ago), Player 14 42% (extras, last message 0 s ago), You 42% (extras).
+[22:03:47.357] [Info   :Unity Log] leaving photon
+[22:03:47.411] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[22:03:47.413] [Info   :Unity Log] Leave to Main Menu
+[22:03:47.417] [Info   :LateJoinPlus] [Run] Level building never finished: left after 177 s, waiting for Player 3. Where everyone was: Player 3 28% (valuables, last message 4 s ago), Player 15 42% (extras, last message 0 s ago), Player 8 42% (extras, last message 0 s ago), Player 12 42% (extras, last message 0 s ago), Player 5 42% (extras, last message 0 s ago), Player 2 42% (extras, last message 0 s ago), Player 14 42% (extras, last message 0 s ago), You 42% (extras).
+[22:03:47.700] [Info   :LateJoinPlus] [Report] Session (2 level(s) with activity): OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 14.1 s, slowest 23.3 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 0
+[22:03:56.963] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[22:04:05.468] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[22:04:05.469] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[22:04:16.842] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:04:21.850] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:04:25.864] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:04:27.876] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:04:46.924] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 28 messages (about 132 bytes each).
+[22:04:47.929] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:04:51.936] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 102 bytes each).
+[22:04:55.944] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 24 messages (about 118 bytes each).
+[22:04:56.944] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 100 bytes each).
+[22:05:17.993] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 30 messages (about 112 bytes each).
+[22:05:42.058] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:06:11.140] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:06:12.144] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 22 messages (about 109 bytes each).
+[22:06:14.053] [Info   :LateJoinPlus] [Run] Run starts in 3 s (You). Click Start again to call it off, Shift-click to start now.
+[22:06:17.064] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[22:06:18.069] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (8 on the results screen, 0 loading, 0 ready); the players panel is up.
+[22:06:19.264] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[22:06:19.530] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[22:06:20.172] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 36 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[22:06:41.240] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 117 bytes each).
+[22:07:31.455] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 28% (valuables, last message 0 s ago), Player 15 42% (extras, last message 0 s ago), Player 2 42% (extras, last message 0 s ago), Player 12 42% (extras, last message 0 s ago), Player 5 42% (extras, last message 0 s ago), Player 8 42% (extras, last message 0 s ago), Player 14 42% (extras, last message 0 s ago), You 42% (extras).
+[22:08:17.763] [Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 15 42% (extras, last message 0 s ago), Player 2 42% (extras, last message 0 s ago), Player 12 42% (extras, last message 0 s ago), Player 5 42% (extras, last message 0 s ago), Player 8 42% (extras, last message 0 s ago), Player 14 42% (extras, last message 0 s ago), You 42% (extras).
+[22:08:21.054] [Info   :LateJoinPlus] [Run] Level built in 121 s. Slowest step: rooms, 21.6 s from the first player to the last, Player 3.
+[22:08:21.662] [Info   :LateJoinPlus] Timing: game memory 3813 MB of 16220 MB, 112 MB of it from mods and scripts; textures 1146 MB of 8024 MB video memory.
+[22:08:36.974] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:08:41.291] [Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[22:08:52.137] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:08:52.767] [Info   :LateJoinPlus] [Slots] You put Item Grenade Shockwave/1 in slot 2.
+[22:08:58.116] [Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Feather/1 in slot 1.
+[22:09:00.678] [Info   :LateJoinPlus] [Slots] Player 8 put Item Cart Small/1 in slot 1.
+[22:09:04.270] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[22:09:04.821] [Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[22:09:05.746] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:09:07.839] [Info   :LateJoinPlus] Sent the setup of 13 level piece(s) once to Player 3 (without LateJoinPlus).
+[22:09:25.211] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:09:34.852] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 11 messages (about 128 bytes each).
+[22:10:08.694] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:10:11.697] [Info   :LateJoinPlus] [Slots] Player 8 took Item Cart Small/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[22:10:31.203] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:10:43.895] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 137 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 14' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[22:10:43.895] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 137 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 14' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[22:11:07.536] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 122.7 s (without LateJoinPlus).
+[22:11:11.056] [Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 3's map (57 messages).
+[22:11:33.677] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[22:11:37.658] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:12:10.455] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[22:12:19.873] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:12:28.859] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[22:12:33.959] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:12:44.060] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:12:48.097] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:15:59.593] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 1 (1.2 m away, 1.1 m above their feet).
+[22:16:43.433] [Info   :LateJoinPlus] [Slots] Player 2 took Item Drone Feather/1 out of slot 1 (0.7 m away, 0.6 m above their feet).
+[22:16:47.620] [Info   :LateJoinPlus] [Slots] You put Item Drone Feather/1 in slot 3.
+[22:16:48.582] [Info   :LateJoinPlus] [Slots] You took Item Drone Feather/1 out of slot 3 (1.0 m away, 0.8 m above their feet).
+[22:18:10.122] [Info   :LateJoinPlus] [Slots] You put Item Drone Feather/1 in slot 1.
+[22:18:12.993] [Info   :LateJoinPlus] [Slots] You took Item Grenade Shockwave/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[22:18:13.898] [Info   :LateJoinPlus] [Slots] You put Item Grenade Shockwave/1 in slot 2.
+[22:18:14.906] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[22:18:25.005] [Info   :LateJoinPlus] [Admin] Strength for You: 3 -> 5; grab strength on the host 1.60 -> 2.00 (expected 2.00)
+[22:18:25.006] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 5.
+[22:18:25.802] [Info   :LateJoinPlus] [Admin] Strength for You: 5 -> 6; grab strength on the host 2.00 -> 2.20 (expected 2.20)
+[22:18:25.802] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 6.
+[22:18:26.521] [Info   :LateJoinPlus] [Admin] Strength for You: 6 -> 8; grab strength on the host 2.20 -> 2.60 (expected 2.60)
+[22:18:26.521] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 8.
+[22:18:27.472] [Info   :LateJoinPlus] [Admin] Strength for You: 8 -> 9; grab strength on the host 2.60 -> 2.80 (expected 2.80)
+[22:18:27.472] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 9.
+[22:18:28.036] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:29.780] [Info   :LateJoinPlus] [Admin] Strength for Player 15: 3 -> 12; grab strength on the host 1.60 -> 3.40 (expected 3.40)
+[22:18:29.780] [Info   :LateJoinPlus] [Admin] Host upgrade Player 15: done - Player 15: Strength set to 12.
+[22:18:30.489] [Info   :LateJoinPlus] [Admin] Strength for Player 15: 12 -> 10; grab strength on the host 3.40 -> 3.00 (expected 3.00)
+[22:18:30.489] [Info   :LateJoinPlus] [Admin] Host upgrade Player 15: done - Player 15: Strength set to 10.
+[22:18:31.785] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:33.046] [Info   :LateJoinPlus] [Admin] Strength for Player 2: 3 -> 12; grab strength on the host 1.60 -> 3.40 (expected 3.40)
+[22:18:33.046] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Strength set to 12.
+[22:18:33.581] [Info   :LateJoinPlus] [Admin] Strength for Player 2: 12 -> 11; grab strength on the host 3.40 -> 3.20 (expected 3.20)
+[22:18:33.582] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Strength set to 11.
+[22:18:33.998] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:35.295] [Info   :LateJoinPlus] [Admin] Strength for Player 12: 3 -> 10; grab strength on the host 1.60 -> 3.00 (expected 3.00)
+[22:18:35.296] [Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Strength set to 10.
+[22:18:35.636] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:36.867] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:37.270] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:37.602] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 9, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:40.585] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 2 -> 4.
+[22:18:40.586] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 4.
+[22:18:41.177] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 4 -> 6.
+[22:18:41.177] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 6.
+[22:18:41.722] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 10, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:42.866] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 15: 2 -> 6.
+[22:18:42.866] [Info   :LateJoinPlus] [Admin] Host upgrade Player 15: done - Player 15: ExtraJump set to 6.
+[22:18:43.268] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 11, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:44.566] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 2: 2 -> 7.
+[22:18:44.566] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: ExtraJump set to 7.
+[22:18:46.581] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 10, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:18:47.790] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 2 -> 6.
+[22:18:47.791] [Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: ExtraJump set to 6.
+[22:20:40.977] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 143 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[22:20:40.977] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 143 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[22:21:25.295] [Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Wizard). Catching them up.
+[22:21:25.639] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:21:28.325] [Info   :LateJoinPlus] Sent the setup of 13 level piece(s) once to Player 3 (without LateJoinPlus).
+[22:21:55.758] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 18 messages (about 78 bytes each).
+[22:21:58.535] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[22:22:21.380] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:22:27.176] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:22:33.919] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:22:41.012] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 75.7 s (without LateJoinPlus).
+[22:22:46.376] [Info   :LateJoinPlus] Uncovered 14 explored room(s) on Player 3's map (98 messages).
+[22:22:52.334] [Info   :LateJoinPlus] [Slots] You took Item Grenade Shockwave/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[22:22:53.996] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[22:22:56.546] [Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[22:23:16.500] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:23:52.061] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:24:19.596] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:24:48.561] [Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[22:25:37.484] [Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[22:26:32.138] [Info   :LateJoinPlus] [Slots] You took Item Drone Feather/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[22:26:33.355] [Info   :LateJoinPlus] [Slots] You put Item Drone Feather/1 in slot 2.
+[22:26:34.278] [Info   :LateJoinPlus] [Slots] You took Item Drone Feather/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[22:26:35.522] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[22:26:40.071] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:26:40.862] [Info   :LateJoinPlus] [Slots] You put Item Drone Feather/1 in slot 2.
+[22:26:48.318] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[22:26:53.096] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:27:55.376] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:28:08.265] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:29:23.556] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[22:29:29.774] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:30:06.837] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[22:30:10.517] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:32:53.577] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[22:33:24.833] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:34:26.238] [Info   :LateJoinPlus] [Slots] Player 8 put Item Cart Small/1 in slot 1.
+[22:34:59.126] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:00.141] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 10, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:01.842] [Info   :LateJoinPlus] [Admin] Strength for Player 12: 10 -> 3; grab strength on the host 3.00 -> 1.60 (expected 1.60)
+[22:35:01.843] [Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: Strength set to 3.
+[22:35:02.333] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:02.649] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:03.423] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:03.806] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id ok): Health 4, Stamina 6, Speed 1, Strength 11, Range 3, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:05.231] [Info   :LateJoinPlus] [Admin] Strength for Player 3: 11 -> 3 saved only; grab strength on the host 3.20 -> 1.60 (their character doesn't carry its upgrades: max health 100 with Health 4; their own game applies it from the next level).
+[22:35:05.231] [Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: Strength set to 3. It fully applies from the next level: their character hadn't taken its upgrades yet.
+[22:35:05.562] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 9, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:07.021] [Info   :LateJoinPlus] [Admin] Strength for You: 9 -> 2; grab strength on the host 2.80 -> 1.40 (expected 1.40)
+[22:35:07.022] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 2.
+[22:35:07.934] [Info   :LateJoinPlus] [Admin] Strength for You: 2 -> 3; grab strength on the host 1.40 -> 1.60 (expected 1.60)
+[22:35:07.934] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 3.
+[22:35:08.284] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 10, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:09.832] [Info   :LateJoinPlus] [Admin] Strength for Player 15: 10 -> 3; grab strength on the host 3.00 -> 1.60 (expected 1.60)
+[22:35:09.832] [Info   :LateJoinPlus] [Admin] Host upgrade Player 15: done - Player 15: Strength set to 3.
+[22:35:10.324] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 11, Range 3, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:11.898] [Info   :LateJoinPlus] [Admin] Strength for Player 2: 11 -> 3; grab strength on the host 3.20 -> 1.60 (expected 1.60)
+[22:35:11.899] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: Strength set to 3.
+[22:35:12.320] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:14.278] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:16.164] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:16.604] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:18.065] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:20.028] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:20.905] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:22.376] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 3: 7 -> 2 saved only (their character doesn't carry its upgrades: max health 100 with Health 4; their own game applies it from the next level).
+[22:35:22.377] [Info   :LateJoinPlus] [Admin] Host upgrade Player 3: done - Player 3: ExtraJump set to 2. It fully applies from the next level: their character hadn't taken its upgrades yet.
+[22:35:22.870] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:24.634] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:25.193] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:26.926] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:27.164] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:27.580] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:28.036] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:30.402] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:31.207] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:31.487] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:31.902] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:32.221] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:32.585] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:33.901] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 6 -> 3.
+[22:35:33.902] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 3.
+[22:35:34.806] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 3 -> 2.
+[22:35:34.806] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 2.
+[22:35:35.214] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:36.529] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 15: 6 -> 2.
+[22:35:36.529] [Info   :LateJoinPlus] [Admin] Host upgrade Player 15: done - Player 15: ExtraJump set to 2.
+[22:35:37.237] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 7, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:39.252] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 2: 7 -> 3.
+[22:35:39.252] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: ExtraJump set to 3.
+[22:35:40.394] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 2: 3 -> 2.
+[22:35:40.394] [Info   :LateJoinPlus] [Admin] Host upgrade Player 2: done - Player 2: ExtraJump set to 2.
+[22:35:40.737] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 6, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:42.203] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 6 -> 3.
+[22:35:42.203] [Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: ExtraJump set to 3.
+[22:35:43.624] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 12: 3 -> 2.
+[22:35:43.624] [Info   :LateJoinPlus] [Admin] Host upgrade Player 12: done - Player 12: ExtraJump set to 2.
+[22:35:44.913] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:45.462] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 8 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:46.035] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 14 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:46.447] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 3 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:46.748] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:46.955] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 15 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:47.134] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:47.259] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:35:47.425] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 5 (game id ok): Health 4, Stamina 6, Speed 1, Strength 3, Range 3, Throw 0, ExtraJump 2, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 1.
+[22:36:02.732] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (7 on the results screen, 0 loading, 1 ready); the players panel is up.
+[22:36:05.950] [Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 2, Player 15, Player 14, Player 8, Player 5 (2 s after the others).
+[22:36:06.102] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 8 loading, 0 ready); the players panel is up.
+[22:36:06.522] [Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 99.2 s, slowest 122.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (22 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 4 (slowest 36 ms)
+[22:36:06.533] [Info   :LateJoinPlus] [Moderators] Loading screen: 8 player(s) (0 on the results screen, 7 loading, 1 ready); the players panel is up.
+[22:36:07.037] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 78 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[22:37:44.766] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 66% (props, last message 0 s ago), Player 15 83% (spawning, last message 0 s ago), Player 2 83% (spawning, last message 0 s ago), Player 12 83% (spawning, last message 0 s ago), Player 5 83% (spawning, last message 0 s ago), Player 8 83% (spawning, last message 0 s ago), Player 14 83% (spawning, last message 0 s ago), You 83% (spawning).
+[22:39:11.417] [Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 15 83% (spawning, last message 0 s ago), Player 2 83% (spawning, last message 0 s ago), Player 12 83% (spawning, last message 0 s ago), Player 5 83% (spawning, last message 0 s ago), Player 8 83% (spawning, last message 0 s ago), Player 14 83% (spawning, last message 0 s ago), You 83% (spawning).
+[22:39:11.745] [Info   :LateJoinPlus] [Run] Level built in 185 s. Slowest step: extras, 28.7 s from the first player to the last, Player 3.
+[22:41:35.362] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[22:42:34.118] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[22:42:35.300] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[22:42:35.632] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[22:42:36.527] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 8' peaked at 56 messages/s (flood limit 500); most data from one player 7 KB/s (limit 100); 0 messages dropped.
+[22:42:37.959] [Info   :LateJoinPlus] [Slots] Player 8's Item Cart Small/1 is back in slot 1 (the game restoring slots).
+[22:42:38.055] [Info   :LateJoinPlus] [Slots] You's Item Drone Feather/1 is back in slot 2 (the game restoring slots).
+[22:42:38.056] [Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 1 (the game restoring slots).
+[22:42:38.056] [Info   :LateJoinPlus] [Slots] Player 12's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[22:42:43.422] [Info   :LateJoinPlus] [Admin] You's ExtraJump went from 2 to 3: they used an upgrade.
+[22:42:43.422] [Info   :LateJoinPlus] [Admin] Player 2's ExtraJump went from 2 to 3: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:43.422] [Info   :LateJoinPlus] [Admin] Player 12's ExtraJump went from 2 to 3: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:43.422] [Info   :LateJoinPlus] [Admin] Player 15's ExtraJump went from 2 to 3: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:44.132] [Info   :LateJoinPlus] [Admin] Player 2's Strength went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:44.132] [Info   :LateJoinPlus] [Admin] Player 12's Strength went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:44.132] [Info   :LateJoinPlus] [Admin] Player 15's Strength went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[22:42:53.142] [Info   :LateJoinPlus] [Slots] You took Item Drone Feather/1 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[22:42:53.815] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[22:42:57.273] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:43:09.147] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (7 on the results screen, 0 loading, 0 ready); the players panel is up.
+[22:43:10.171] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 7 loading, 0 ready); the players panel is up.
+[22:43:10.369] [Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 6 loading, 1 ready); the players panel is up.
+[22:43:10.610] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 40 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[22:43:18.034] [Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 1 (the game restoring slots).
+[22:43:18.034] [Info   :LateJoinPlus] [Slots] Player 12's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[22:43:18.035] [Info   :LateJoinPlus] [Slots] Player 8's Item Cart Small/1 is back in slot 1 (the game restoring slots).
+[22:43:28.675] [Info   :LateJoinPlus] [Slots] Player 5 put Item Melee Stun Baton/1 in slot 1.
+[22:43:33.775] [Info   :LateJoinPlus] Late joiner Player 3 connected (level Level - Manor). Catching them up.
+[22:43:34.704] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[22:43:35.987] [Info   :LateJoinPlus] [Admin] Player 3's ExtraJump went from 2 to 3: SharedUpgradesPlus shared a teammate's purchase.
+[22:43:35.988] [Info   :LateJoinPlus] [Admin] Player 3's Strength went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[22:43:36.789] [Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 3 (without LateJoinPlus).
+[22:43:38.406] [Info   :LateJoinPlus] [Slots] 4 remembered item(s) are in their slots, 20 s into this level.
+[22:43:41.553] [Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Feather/1 in slot 1.
+[22:43:48.582] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:44:03.820] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 21 messages (about 87 bytes each).
+[22:44:07.648] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:44:41.984] [Info   :LateJoinPlus] Late joiner Player 3 finished loading in 68.2 s (without LateJoinPlus).
+[22:44:44.527] [Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 3's map (35 messages).
+[22:45:12.067] [Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[22:45:21.454] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (0.7 m away, 0.1 m above their feet).
+[22:45:23.844] [Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[22:45:24.378] [Info   :LateJoinPlus] [Slots] Player 5's Item Melee Stun Baton/1 was forced out of slot 1, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[22:45:24.538] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Stun Baton(Clone) #412 0.0 m away, floor 0.02 m | state Idle owner 5031 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[22:45:24.880] [Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Melee Stun Baton(Clone) #412 0.7 m away, floor 0.08 m | state Idle owner 5031 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[22:45:27.385] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Melee Stun Baton(Clone) #412 1.4 m away, floor 0.02 m | state Idle owner 5031 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[22:45:40.434] [Info   :LateJoinPlus] Player 3 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[22:45:40.434] [Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Melee Stun Baton/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[22:45:42.623] [Info   :LateJoinPlus] [Slots] Player 2 took Item Drone Feather/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[22:45:46.075] [Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Feather/1 in slot 2.
+[22:45:47.594] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/1 in slot 1.
+[22:45:50.136] [Info   :LateJoinPlus] [Slots] Player 15 put Item Gun Shotgun/1 in slot 1.
+[22:45:51.904] [Info   :LateJoinPlus] [Death drop] Player 15 died; the host shows them holding 0 item(s).
+[22:45:52.361] [Info   :LateJoinPlus] [Slots] Player 15's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (2.0 m away, 0.2 m above their feet).
+[22:45:52.527] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.1 m away, floor 0.02 m | state Idle owner 2031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[22:45:52.863] [Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.4 m away, floor 0.00 m | state Idle owner 2031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[22:45:55.365] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.8 m away, floor 0.00 m | state Idle owner 2031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[22:46:03.362] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[22:46:05.422] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:46:09.033] [Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 2.
+[22:46:11.637] [Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[22:46:16.135] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:46:18.577] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[22:46:29.317] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[22:46:34.420] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:46:49.053] [Info   :LateJoinPlus] [Slots] Player 3 tried to put Item Gun Handgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+   (seen 3 times in total)
+[22:47:06.476] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[22:47:41.118] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/1 in slot 3.
+[22:47:43.835] [Info   :LateJoinPlus] [Slots] Player 8 took Item Cart Small/1 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[22:47:57.279] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/1 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[22:48:42.615] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 1 (1.4 m away, 1.0 m above their feet).
+[22:49:27.338] [Info   :LateJoinPlus] [Slots] Player 8 put Item Cart Small/1 in slot 1.
+[22:49:48.946] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 1.
+[22:49:57.117] [Info   :LateJoinPlus] [Slots] Player 8 took Item Cart Small/1 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[22:51:23.562] [Info   :LateJoinPlus] [Death drop] Player 12 died; the host shows them holding 1 item(s).
+[22:51:23.706] [Info   :LateJoinPlus] [Death drop] An item held by Player 12 when they died is gone (destroyed or picked up into a slot).
+[22:51:24.058] [Info   :LateJoinPlus] [Slots] Player 12's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[22:51:24.209] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.0 m away, floor 0.02 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:51:24.562] [Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.6 m away, floor 0.05 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:51:27.063] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 1.0 m away, floor 0.53 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:51:40.492] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[22:51:46.793] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:54:41.752] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 422 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 15' Maybe GO was destroyed but RPC not cleaned up.
+[22:54:41.752] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 422 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 15' Maybe GO was destroyed but RPC not cleaned up.
+[22:54:59.956] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[22:55:16.965] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[22:55:17.460] [Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[22:55:17.615] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #408 0.3 m away, floor 0.14 m | state Idle owner 1101 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[22:55:17.963] [Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #408 1.5 m away, floor 4.54 m | state Idle owner 1101 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[22:55:20.468] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #408 5.6 m away, floor 0.12 m | state Idle owner 1101 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[22:55:51.495] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:56:02.096] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.3 m away, 0.8 m above their feet).
+[22:56:02.738] [Info   :LateJoinPlus] [Slots] Player 5 put Item Cart Small/1 in slot 1.
+[22:56:10.798] [Info   :LateJoinPlus] [Slots] Player 5 took Item Cart Small/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[22:56:30.174] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:56:30.674] [Info   :LateJoinPlus] [Slots] Player 5 put Item Cart Small/1 in slot 1.
+[22:57:06.756] [Info   :LateJoinPlus] [Slots] Player 12 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[22:57:12.496] [Info   :LateJoinPlus] [Slots] Player 12 put Item Gun Shotgun/1 in slot 1.
+[22:57:53.177] [Info   :LateJoinPlus] [Slots] Player 12 put Item Drone Indestructible/1 in slot 2.
+[22:58:41.793] [Info   :LateJoinPlus] [Slots] Player 12 took Item Drone Indestructible/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[22:58:55.041] [Info   :LateJoinPlus] [Death drop] Player 12 died; the host shows them holding 0 item(s).
+[22:58:55.517] [Info   :LateJoinPlus] [Slots] Player 12's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (0.6 m away, -0.5 m above their feet).
+[22:58:55.670] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.0 m away, floor 0.02 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:58:56.021] [Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.8 m away, floor 0.03 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:58:58.522] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #409 0.8 m away, floor 0.00 m | state Idle owner 4031 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[22:59:03.376] [Info   :LateJoinPlus] [Slots] Player 5 took Item Cart Small/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[22:59:45.539] [Info   :LateJoinPlus] [Death drop] Player 15 died; the host shows them holding 0 item(s).
+[23:00:13.556] [Info   :LateJoinPlus] [Slots] Player 5 put Item Drone Indestructible/1 in slot 1.
+[23:00:22.614] [Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[23:02:44.385] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[23:03:14.953] [Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[23:03:17.654] [Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 2.
+[23:04:50.337] [Info   :LateJoinPlus] [Slots] Player 5 took Item Drone Indestructible/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[23:04:54.999] [Info   :LateJoinPlus] [Slots] Player 5 put Item Drone Indestructible/1 in slot 1.
+[23:07:12.997] [Info   :LateJoinPlus] [Slots] Player 8 put Item Cart Small/1 in slot 1.
+[23:07:55.077] [Info   :LateJoinPlus] [Slots] Player 5 took Item Drone Indestructible/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[23:08:41.334] [Info   :LateJoinPlus] [Slots] Player 12 put Item Drone Indestructible/1 in slot 2.
+[23:08:55.159] [Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 1 item(s).
+[23:08:55.309] [Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 3 when they died: Item Gun Handgun(Clone) #411 0.9 m away, floor 0.07 m | state Idle owner 3031 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[23:08:55.683] [Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 3 when they died: Item Gun Handgun(Clone) #411 0.8 m away, floor 0.07 m | state Idle owner 3031 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[23:08:58.164] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 3 when they died: Item Gun Handgun(Clone) #411 3.4 m away, floor 0.10 m | state Idle owner 3031 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[23:09:02.593] [Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[23:09:15.112] [Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/1 in slot 1.
+[23:09:15.259] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.1 m away, 0.6 m above their feet).
+[23:09:24.018] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:09:25.493] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[23:09:30.153] [Info   :LateJoinPlus] [Slots] Player 8 took Item Cart Small/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[23:09:34.376] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:09:39.387] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[23:09:49.052] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[23:09:50.373] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:09:59.338] [Info   :LateJoinPlus] [Slots] Player 8 put Item Cart Small/1 in slot 1.
+[23:11:32.582] [Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 8's Item Cart Small/1 from slot 1: they're no longer here.
+[23:11:32.583] [Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[23:11:36.333] [Info   :LateJoinPlus] [Slots] Player 12 took Item Drone Indestructible/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[23:11:40.494] [Info   :LateJoinPlus] [Slots] Player 5 put Item Cart Small/1 in slot 2.
+[23:12:19.081] [Info   :LateJoinPlus] [Death drop] Player 3 died; the host shows them holding 0 item(s).
+[23:12:27.467] [Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:12:28.972] [Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[23:12:29.820] [Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 68.2 s, slowest 68.2 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (5 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 1 (slowest 38 ms)
+[23:12:29.832] [Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[23:12:30.648] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 83 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[23:14:41.809] [Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step Valuable, waiting for Player 3 (a slow PC, or their game has stopped answering). Where everyone is: Player 3 66% (props, last message 0 s ago), Player 15 83% (spawning, last message 0 s ago), Player 2 83% (spawning, last message 0 s ago), Player 12 83% (spawning, last message 0 s ago), You 83% (spawning).
+[23:15:21.573] [Info   :LateJoinPlus] [Run] Level built in 171 s. Slowest step: extras, 41.3 s from the first player to the last, Player 3.
+[23:18:15.161] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sledge Hammer ×1.
+[23:18:23.333] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[23:18:38.392] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 540 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[23:18:38.435] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 540 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 15' Maybe GO was destroyed but RPC not cleaned up.
+[23:18:38.436] [Warning:Unity Log] Received RPC "SwingHitRPC" for viewID 540 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 12' Maybe GO was destroyed but RPC not cleaned up.
+[23:18:50.042] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sledge Hammer ×1.
+[23:19:36.523] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:19:37.599] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[23:19:37.810] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[23:19:38.171] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[23:19:39.996] [Info   :LateJoinPlus] [Slots] Player 2's Item Drone Feather/1 is back in slot 2 (the game restoring slots).
+[23:19:40.026] [Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[23:19:40.026] [Info   :LateJoinPlus] [Slots] Player 2's Item Melee Stun Baton/1 is back in slot 1 (the game restoring slots).
+[23:19:44.825] [Info   :LateJoinPlus] [Admin] You's ExtraJump went from 3 to 4: they used an upgrade.
+[23:19:44.825] [Info   :LateJoinPlus] [Admin] Player 2's ExtraJump went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[23:19:44.825] [Info   :LateJoinPlus] [Admin] Player 15's ExtraJump went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[23:19:44.825] [Info   :LateJoinPlus] [Admin] Player 12's ExtraJump went from 3 to 4: SharedUpgradesPlus shared a teammate's purchase.
+[23:19:46.380] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[23:19:50.383] [Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/1 in slot 1.
+[23:19:53.673] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 3.
+[23:19:58.718] [Info   :LateJoinPlus] [Slots] Player 15 put Item Gun Handgun/1 in slot 1.
+[23:20:04.992] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 3 (0.6 m away, -0.1 m above their feet).
+[23:20:09.476] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 3.
+[23:20:10.713] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:20:11.571] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[23:20:11.803] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[23:20:12.269] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 15' peaked at 40 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[23:20:17.899] [Info   :LateJoinPlus] [Slots] Player 2's Item Drone Feather/1 is back in slot 2 (the game restoring slots).
+[23:20:17.899] [Info   :LateJoinPlus] [Slots] Player 2's Item Gun Shotgun/1 is back in slot 3 (the game restoring slots).
+[23:20:17.899] [Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 is back in slot 1 (the game restoring slots).
+[23:20:17.900] [Info   :LateJoinPlus] [Slots] Player 15's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[23:20:17.900] [Info   :LateJoinPlus] [Slots] Player 2's Item Melee Stun Baton/1 is back in slot 1 (the game restoring slots).
+[23:20:27.613] [Info   :LateJoinPlus] [Slots] Player 12 put Item Drone Indestructible/1 in slot 2.
+[23:20:38.451] [Info   :LateJoinPlus] [Slots] 6 remembered item(s) are in their slots, 20 s into this level.
+[23:21:16.856] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[23:21:26.295] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 3.
+[23:21:27.776] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[23:21:28.241] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[23:21:28.737] [Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/1 was forced out of slot 1, as happens when someone dies (0.4 m away, 0.3 m above their feet).
+[23:21:28.893] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[23:21:36.393] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:21:41.242] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 3 (1.6 m away, 1.0 m above their feet).
+[23:21:54.194] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[23:21:55.295] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[23:21:55.848] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[23:22:03.566] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[23:22:05.677] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (0.5 m away, 0.5 m above their feet).
+[23:22:10.753] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:22:17.939] [Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 3.
+[23:22:27.869] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sledge Hammer ×1.
+[23:22:28.057] [Info   :LateJoinPlus] [Slots] Player 15 took Item Gun Handgun/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[23:22:30.971] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Hauler ×1.
+[23:22:31.456] [Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[23:22:32.357] [Info   :LateJoinPlus] [Slots] Player 12 took Item Drone Indestructible/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[23:22:33.638] [Info   :LateJoinPlus] [Slots] Player 15 put Item Gun Handgun/1 in slot 1.
+[23:22:36.488] [Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/2 in slot 1.
+[23:22:37.753] [Info   :LateJoinPlus] [Slots] Player 15 took Item Gun Handgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[23:22:46.157] [Info   :LateJoinPlus] [Slots] Player 15 put Item Gun Handgun/1 in slot 1.
+[23:22:49.218] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[23:22:52.016] [Info   :LateJoinPlus] [Slots] Player 15 took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[23:22:55.272] [Info   :LateJoinPlus] [Slots] Player 12 put Item Drone Indestructible/1 in slot 2.
+[23:22:55.677] [Info   :LateJoinPlus] [Slots] Player 15 put Item Gun Handgun/1 in slot 1.
+[23:22:56.234] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:23:59.232] [Info   :LateJoinPlus] [Slots] Player 12 took Item Drone Indestructible/1 out of slot 2 (1.9 m away, 1.6 m above their feet).
+[23:24:51.446] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 2.
+[23:25:32.137] [Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/2 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[23:25:32.785] [Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/2 in slot 1.
+[23:25:33.181] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[23:26:38.936] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 2.
+[23:27:20.088] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[23:28:18.102] [Info   :LateJoinPlus] [Slots] You took Item Melee Sledge Hammer/2 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[23:28:20.088] [Info   :LateJoinPlus] [Slots] You put Item Melee Sledge Hammer/2 in slot 1.
+[23:28:22.089] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 2.
+[23:28:26.317] [Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[23:28:31.317] [Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 2.
+[23:28:46.272] [Info   :LateJoinPlus] [Slots] Player 2 took Item Drone Feather/1 out of slot 2 (1.9 m away, 1.7 m above their feet).
+[23:29:40.093] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[23:29:40.589] [Info   :LateJoinPlus] [Slots] You's Item Melee Sledge Hammer/2 was forced out of slot 1, as happens when someone dies (0.5 m away, 0.4 m above their feet).
+[23:29:40.589] [Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 was forced out of slot 2, as happens when someone dies (0.6 m away, 0.6 m above their feet).
+[23:29:40.744] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[23:29:40.745] [Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #690 0.0 m away, floor 0.01 m | state Idle owner 1170 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0.01 | view owner 1
+[23:29:41.097] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[23:32:15.975] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 6, Stamina 10, Speed 3, Strength 4, Range 5, Throw 0, ExtraJump 4, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 3, DeathHeadBattery 0, MapPlayerCount 1.
+[23:32:17.458] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[23:32:18.231] [Info   :LateJoinPlus] [Admin] Host heal Player 2: done - Healed Player 2.
+[23:32:18.929] [Info   :LateJoinPlus] [Admin] Host heal Player 15: done - Healed Player 15.
+[23:32:19.808] [Info   :LateJoinPlus] [Admin] Host heal Player 12: done - Healed Player 12.
+[23:32:20.963] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 12 (game id ok): Health 6, Stamina 10, Speed 3, Strength 4, Range 5, Throw 0, ExtraJump 4, Launch 1, TumbleWings 0, TumbleClimb 0, CrouchRest 3, DeathHeadBattery 0, MapPlayerCount 1.
+[23:32:23.719] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Hauler ×1.
+[23:35:01.176] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[23:35:06.133] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:35:55.677] [Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Stun Baton/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[23:36:12.974] [Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Stun Baton/1 in slot 1.
+[23:37:19.944] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:37:21.348] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[23:37:21.544] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[23:37:21.718] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 66 messages/s (flood limit 500); most data from one player 7 KB/s (limit 100); 0 messages dropped.
+[23:39:20.976] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:39:22.026] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[23:39:22.208] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[23:39:23.142] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[23:39:24.500] [Info   :LateJoinPlus] [Slots] Player 15's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[23:39:24.500] [Info   :LateJoinPlus] [Slots] Player 2's Item Melee Stun Baton/1 is back in slot 1 (the game restoring slots).
+[23:39:40.200] [Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 2's Item Melee Stun Baton/1 from slot 1: they're no longer here.
+[23:39:40.200] [Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[23:39:42.702] [Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
