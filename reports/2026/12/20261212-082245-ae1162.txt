@@ -1,0 +1,475 @@
+LateJoinPlus bug report 20261212-082245-ae1162
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Desert"
+players: 5
+language: "en-US"
+test: false
+
+Mods (12):
+- "InfiniteEnergyCrystals" | "Lazarus.infiniteenergycrystals" | "1.0.1"
+- "Better Team Upgrades" | "MrBytesized.REPO.BetterTeamUpgrades" | "2.2.1"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "Best Mod Menu" | "bestmodmenu.repo" | "1.1.0"
+- "BetterSharedHealthPacks" | "com.repo.kr.BetterSharedHealthPacks" | "1.0.0"
+- "Pocket Cart" | "com.sunwu.pocket_cart" | "2.2.0"
+- "Custom Enemy Location" | "com.ugleh.repo.customenemylocation" | "1.0.5"
+- "Medic" | "headclef.Medic" | "1.1.2"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Host
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 69
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 0
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = true
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 3600 6-Core Processor  (12 threads)
+Memory: 32694 MB
+Graphics: NVIDIA GeForce RTX 3060 (12113 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 18868 ms
+Most memory this game: 3859 MB
+Most texture memory this game: 404 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Who patches the methods in this log's errors:
+  LoadBalancingClient.OnEvent: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (11):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.Instantiate: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.InstantiateRoomObject: com.sunwu.pocket_cart (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.ReviveRPC: headclef.Medic (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Start: MrBytesized.REPO.BetterTeamUpgrades (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+Timeline (last 63):
+  00:19:56 an error from Unity Log
+  00:20:10 an error from Unity Log
+  00:20:36 an error from Unity Log
+  00:20:36 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:39 an error from Unity Log
+  00:21:40 an error from Unity Log
+(end of settings)
+[Error  : Unity Log] Script error (FlyController): Start() can not take parameters.
+   (seen 2 times in total)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning: Unity Log] There can be only one active Event System.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1456 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 1 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1189 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 11614 ms, 12 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1475 MB of 32694 MB, 88 MB of it from mods and scripts; textures 88 MB of 12113 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 354 ms and 2 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.0 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 2005 MB of 32694 MB, 82 MB of it from mods and scripts; textures 117 MB of 12113 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-12T08:18:25] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 120' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 38' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 45' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 70' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 74' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 35' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 46' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 103' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] Received RPC "SetupCosmeticsRPC" for viewID 3072 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 38' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SetupColorsRPC" for viewID 3072 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 38' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SetupCosmeticsRPC" for viewID 1348 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 38' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SetupColorsRPC" for viewID 1348 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 38' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Timing: slowest frame so far 13140 ms, 574 s after start.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 38's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 70's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-12T08:19:24] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 28008 found. Remote voice p#27 v#2 not linked.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] The host has not sent 14 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Warning:R.E.P.O Fixes+] Suppressed exception in PhysGrabber.PhysGrabBeamDeactivateRPC (sender already left) (1 so far): NullReferenceException: Object reference not set to an instance of an object
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "melee sword hit03" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "phys grabber on01" will not be played.
+   (seen 20 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "laser cannon - Impact - Light02" will not be played.
+   (seen 23 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Heavy02" will not be played.
+   (seen 32 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Medium02" will not be played.
+   (seen 15 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Gun Small - Impact - Light02" will not be played.
+   (seen 31 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Heavy03" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "phys grabber off01" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Light03" will not be played.
+   (seen 9 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "laser cannon - Impact - Heavy03" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "door hit04" will not be played.
+   (seen 30 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player jump02" will not be played.
+   (seen 24 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep wood light03" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Medium - Impact - Medium03" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player land02" will not be played.
+   (seen 31 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep wood heavy01" will not be played.
+   (seen 13 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact rug heavy02" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone medium03" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "enemy hunter shoot" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "enemy hunter shoot global" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "enemy hunter ricochet03" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone heavy01" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "untitled - Flesh Medium - Impact - Heavy03" will not be played.
+   (seen 14 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Metal hollow Small - Impact - Light02" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "frying pan hit" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood Hollow Big - Impact - Light02" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "untitled - Flesh Medium - Impact - Light01" will not be played.
+   (seen 10 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "generic phys impact01" will not be played.
+   (seen 12 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player slide" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material slide wood02" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact rug light03" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material slide stone01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item revolver shoot03" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item revolver shoot global" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item revolver shoot" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item revolver ricochet01" will not be played.
+   (seen 8 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Drone Close" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "laser cannon - Impact - Medium01" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item shockwave gun shoot01" will not be played.
+   (seen 7 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact wood light01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact wood heavy01" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item cannon shoot" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "explosion generic medium02" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "explosion generic medium global01" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact wood medium01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "enemy hunter death03" will not be played.
+   (seen 7 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep stone light03" will not be played.
+   (seen 14 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "footstep stone medium05" will not be played.
+   (seen 18 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Drone Deploy" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact rug medium02" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item stun gun shoot01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "electricity zap medium01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "door explode02" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "untitled - Flesh Medium - Impact - Medium01" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item revolver click" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact grass heavy01" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact stone light01" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player death explosion buildup" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player hurt short02" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact heavy03" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood hollow Medium - Destroy02" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Wood Hollow Big - Impact - Medium03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact small03" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - impact medium03" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player tumble start" will not be played.
+   (seen 6 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - break heavy02" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact catwalk heavy03" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player tumble stop" will not be played.
+   (seen 5 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "ambience breaker wizard06" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "upgrade extra jump03" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Player - break medium01" will not be played.
+   (seen 2 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "player tumble impact" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "truck return" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "truck return global" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "truck door message recieved" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "material impact catwalk Medium02" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "staff gravity launch" will not be played.
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+ItemMelee.MeleeBreakRPC (Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Realtime.LoadBalancingClient.DMD<Photon.Realtime.LoadBalancingClient::OnEvent>(Photon.Realtime.LoadBalancingClient,ExitGames.Client.Photon.EventData)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Rethrow as AggregateException: Caught 36 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "UnityAudioOut" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "grenade shockwave explosion01" will not be played.
+   (seen 7 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "grenade shockwave explosion global02" will not be played.
+   (seen 7 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 6 times in total)
+[Info   :LateJoinPlus] Host room connections received: 14 matched our estimate, 0 corrected to the host's.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "ui inventory equip" will not be played.
+   (seen 4 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "ui inventory unequip" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item staff torque charge loop" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "enemy hunter hurt02 sampleable" will not be played.
+   (seen 9 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "item cannon generic boot down" will not be played.
+   (seen 3 times in total)
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "Drone Shutdown" will not be played.
+[Warning: Unity Log] Ran out of virtual channels. Audio clip "loading ui turn" will not be played.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] Timing: slowest frame so far 18868 ms, 655 s after start.
+[Info   :LateJoinPlus] Timing: game memory 3100 MB of 32694 MB, 141 MB of it from mods and scripts; textures 364 MB of 12113 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 17' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 16 messages (about 104 bytes each).
+[Info   :R.E.P.O Fixes+] [Voice fix] Player 45's voice was arriving but not playing; restarted their voice playback.
+[Warning: Unity Log] [2026-12-12T08:20:25] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #1 of player 31 not found when trying to remove
+[Info   : Unity Log] You were kicked by the server.
+[Info   :LateJoinPlus] [Moderators] Removed from the lobby: You were kicked from Player 120's lobby. You can join again.
+[Error  : Unity Log] Got DisconnectMessage. Code: 104 Msg: "Kick". Debug Info: {}
+[Info   : Unity Log] Disconnected from server for reason DisconnectByDisconnectMessage
+[Error  : Unity Log] network disconnect report: cause=DisconnectByDisconnectMessage, summary=none, build=0.5.4, scene=Main, game=Outro, loading=0.0s, receiveGap=58ms, rtt=86ms, rttVariance=4ms, resends=1
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Timing: game memory 2421 MB of 32694 MB, 109 MB of it from mods and scripts; textures 195 MB of 12113 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 66' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 139' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 85' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 66's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 85's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 139's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] Failed to find a PhotonView with ID=467 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 57 times in total)
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+EnemyHeadGrabber.UpdateHeadTargetRPC (System.Int32 _photonViewID, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Realtime.LoadBalancingClient.DMD<Photon.Realtime.LoadBalancingClient::OnEvent>(Photon.Realtime.LoadBalancingClient,ExitGames.Client.Photon.EventData)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Rethrow as AggregateException: Caught 1 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+[Warning: Unity Log] Received RPC "ModuleConnectionSetRPC" for viewID 644 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 66' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 5 times in total)
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+EnemyHeadGrabber.UpdateHeadTargetActiveRPC (System.Boolean _active, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Realtime.LoadBalancingClient.DMD<Photon.Realtime.LoadBalancingClient::OnEvent>(Photon.Realtime.LoadBalancingClient,ExitGames.Client.Photon.EventData)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Rethrow as AggregateException: Caught 1 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 86's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 86' (player #53, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning:LateJoinPlus] Joined mid-level: the host's late-join mod set up 1 level piece(s) that never reached this game (no floors or walls there). Nothing on this side can rebuild them; the next level loads fresh.
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #53' (player #53, Steam ID unknown), first 30 s: busiest second 2 KB in 28 messages (about 90 bytes each).
