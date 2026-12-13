@@ -1,0 +1,1911 @@
+LateJoinPlus bug report 20261213-181855-70a38d
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Manor"
+players: 11
+language: "en-US"
+test: false
+
+Mods (11):
+- "Scaling Prices" | "EvilCheetah.REPO.PlayerCountPricing" | "1.1.2"
+- "NoItemSpawnLimit" | "HeroHanex.NoItemSpawnLimit" | "1.0.9"
+- "Better Truck Heals" | "Lazarus.BetterTruckHeals" | "2.3.2"
+- "StickyGun" | "com.sinan.stickygun" | "1.0.0"
+- "SoloHUD" | "com.solo.repo.solohud" | "1.14.1"
+- "Level Number HUD" | "ironbean.LevelNumberHUD" | "1.0.1"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.2"
+- "Always Visible Nametags" | "nilaier.alwaysvisiblenametags" | "1.1.0"
+- "Hauler Unlimited Storage" | "repo.hauler.unlimited" | "1.0.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 20
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 6600H with Radeon Graphics  (12 threads)
+Memory: 15676 MB
+Graphics: NVIDIA GeForce RTX 3050 6GB Laptop GPU (6002 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 2727 ms
+Most memory this game: 7551 MB
+Most texture memory this game: 1034 MB
+BepInEx: [ip]
+Patchers: 0.com.github.MonoDetour.BepInEx.5, BepInExFasterLoadAssetBundles, FixPluginTypesSerialization, LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (9):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemValuableBox.OnObjectsFound: repo.hauler.unlimited (prefix), ricketywrecked.repo.fixes (postfix)
+  LevelGenerator.GenerateDone: HeroHanex.NoItemSpawnLimit (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TruckPopulateItemVolumes: HeroHanex.NoItemSpawnLimit (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (postfix)
+  WorldSpaceUIPlayerName.Update: nilaier.alwaysvisiblenametags (postfix), ricketywrecked.repo.latejoinplus (postfix)
+Timeline (last 57):
+  16:50:21 Level 'Level - Museum'
+  16:55:15 an error from Unity Log
+  17:05:25 an error from Unity Log
+  17:08:23 an error from Unity Log
+  17:08:24 an error from Unity Log
+  17:09:59 an error from Unity Log
+  17:10:16 Level 'Level - Shop Forest'
+  17:11:13 Level built in 15 s. Slowest step: rooms, 6,6 s from the first player to the last, Player 67.
+  17:13:38 an error from Unity Log
+  17:13:43 an error from Unity Log
+  17:17:41 Level 'Level - Wizard'
+  17:17:57 an error from Unity Log
+  17:20:51 Level 'Level - Shop Harbor'
+  17:22:35 Level built in 13 s. Slowest step: valuables, 4,5 s from the first player to the last, Player 45.
+  17:23:40 an error from Unity Log
+  17:23:40 an error from Unity Log
+  17:26:29 an error from Unity Log
+  17:27:47 Level change waited 8 s for everyone's results screen; the last to finish: Player 45 (0 s after the others).
+  17:27:47 Level 'Level - Manor'
+  17:31:38 Level 'Level - Shop Dead Forest'
+  17:31:46 Level built in 8 s. Slowest step: valuables, 4,1 s from the first player to the last, Player 45.
+  17:32:15 Level built in 13 s. Slowest step: valuables, 5,1 s from the first player to the last, Player 45.
+  17:35:18 an error from Unity Log
+  17:44:13 Level 'Level - Museum'
+  17:47:01 an error from Unity Log
+  17:50:57 an error from Unity Log
+  17:51:03 an error from Unity Log
+  17:51:13 an error from Unity Log
+  17:51:16 an error from Unity Log
+  17:52:30 Level 'Level - Shop Wasteland'
+  18:09:57 an error from Unity Log
+  18:14:08 an error from Unity Log
+  18:17:33 an error from Unity Log
+  18:24:13 an error from Unity Log
+  18:24:14 an error from Unity Log
+  18:27:42 Level change waited 8 s for everyone's results screen; the last to finish: Player 14, Player 19, Player 76, Player 72 (0 s after the others).
+  18:27:42 Level 'Level - Arctic'
+  18:27:54 Level built in 12 s. Slowest step: rooms, 5,1 s from the first player to the last, Player 75.
+  18:27:54 an error from Unity Log
+  18:31:31 an error from Unity Log
+  18:33:23 Level 'Level - Shop Forest'
+  18:33:58 Level built in 13 s. Slowest step: rooms, 4,1 s from the first player to the last, Player 23.
+  18:34:31 an error from Unity Log
+  18:34:51 an error from Unity Log
+  18:35:50 an error from Unity Log
+  18:47:16 an error from Unity Log
+  18:50:10 an error from Unity Log
+  18:57:47 an error from Unity Log
+  18:57:53 an error from Unity Log
+  19:04:19 an error from Unity Log
+  19:07:29 an error from Unity Log
+  19:09:26 an error from Unity Log
+  19:11:04 Level change waited 8 s for everyone's results screen; the last to finish: Player 65, Player 76 (0 s after the others).
+  19:11:05 Level 'Level - Desert'
+  19:13:03 an error from Unity Log
+  19:15:58 Level 'Level - Shop Suburb'
+  19:16:14 Level built in 15 s. Slowest step: valuables, 4,5 s from the first player to the last, Player 20.
+(end of settings)
+(earlier lines left out)
+[Info   :LateJoinPlus] [Death drop] Player 67 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 24 when they died: Valuable Arctic Icepick(Clone) #408 2,7 m away, floor 1,72 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 24 when they died: Valuable Arctic Icepick(Clone) #408 2,4 m away, floor 0,98 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 24 when they died: Valuable Arctic Icepick(Clone) #408 2,2 m away, floor 0,71 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] Late joiner Player 44 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 44' (player #31, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 44 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 50 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 50' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 50 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 44 finished loading in 14,4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 44's map (73 messages).
+[Info   :LateJoinPlus] Late joiner Player 50 finished loading in 15,3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 50's map (75 messages).
+[Info   :LateJoinPlus] Late joiner Player 79 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 79' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 44' (player #31, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 168 bytes each).
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 79 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 50' (player #32, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 39 messages (about 121 bytes each).
+[Info   :LateJoinPlus] Player 44 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] Late joiner Player 79 finished loading in 9,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 50 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 79's map (70 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 79' (player #33, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 36 messages (about 142 bytes each).
+[Info   :LateJoinPlus] Player 79 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 24 when they died: Player Tumble(Clone) #1499 0,9 m away, floor 0,62 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 24 when they died: Player Tumble(Clone) #1499 2,4 m away, floor 0,29 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 24 when they died: Player Tumble(Clone) #1499 2,9 m away, floor 0,35 m | state - | held by nobody | kinematic True collisions True colliders on 0/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 24 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] Late joiner Player 65 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 65' (player #34, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 65 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 65' (player #34) (to object 34001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Late joiner Player 65 finished loading in 15,5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 65's map (68 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 65' (player #34, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] Late joiner Player 71 connected (level Level - Arctic). Catching them up.
+[Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 75 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 71' (player #35, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #340 0,0 m away, floor 0,12 m | state Idle owner 19024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #340 6,4 m away, floor 0,12 m | state Idle owner 19024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 71 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #340 6,7 m away, floor 0,09 m | state Idle owner 19024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] Late joiner Player 71 finished loading in 9,3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 11 explored room(s) on Player 71's map (67 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 71' (player #35, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 43 messages (about 120 bytes each).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #477 0,0 m away, floor 0,07 m | state Idle owner 1491 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #477 0,8 m away, floor 0,08 m | state Idle owner 1491 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #477 1,2 m away, floor 0,06 m | state Idle owner 1491 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] Late joiner Player 62 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 62' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Not waiting for Player 62 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 12 player(s) (5 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 14, Player 19, Player 76, Player 72 (0 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 12 player(s) (0 on the results screen, 0 loading, 12 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Arctic': OK | joins 14 (0 with LateJoinPlus), loaded 13 (avg 12,0 s, slowest 29,9 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 13 (130 rooms) | extraction: opened for joiner 8, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 8 | slow catch-up steps 26 (slowest 61 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 12 player(s) (0 on the results screen, 11 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 72's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 71's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 62's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 195 messages/s (flood limit 500); most data from one player 11 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: rooms, 5,1 s from the first player to the last, Player 75.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 62' (player #36) (to object 1601): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 62' (player #36, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 26 messages (about 168 bytes each).
+[Warning:LateJoinPlus] Making a new Steam lobby so everyone can invite friends: 'Player 62' couldn't get into it (their game already holds this lobby's ID).
+[Info   :LateJoinPlus] New Steam lobby ready (109775243101915222); sent it to 11 player(s).
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 4, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 71 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 71: done - Revived Player 71.
+[Info   :LateJoinPlus] [Admin] Host heal Player 71: done - Healed Player 71.
+[Info   :LateJoinPlus] [Admin] Host heal Player 71: done - Healed Player 71.
+[Info   :LateJoinPlus] [Admin] Host heal Player 71: done - Healed Player 71.
+[Info   :LateJoinPlus] [Admin] Host heal Player 71: done - Healed Player 71.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 19: done - Revived Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] Late joiner Player 2 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before setting up their tumble (without it, their tumble breaks for everyone until the next level).
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 2 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 2' (player #37) (to object 37001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 2 finished loading in 8,5 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #37, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 8 KB in 119 messages (about 73 bytes each).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Ignored 1 ReviveRPC message(s) from 'Player 2' (player #37): the game doesn't accept these from them, so it ignores them anyway (usually another mod, like GameTools' auto revive, not a cheat). Dropped before other mods react to them.
+[Info   :LateJoinPlus] Late joiner Player 11 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #38, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Late joiner Player 23 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 23' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 11 (without LateJoinPlus).
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 23 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 11 finished loading in 9,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Timing: game memory 4310 MB of 15676 MB, 146 MB of it from mods and scripts; textures 971 MB of 6002 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 23 finished loading in 9,8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (14 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (0 on the results screen, 0 loading, 14 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Forest': OK | joins 3 (0 with LateJoinPlus), loaded 3 (avg 9,4 s, slowest 9,9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 3, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 1, re-sent to players 13 | slow catch-up steps 3 (slowest 25 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (0 on the results screen, 13 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 71's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 72's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 62's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 14' peaked at 53 messages/s (flood limit 500); most data from one player 8 KB/s (limit 100); 0 messages dropped.
+[Info   :R.E.P.O Fixes+] [Truck items] 35 bought item(s) didn't fit the truck's spots; put them on top of spots in the truck instead of outside it: Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Adventure Cable.
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 14's Item Health Pack Large/2 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 19's Item Gun Revolver/41 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/16 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/21 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 19's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 14's Item Gun Handgun/2 is back in slot 1 (the game restoring slots).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 587 but this PhotonView does not exist! Was remote PV. Remote called. By: #26 'Player 24' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 4 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 587 but this PhotonView does not exist! Was remote PV. Remote called. By: #26 'Player 24' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 4 times in total)
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 591 but this PhotonView does not exist! Was remote PV. Remote called. By: #38 'Player 11' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 591 but this PhotonView does not exist! Was remote PV. Remote called. By: #38 'Player 11' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Revolver/43 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 62 put Item Gun Revolver/42 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Orb Zero Gravity/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Revolver/11 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Revolver/31 in slot 2.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #38, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 48 messages (about 110 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 11 took Item Orb Zero Gravity/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Orb Zero Gravity/1 in slot 3.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 23' (player #39, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 38 messages (about 130 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 62 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Shotgun/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (14 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (0 on the results screen, 0 loading, 14 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 36017 but this PhotonView does not exist! Was remote PV. Owner called. By: #36 'Player 62' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 14 player(s) (0 on the results screen, 13 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 72's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 71's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 82's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 14' peaked at 77 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 62's Steam ID before loading their upgrades and name tag.
+[Info   :R.E.P.O Fixes+] [Truck items] 35 bought item(s) didn't fit the truck's spots; put them on top of spots in the truck instead of outside it: Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Gun, Human Adventure Cable.
+[Info   :LateJoinPlus] [Menu] Volume for Player 24 set to 150%.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Run] Level built in 13 s. Slowest step: rooms, 4,1 s from the first player to the last, Player 23.
+[Info   :LateJoinPlus] [Slots] Player 62's Item Gun Handgun/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 44's Item Gun Shotgun/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 11's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 23's Item Gun Shockwave/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 44's Item Gun Revolver/43 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 62's Item Gun Revolver/42 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 19's Item Gun Revolver/41 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 23's Item Gun Revolver/11 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/16 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 76's Item Gun Revolver/21 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 44's Item Gun Revolver/31 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 19's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 14's Item Health Pack Large/2 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 11's Item Orb Zero Gravity/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 14's Item Gun Handgun/2 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Gun Revolver/25 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 11 took Item Gun Revolver/25 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 25 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 25' (player #40, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 19 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 11 put Item Gun Revolver/25 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 19 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 25 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Health Pack Medium/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] 19 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 80 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 80' (player #41, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Late joiner Player 25 finished loading in 11,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 80 (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 25's map (11 messages).
+[Info   :LateJoinPlus] [Slots] Player 82 put Item Gun Revolver/6 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 32 of Human Gun.
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Human Gun.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] Late joiner Player 80 finished loading in 18,7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Revolver/11 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 80's map (11 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 25' (player #40, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Human Gun.
+[Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+[Info   :LateJoinPlus] [Admin] Host itemsslots: done - Removing 9 of Human Gun.
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #816 0,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #801 0,2 m away, floor none below | state Idle owner 31024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #811 0,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #803 0,2 m away, floor none below | state Idle owner 36024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #804 0,2 m away, floor none below | state Idle owner 6101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #842 0,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #826 0,2 m away, floor none below | state Idle owner 31024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #798 0,2 m away, floor none below | state Idle owner 30024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #820 0,2 m away, floor none below | state Idle owner 38017 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #816 1,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #801 1,2 m away, floor none below | state Idle owner 31024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #811 1,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #803 1,2 m away, floor none below | state Idle owner 36024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #804 1,2 m away, floor none below | state Idle owner 6101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #842 1,2 m away, floor none below | state Idle owner 5101 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #826 1,2 m away, floor none below | state Idle owner 31024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #798 1,2 m away, floor none below | state Idle owner 30024 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #820 1,2 m away, floor none below | state Idle owner 38017 | held by nobody | kinematic False collisions True colliders on 0/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 62 took Item Gun Handgun/1 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 62 put Item Gun Handgun/1 in slot 2.
+[Error  : Unity Log] RPC method 'ReceiveAudioChunk(Byte[], Int32, Int32, Boolean, Int32)' not found on object with PhotonView 36024. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 80' (player #41, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 26 messages (about 135 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'ReceiveAudioChunk' messages from 'Player 62' (player #36) (to object 36024): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Shotgun/1 out of slot 3 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Shockwave/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Health Pack Large/2 out of slot 3 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 44 (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Health Pack Large/2 in slot 3.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] Player 19 took Item Melee Whip/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Slots] Player 19 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 19 took Item Melee Whip/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Slots] Player 19 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 34 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 34' (player #42, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 24: done - Player 24 was killed.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 34 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Shockwave/1 out of slot 2 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Cart Small/2 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 34 finished loading in 14,3 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 34's map (28 messages).
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Shockwave/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 82 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] Player 19's Item Melee Whip/1 was forced out of slot 1, as happens when someone dies (1.8 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #831 0,0 m away, floor 7,91 m | state Idle owner 6101 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate 0 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 34' (player #42, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 164 bytes each).
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 19: done - Revived Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host revive Player 82: done - Revived Player 82.
+[Info   :LateJoinPlus] [Admin] Host heal Player 82: done - Healed Player 82.
+[Info   :LateJoinPlus] [Admin] Host heal Player 82: done - Healed Player 82.
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 11's Item Drone Indestructible/1 was forced out of slot 2, as happens when someone dies (0.7 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 11's Item Orb Zero Gravity/1 was forced out of slot 3, as happens when someone dies (0.7 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #856 0,0 m away, floor 9,16 m | state Idle owner 38017 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Orb Zero Gravity(Clone) #853 0,0 m away, floor 9,17 m | state Idle owner 38017 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Drone Indestructible(Clone) #856 0,4 m away, floor 8,81 m | state Idle owner 38017 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Orb Zero Gravity(Clone) #853 0,4 m away, floor 8,82 m | state Idle owner 38017 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host revive Player 72: done - Revived Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Cart Small/2 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Slots] Player 23 took Item Gun Shockwave/1 out of slot 2 (1.4 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 25 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 23 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 71 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 71 when they died: Valuable Desert Energy Crystal Chunk(Clone) #888 1,9 m away, floor 0,89 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 71 when they died: Valuable Desert Energy Crystal Chunk(Clone) #888 2,8 m away, floor 0,19 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 71 when they died: Valuable Desert Energy Crystal Chunk(Clone) #888 3,1 m away, floor 0,23 m | state - | held by Player 11 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 23 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 23's Item Gun Shockwave/1 was forced out of slot 1, as happens when someone dies (1.0 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 23's Item Health Pack Medium/1 was forced out of slot 3, as happens when someone dies (1.0 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #851 0,0 m away, floor 0,07 m | state Idle owner 39017 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Health Pack Medium(Clone) #852 0,0 m away, floor 8,90 m | state Idle owner 39017 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate -0,02 pin -0,02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Health Pack Medium(Clone) #852 3,9 m away, floor 10,13 m | state Idle owner 39017 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 24 when they died: Item Cart Medium(Clone) #833 2,3 m away, floor 0,19 m | state - | held by nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 24 when they died: Item Cart Medium(Clone) #833 2,3 m away, floor 0,19 m | state - | held by nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 62 took Item Gun Handgun/1 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 62 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 24 when they died: Item Cart Medium(Clone) #833 2,4 m away, floor 0,19 m | state - | held by nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive Player 25: done - Revived Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 1 (0.9 m away, -0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 23: done - Revived Player 23.
+[Info   :LateJoinPlus] [Admin] Host heal Player 23: done - Healed Player 23.
+[Info   :LateJoinPlus] [Admin] Host revive Player 72: done - Revived Player 72.
+[Info   :LateJoinPlus] [Admin] Host heal Player 72: done - Healed Player 72.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 62 took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 62 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (0.6 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 62's Item Gun Handgun/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 1 (0.8 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.1 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] Late joiner Player 6 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #43, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 6 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 6 finished loading in 9,7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] Uncovered 13 explored room(s) on Player 6's map (79 messages).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: not done - Player 24's head hasn't dropped yet; try again in a moment.
+[Info   :LateJoinPlus] [Admin] Host revive Player 19: done - Revived Player 19.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #43, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Health Pack Large/2 out of slot 3 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Health Pack Large/2 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 34 when they died: Rigidbody #902 1,9 m away, floor 0,04 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 34 when they died: Rigidbody #902 1,9 m away, floor 0,04 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 34 when they died: Rigidbody #902 4,4 m away, floor 0,07 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] Player 25 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 25 tried to put Item Cart Small/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 24 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 60 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 60' (player #44, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 60 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 60' (player #44, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 10 messages (about 93 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 60 finished loading in 54,0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 60's map (99 messages).
+[Info   :LateJoinPlus] [Death drop] Player 23 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/1 out of slot 1 (1.1 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 77 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 77' (player #45, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 77 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 77' (player #45) (to object 1734): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Late joiner Player 77 finished loading in 9,6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 77's map (97 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 77' (player #45, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 24's Item Gun Handgun/1 was forced out of slot 1, as happens when someone dies (0.4 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #848 0,0 m away, floor 0,01 m | state Idle owner 26024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #848 0,3 m away, floor 0,08 m | state Idle owner 26024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #848 0,3 m away, floor 0,08 m | state Idle owner 26024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,03 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/1 out of slot 2 (1.1 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 80 when they died: Player Death Head(Clone) #1723 2,4 m away, floor 0,01 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 80 when they died: Player Death Head(Clone) #1723 2,3 m away, floor 0,05 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 80 when they died: Player Death Head(Clone) #1723 2,4 m away, floor 0,06 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/3 was forced out of slot 1, as happens when someone dies (0.3 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #846 0,0 m away, floor 0,07 m | state Idle owner 1669 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,04 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #846 0,3 m away, floor 0,08 m | state Idle owner 1669 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,04 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #846 0,3 m away, floor 0,06 m | state Idle owner 1669 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,04 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 19: done - Revived Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] Player 80 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 80 when they died: Item Gun Handgun(Clone) #847 2,7 m away, floor 0,11 m | state Idle owner 8101 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 80 when they died: Item Gun Handgun(Clone) #847 5,2 m away, floor 0,25 m | state Idle owner 8101 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Death drop] Player 24 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 24 when they died: Player Death Head(Clone) #1675 3000,2 m away, floor none below | state - | held by nobody | kinematic True collisions False colliders on 0/3 | active False deactivate 0,1 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 24 when they died: Player Death Head(Clone) #1675 3000,2 m away, floor none below | state - | held by nobody | kinematic True collisions False colliders on 0/3 | active False deactivate 0,1 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 80 when they died: Item Gun Handgun(Clone) #847 5,4 m away, floor 0,10 m | state Idle owner 8101 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 24 when they died: Player Death Head(Clone) #1675 3000,2 m away, floor none below | state - | held by nobody | kinematic True collisions False colliders on 0/3 | active False deactivate 0,1 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host revive Player 24: done - Revived Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Admin] Host heal Player 24: done - Healed Player 24.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/1 out of slot 2 (1.1 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Handgun/2 out of slot 1 (1.6 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (2.1 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/1 out of slot 2 (2.1 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 41 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 41' (player #46, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 41 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 41 finished loading in 8,7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 41's map (97 messages).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 17 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #47, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 17 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 80 tried to put Item Gun Handgun/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 17' (player #47) (to object 47001): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 41' (player #46, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 159 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 17 finished loading in 11,2 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'UpdateAllDecorationsCompressed' messages from 'Player 17' (player #47) (to object 47002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 17's map (99 messages).
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Handgun/2 out of slot 1 (1.0 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Handgun/2 in slot 1.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 17' (player #47, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 71 messages (about 81 bytes each).
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 2's Item Gun Shotgun/1 from slot 1: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 41 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Handgun/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] Late joiner Player 37 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 37' (player #48, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 37 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 34: done - Player 34 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 44's Item Gun Handgun/2 was forced out of slot 1, as happens when someone dies (2.3 m away, 2.1 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 37 finished loading in 11,7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #847 0,0 m away, floor 0,07 m | state Idle owner 31024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 37's map (99 messages).
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 37' (player #48, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 164 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 51 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 51' (player #49, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 51 (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 51' (player #49, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 14 messages (about 79 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 51 left before finishing loading, 60,8 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 64 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 64' (player #50, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 64 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 76 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 64 finished loading in 14,4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 21 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 21' (player #51, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 21 (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 64's map (103 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 64' (player #50, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 33 messages (about 155 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 21 finished loading in 14,2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 21's map (111 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 21' (player #51, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 150 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Health Pack Large/2 out of slot 3 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Health Pack Large/2 in slot 3.
+[Info   :LateJoinPlus] Late joiner Player 78 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 78' (player #52, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 78 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 78 finished loading in 18,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 78's map (94 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 78' (player #52, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (2.3 m away, 2.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 14 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 78 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 76 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 15 player(s) (6 on the results screen, 0 loading, 9 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 65, Player 76 (0 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 15 player(s) (0 on the results screen, 0 loading, 15 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Desert': OK | joins 13 (0 with LateJoinPlus), loaded 12 (avg 16,4 s, slowest 54,0 s), left while loading 1, still loading at level end 0, stuck 0 | map reveal 12 (150 rooms) | extraction: opened for joiner 11, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 8 | slow catch-up steps 35 (slowest 88 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 15 player(s) (0 on the results screen, 14 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 64's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 80's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 19' peaked at 65 messages/s (flood limit 500); most data from one player 69 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Admin] Host heal Player 76: done - Healed Player 76.
+[Info   :LateJoinPlus] [Admin] Host heal Player 76: done - Healed Player 76.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Death drop] Player 76 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 76: done - Player 76 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 19 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 19: done - Player 19 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 14: done - Player 14 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 44: done - Player 44 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 65 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 65: done - Player 65 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 11: done - Player 11 was killed.
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 11 when they died: Item Gun Laser(Clone) #956 1,7 m away, floor 1,04 m | state Idle | held by Player 64,Player 80 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 11 when they died: Item Gun Laser(Clone) #956 3,0 m away, floor 1,37 m | state Idle | held by Player 64,Player 80 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 25 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 25: done - Player 25 was killed.
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 11 when they died: Item Gun Laser(Clone) #956 5,4 m away, floor 1,38 m | state Idle | held by Player 64 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 80: done - Player 80 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 34: done - Player 34 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 17 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 17: done - Player 17 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 37 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 37: done - Player 37 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 21 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 21: done - Player 21 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 64: done - Player 64 was killed.
+[Info   :LateJoinPlus] [Death drop] Player 78 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill Player 78: done - Player 78 was killed.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host revive Player 76: done - Revived Player 76.
+[Info   :LateJoinPlus] [Admin] Host heal Player 76: done - Healed Player 76.
+[Info   :LateJoinPlus] [Admin] Host revive Player 19: done - Revived Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host revive Player 14: done - Revived Player 14.
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host revive Player 65: done - Revived Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host revive Player 25: done - Revived Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] [Admin] Host revive Player 17: done - Revived Player 17.
+[Info   :LateJoinPlus] [Admin] Host heal Player 17: done - Healed Player 17.
+[Info   :LateJoinPlus] Late joiner Player 20 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #53, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host revive Player 37: done - Revived Player 37.
+[Info   :LateJoinPlus] [Admin] Host heal Player 37: done - Healed Player 37.
+[Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+[Info   :LateJoinPlus] Late joiner Player 63 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 63' (player #54, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 20 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Host revive Player 21: done - Revived Player 21.
+[Info   :LateJoinPlus] [Admin] Host heal Player 21: done - Healed Player 21.
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 63 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Admin] Host revive Player 78: done - Revived Player 78.
+[Info   :LateJoinPlus] [Admin] Host heal Player 78: done - Healed Player 78.
+[Info   :LateJoinPlus] Late joiner Player 63 finished loading in 17,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 20' (player #53, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 18 messages (about 89 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 63' (player #54, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 162 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 44 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 64 when they died: Item Mine Stun(Clone) #945 7,8 m away, floor 3,71 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 64 when they died: Item Mine Stun(Clone) #945 8,1 m away, floor 0,28 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 64 when they died: Item Mine Stun(Clone) #945 8,1 m away, floor 0,05 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] Player 14 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 70 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 70' (player #55, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Death drop] Player 34 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 70 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 70 finished loading in 11,6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] [Death drop] Player 63 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+[Info   :LateJoinPlus] [Admin] Host revive Player 63: done - Revived Player 63.
+[Info   :LateJoinPlus] [Admin] Host heal Player 63: done - Healed Player 63.
+[Info   :LateJoinPlus] [Admin] Host revive Player 14: done - Revived Player 14.
+[Info   :LateJoinPlus] [Admin] Host heal Player 14: done - Healed Player 14.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host revive Player 44: done - Revived Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 70' (player #55, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 158 bytes each).
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host heal Player 65: done - Healed Player 65.
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :LateJoinPlus] [Death drop] Player 63 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: done - Healed Player 80.
+[Info   :LateJoinPlus] [Admin] Host revive Player 34: done - Revived Player 34.
+[Info   :LateJoinPlus] [Admin] Host heal Player 34: done - Healed Player 34.
+[Info   :LateJoinPlus] Late joiner Player 20 left before finishing loading, 123,6 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[Info   :LateJoinPlus] [Death drop] Player 11 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 80 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive Player 11: done - Revived Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 11: done - Healed Player 11.
+[Info   :LateJoinPlus] [Admin] Host heal Player 76: done - Healed Player 76.
+[Info   :LateJoinPlus] [Admin] Host heal Player 76: done - Healed Player 76.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 25: done - Healed Player 25.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 19: done - Healed Player 19.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] [Admin] Host heal Player 44: done - Healed Player 44.
+[Info   :LateJoinPlus] Late joiner Player 20 connected (shop). Catching them up.
+[Info   :LateJoinPlus] [Admin] Host revive Player 80: done - Revived Player 80.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #56, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host heal Player 80: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] Not waiting for Player 20 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (17 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (0 on the results screen, 0 loading, 18 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "EyeMaterialOverrideRPC" for viewID 47010 but this PhotonView does not exist! Was remote PV. Owner called. By: #47 'Player 17' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "SnapshotRequestRPC" for viewID 943 but this PhotonView does not exist! Was remote PV. Remote called. By: #56 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "ResetPhysPusher" for viewID 56002 but this PhotonView does not exist! Was remote PV. Owner called. By: #56 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 6 times in total)
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 4 (0 with LateJoinPlus), loaded 2 (avg 14,8 s, slowest 17,9 s), left while loading 1, still loading at level end 1, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 3, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 3 (slowest 40 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (0 on the results screen, 17 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 64's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 63's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 80's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 70's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 17' peaked at 59 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 20' (player #56, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 20 messages (about 105 bytes each).
+[Info   :LateJoinPlus] [Run] Level built in 15 s. Slowest step: valuables, 4,5 s from the first player to the last, Player 20.
+[Info   :LateJoinPlus] [Slots] Player 14's Item Health Pack Large/2 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 14's Item Gun Handgun/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 17 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 14 took Item Gun Handgun/3 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 995 but this PhotonView does not exist! Was remote PV. Remote called. By: #41 'Player 80' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 995 but this PhotonView does not exist! Was remote PV. Remote called. By: #41 'Player 80' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] Player 17 put Item Gun Shotgun/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 44 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 44 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 17 took Item Gun Shotgun/2 out of slot 3 (0.8 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 17 put Item Gun Shotgun/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 80 put Item Gun Handgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 63 put Item Orb Zero Gravity/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (18 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (0 on the results screen, 0 loading, 18 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 18 player(s) (0 on the results screen, 17 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 34's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 37's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 64's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 63's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 21's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 80's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 70' peaked at 77 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 65's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 76's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 70's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 20's Steam ID before loading their upgrades and name tag.
+=== Previous game session ===
+(earlier lines left out)
+[14:40:58.179] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 3 (0.8 m away, 0.6 m above their feet).
+[14:41:00.612] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 39 times in total)
+[14:41:08.244] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:41:08.379] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 4 times in total)
+[14:41:09.680] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[14:41:09.828] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[14:41:17.145] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:41:29.058] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:41:34.810] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/3 in slot 2.
+[14:41:35.728] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/3 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[14:41:49.495] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:41:54.476] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:41:54.600] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[14:41:57.644] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.9 m away, 1.7 m above their feet).
+[14:42:04.926] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:42:36.045] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/1 in slot 1.
+[14:42:36.983] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 4 times in total)
+[14:42:42.303] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:42:43.026] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[14:42:48.733] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/1 out of slot 1 (2.5 m away, 2.5 m above their feet).
+[14:42:53.905] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shotgun/1 in slot 1.
+[14:42:59.639] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shotgun/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[14:43:05.150] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:43:21.081] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 2.
+[14:43:22.460] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (0.9 m away, 0.0 m above their feet).
+[14:43:25.917] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 3.
+[14:43:26.490] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 3 (0.4 m away, 0.3 m above their feet).
+[14:43:27.084] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 2 (0.4 m away, 0.3 m above their feet).
+[14:43:34.475] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 1.
+[14:43:39.181] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 3.
+[14:43:43.003] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:43:48.047] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+   (seen 23 times in total)
+[14:43:51.501] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[14:43:51.589] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[14:43:57.450] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[14:44:02.733] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 3 (1.4 m away, 1.0 m above their feet).
+[14:44:05.217] [Info   :LateJoinPlus] [Slots] Player 36 put Item Orb Battery/5 in slot 2.
+[14:44:09.148] [Info   :LateJoinPlus] [Slots] Player 36 put Item Orb Battery/12 in slot 3.
+[14:44:11.957] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:44:13.913] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 1.
+[14:44:21.384] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:44:34.038] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:44:35.548] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[14:44:38.098] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:44:45.200] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:44:56.851] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 1.
+[14:45:00.060] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[14:45:03.434] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[14:45:05.030] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[14:45:07.521] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[14:45:11.146] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:45:15.231] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:45:16.193] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:45:16.451] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:45:17.153] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:45:18.533] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[14:45:19.349] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[14:45:20.180] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:45:21.449] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:45:25.194] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:45:25.747] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:45:28.789] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:45:34.161] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[14:45:35.129] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:45:42.987] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[14:45:44.422] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/46 in slot 1.
+[14:45:44.626] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:45:45.242] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/46 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[14:45:47.128] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[14:45:53.264] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:45:57.927] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[14:46:06.401] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/1 in slot 1.
+[14:46:10.656] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/1 out of slot 1 (0.8 m away, 0.6 m above their feet).
+[14:46:11.407] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 1 item(s).
+[14:46:11.600] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 36 when they died: Item Gun Revolver(Clone) #123 0,8 m away, floor 0,10 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,03 | view owner 1
+[14:46:11.890] [Info   :LateJoinPlus] [Slots] Player 36's Item Orb Battery/5 was forced out of slot 2, as happens when someone dies (1.7 m away, 1.7 m above their feet).
+[14:46:11.890] [Info   :LateJoinPlus] [Slots] Player 36's Item Orb Battery/12 was forced out of slot 3, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[14:46:11.931] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 36 when they died: Item Gun Revolver(Clone) #123 1,0 m away, floor 2,12 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,03 | view owner 1
+[14:46:12.088] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #267 0,0 m away, floor 0,00 m | state Idle owner 15059 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0,02 | view owner 1
+[14:46:12.088] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #274 0,0 m away, floor 1,46 m | state Idle owner 15059 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate 0 pin -0,02 | view owner 1
+[14:46:12.431] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Orb Battery(Clone) #267 2,2 m away, floor 3,89 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,02 | view owner 1
+[14:46:12.431] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Orb Battery(Clone) #274 2,2 m away, floor 5,98 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,02 | view owner 1
+[14:46:13.999] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:46:14.543] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 36 when they died: Item Gun Revolver(Clone) #123 4,7 m away, floor 0,10 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,03 | view owner 1
+[14:46:14.543] [Info   :LateJoinPlus] [Slots] Player 64's Item Gun Laser/3 was forced out of slot 1, as happens when someone dies (1.4 m away, 1.4 m above their feet).
+[14:46:14.821] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #131 0,0 m away, floor 1,77 m | state Idle owner 12101 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate 0,02 pin -0,09 | view owner 1
+[14:46:14.994] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Orb Battery(Clone) #267 5,6 m away, floor 0,18 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,02 | view owner 1
+[14:46:14.996] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Orb Battery(Clone) #274 8,9 m away, floor 0,15 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin -0,02 | view owner 1
+[14:46:15.036] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Laser(Clone) #131 0,5 m away, floor 0,01 m | state Idle owner 12101 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,09 | view owner 1
+[14:46:17.534] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Laser(Clone) #131 3,6 m away, floor 0,01 m | state Idle owner 12101 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,09 | view owner 1
+[14:46:17.697] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:46:17.828] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[14:46:19.101] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 2 times in total)
+[14:46:20.453] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:46:20.616] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 6 times in total)
+[14:46:30.913] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[14:46:31.875] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 9 times in total)
+[14:46:44.990] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[14:46:52.162] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[14:47:12.112] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:47:26.500] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:47:26.634] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[14:47:28.100] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:47:28.250] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[14:47:41.207] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[14:47:43.401] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 20, Stamina 0, Speed 0, Strength 21, Range 1, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[14:47:56.965] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[14:48:19.132] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:48:19.279] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[14:48:24.570] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[14:48:31.242] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[14:48:43.827] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 36 (game id ok): Health 6, Stamina 0, Speed 0, Strength 4, Range 1, Throw 0, ExtraJump 1, Launch 0, TumbleWings 0, TumbleClimb 1, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[14:48:48.351] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Pulse Pistol ×1.
+[14:48:52.460] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:49:00.469] [Info   :LateJoinPlus] [Slots] Player 36 put Item Orb Battery/25 in slot 2.
+[14:49:02.529] [Info   :LateJoinPlus] [Slots] Player 36 put Item Orb Battery/39 in slot 3.
+[14:49:09.852] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[14:49:14.899] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:49:24.194] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 1.
+[14:49:27.706] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/34 in slot 3.
+[14:49:30.434] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[14:49:39.410] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/24 in slot 1.
+[14:49:39.542] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/2 in slot 1.
+[14:49:42.907] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Revolver/2 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[14:49:44.525] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[14:49:45.029] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:49:49.026] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:50:20.442] [Info   :LateJoinPlus] [Slots] Player 36 took Item Orb Battery/25 out of slot 2 (1.0 m away, 0.7 m above their feet).
+[14:50:29.241] [Info   :LateJoinPlus] [Slots] Player 36 put Item Orb Battery/25 in slot 2.
+[14:50:30.296] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. Cannon ×1.
+[14:50:31.935] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Revolver/2 in slot 1.
+[14:50:42.184] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[14:50:55.141] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[14:50:55.666] [Info   :LateJoinPlus] [Slots] Player 36's Item Gun Revolver/2 was forced out of slot 1, as happens when someone dies (0.3 m away, 0.2 m above their feet).
+[14:50:55.666] [Info   :LateJoinPlus] [Slots] Player 36's Item Orb Battery/25 was forced out of slot 2, as happens when someone dies (0.2 m away, 0.2 m above their feet).
+[14:50:55.667] [Info   :LateJoinPlus] [Slots] Player 36's Item Orb Battery/39 was forced out of slot 3, as happens when someone dies (0.2 m away, 0.0 m above their feet).
+[14:50:55.828] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #125 0,0 m away, floor 0,11 m | state Idle owner 15059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[14:50:55.828] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #472 0,0 m away, floor 0,01 m | state Idle owner 15059 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate -0,02 pin -0,02 | view owner 1
+[14:50:55.830] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Orb Battery(Clone) #486 0,0 m away, floor 4,51 m | state Idle owner 15059 | held by nobody | kinematic True collisions False colliders on 1/1 | active False deactivate -0,02 pin -0,02 | view owner 1
+[14:50:56.187] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+   (seen 3 times in total)
+[14:51:25.966] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:51:26.111] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[14:51:38.230] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/24 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[14:51:39.242] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/24 in slot 1.
+[14:51:39.329] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[14:51:39.950] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/34 out of slot 3 (1.4 m away, 1.0 m above their feet).
+[14:51:40.645] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/34 in slot 3.
+[14:51:40.968] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (1.4 m away, 1.0 m above their feet).
+[14:51:44.501] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:51:46.773] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (1.5 m away, 1.5 m above their feet).
+[14:51:47.781] [Info   :LateJoinPlus] [Slots] Player 64 put Item Gun Laser/3 in slot 1.
+[14:51:49.341] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:51:55.578] [Info   :LateJoinPlus] [Slots] Player 64 took Item Gun Laser/3 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[14:51:56.562] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (1.0 m away, 0.8 m above their feet).
+[14:51:59.904] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 2.
+[14:52:01.407] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:52:02.028] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/24 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[14:52:03.913] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Laser/3 in slot 1.
+[14:52:04.599] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 2 (0.7 m away, 0.6 m above their feet).
+[14:52:05.999] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Laser/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:52:09.193] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Laser/3 in slot 1.
+[14:52:14.492] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Laser/3 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[14:52:19.562] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:52:24.141] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[14:52:39.619] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:52:40.714] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/34 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[14:52:41.780] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[14:52:59.552] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:53:06.196] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/5 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[14:53:12.079] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/5 in slot 1.
+[14:53:36.957] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 4 times in total)
+[14:53:37.470] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[14:53:37.519] [Info   :LateJoinPlus] [Admin] Host heal Player 36: not done - Not now: wait until the level has loaded.
+   (seen 2 times in total)
+[14:53:37.975] [Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/5 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[14:53:38.146] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #442 0,1 m away, floor 0,06 m | state Idle owner 1665 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[14:53:38.528] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #442 0,8 m away, floor 0,86 m | state Idle owner 1665 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[14:53:38.648] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[14:53:38.765] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 16 times in total)
+[14:53:41.018] [Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #442 1,6 m away, floor 0,09 m | state Idle owner 1665 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[14:53:41.095] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 20 times in total)
+[14:53:45.620] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:53:45.778] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 6 times in total)
+[14:54:15.085] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Laser/3 in slot 1.
+[14:54:20.040] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Laser/3 out of slot 1 (0.8 m away, 0.7 m above their feet).
+[14:54:22.779] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[14:54:26.314] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[14:54:27.330] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[14:54:27.489] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[14:54:31.192] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Laser/3 in slot 1.
+[14:54:45.244] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+   (seen 7 times in total)
+[14:54:55.502] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[14:55:05.729] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[14:55:06.258] [Info   :LateJoinPlus] [Slots] Player 36's Item Gun Laser/3 was forced out of slot 1, as happens when someone dies (2.2 m away, 2.1 m above their feet).
+[14:55:06.430] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #131 0,0 m away, floor 6,94 m | state Idle owner 15059 | held by nobody | kinematic True collisions False colliders on 2/2 | active False deactivate -0,02 pin -0,02 | view owner 1
+[14:55:06.776] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[14:55:07.865] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/6 in slot 1.
+[14:55:09.226] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/6 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:55:31.473] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 20, Stamina 0, Speed 0, Strength 21, Range 1, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[14:55:39.468] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Drone ×1.
+[14:55:47.010] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+   (seen 3 times in total)
+[14:55:47.559] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:55:47.690] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+   (seen 22 times in total)
+[14:55:51.311] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+   (seen 3 times in total)
+[14:56:10.718] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:56:10.851] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 4 times in total)
+[14:56:12.725] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:56:12.867] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 5 times in total)
+[14:56:14.447] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 5 times in total)
+[14:56:41.141] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+[14:56:47.886] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/12 in slot 1.
+[14:57:08.655] [Info   :LateJoinPlus] [Slots] You took Item Orb Battery/12 out of slot 1 (0.5 m away, 0.1 m above their feet).
+[14:57:20.922] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/6 in slot 1.
+[14:57:23.303] [Info   :LateJoinPlus] [Slots] Player 36 put Item Gun Shockwave/1 in slot 1.
+[14:57:23.404] [Info   :LateJoinPlus] [Slots] You put Item Orb Battery/12 in slot 2.
+[14:57:23.907] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 1 item(s).
+[14:57:24.112] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 64 when they died: Item Orb Battery(Clone) #556 3,2 m away, floor 0,15 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[14:57:24.452] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 64 when they died: Item Orb Battery(Clone) #556 4,3 m away, floor 0,15 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[14:57:25.520] [Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/6 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[14:57:26.876] [Info   :LateJoinPlus] [Slots] Player 36 took Item Gun Shockwave/1 out of slot 1 (2.0 m away, 1.6 m above their feet).
+[14:57:26.959] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 64 when they died: Item Orb Battery(Clone) #556 3,8 m away, floor 0,15 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[14:57:36.494] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/6 in slot 1.
+[14:57:46.945] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:57:47.088] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[14:58:05.752] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[14:58:06.257] [Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/6 was forced out of slot 1, as happens when someone dies (0.3 m away, 0.3 m above their feet).
+[14:58:06.257] [Info   :LateJoinPlus] [Slots] You's Item Orb Battery/12 was forced out of slot 2, as happens when someone dies (0.3 m away, 0.3 m above their feet).
+[14:58:06.410] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+   (seen 2 times in total)
+[14:58:12.223] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[14:58:12.342] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[14:58:13.187] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[14:58:13.605] [Info   :LateJoinPlus] [Admin] Host heal Player 64: not done - Not now: wait until the level has loaded.
+[14:58:13.834] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 4 times in total)
+[14:58:16.204] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[14:58:16.340] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 15 times in total)
+[14:58:42.333] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[14:58:46.378] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[14:59:10.552] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Gun.
+[14:59:10.878] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Human Adventure Cable (Whip).
+[14:59:11.208] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Prodzap.
+[14:59:11.655] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Pulse Pistol.
+[14:59:12.009] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Recharge Drone.
+[14:59:12.698] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of C.A.R.T. Cannon.
+[14:59:13.045] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Feather Drone.
+[14:59:13.759] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 2 of C.A.R.T. Laser.
+[14:59:14.327] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of C.A.R.T..
+[14:59:23.506] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[14:59:23.520] [Warning:Unity Log] Item Item Gun Handgun/1 already exists in the dictionary
+[14:59:26.199] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[14:59:28.349] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[14:59:42.626] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[14:59:48.694] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[14:59:48.829] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[14:59:50.272] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[14:59:50.450] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[14:59:51.293] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[14:59:55.251] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (0.3 m away, 0.3 m above their feet).
+[15:00:00.880] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[15:00:47.725] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[15:00:48.984] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 3 times in total)
+[15:00:50.185] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[15:01:11.189] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[15:01:11.873] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 2.
+[15:01:12.955] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 2 (0.9 m away, 0.7 m above their feet).
+[15:01:14.902] [Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 2.
+[15:01:16.315] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/2 in slot 1.
+[15:01:27.985] [Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/3 in slot 3.
+[15:01:32.054] [Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[15:01:33.547] [Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 2.
+[15:01:49.407] [Info   :LateJoinPlus] [Slots] Too many slot actions in this level: the rest aren't logged.
+[15:04:41.349] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[15:09:41.305] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:09:49.070] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 2 times in total)
+[15:09:50.467] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:09:50.609] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[15:09:52.373] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[15:09:52.512] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 5 times in total)
+[15:10:03.092] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 3 times in total)
+[15:10:04.227] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 5 times in total)
+[15:10:06.269] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 25 times in total)
+[15:10:16.095] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[15:11:04.239] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[15:11:06.622] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[15:11:06.732] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[15:11:07.895] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[15:11:08.049] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+[15:11:09.090] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[15:13:21.587] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[15:14:13.083] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[15:14:14.190] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 3 times in total)
+[15:14:15.543] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[15:14:15.694] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 2 times in total)
+[15:14:39.825] [Info   :LateJoinPlus] [Death drop] Player 36 died; the host shows them holding 0 item(s).
+[15:15:38.326] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[15:15:43.101] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:15:43.900] [Info   :LateJoinPlus] [Admin] Host revive Player 36: done - Revived Player 36.
+[15:15:44.040] [Info   :LateJoinPlus] [Admin] Host heal Player 36: done - Healed Player 36.
+   (seen 14 times in total)
+[15:15:48.242] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:15:48.424] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 5 times in total)
+[15:15:49.963] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[15:15:50.074] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 4 times in total)
+[15:16:09.316] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 72 of Recharge Orb.
+[15:16:09.643] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 74 of Energy Crystal.
+[15:16:09.910] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 6 of Human Gun.
+[15:16:18.468] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:19.144] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:19.298] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:19.448] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:19.572] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:19.750] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[15:16:20.153] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+   (seen 12 times in total)
+[15:16:33.784] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:33.798] [Warning:Unity Log] Item Item Orb Battery/1 already exists in the dictionary
+   (seen 95 times in total)
+[15:16:33.942] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.089] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.325] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.405] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.515] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.671] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.825] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:34.966] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.115] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.254] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.403] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.549] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.734] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:35.862] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.034] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.152] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.318] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.475] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.604] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.767] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:36.926] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.121] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.241] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.368] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.515] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.673] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.825] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:37.978] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.124] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.280] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.430] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.603] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.760] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:38.906] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:39.029] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:39.209] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:39.375] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:39.497] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:16:39.631] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:17:18.212] [Info   :LateJoinPlus] Late joiner Player 69 connected (level Level - Arctic). Catching them up.
+[15:17:18.502] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 69' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:17:21.267] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 69 (without LateJoinPlus).
+[15:17:21.488] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 1 item(s).
+[15:17:21.669] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 64 when they died: Rigidbody #391 2,3 m away, floor 2,29 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[15:17:22.008] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 64 when they died: Rigidbody #391 2,3 m away, floor 2,28 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[15:17:24.543] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 64 when they died: Rigidbody #391 2,1 m away, floor 1,87 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[15:17:40.396] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:17:40.547] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 6 times in total)
+[15:17:49.010] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 69' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 9 messages (about 93 bytes each).
+[15:19:08.688] [Info   :LateJoinPlus] Late joiner Player 69 finished loading in 110,5 s (without LateJoinPlus).
+[15:19:14.967] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 69's map (83 messages).
+[15:19:28.377] [Info   :LateJoinPlus] Player 69 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[15:20:32.566] [Info   :LateJoinPlus] Late joiner Player 53 connected (level Level - Arctic). Catching them up.
+[15:20:33.142] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 53' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:20:35.640] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 53 (without LateJoinPlus).
+[15:20:43.524] [Info   :LateJoinPlus] Late joiner Player 53 finished loading in 11,0 s (without LateJoinPlus).
+[15:20:49.931] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 53's map (85 messages).
+[15:21:02.585] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 53' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 163 bytes each).
+[15:21:10.277] [Info   :LateJoinPlus] Player 53 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[15:21:33.133] [Info   :LateJoinPlus] Late joiner Player 69 connected (level Level - Arctic). Catching them up.
+[15:21:34.110] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 69' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:21:36.226] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 69 (without LateJoinPlus).
+[15:21:41.700] [Info   :LateJoinPlus] Late joiner Player 69 finished loading in 8,5 s (without LateJoinPlus).
+[15:21:45.356] [Info   :LateJoinPlus] Player 69 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[15:21:47.974] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 69's map (85 messages).
+[15:22:03.611] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 69' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 40 messages (about 131 bytes each).
+[15:23:48.241] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 40 of Recharge Orb.
+[15:23:48.557] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 14 of Human Gun.
+[15:23:48.836] [Info   :LateJoinPlus] [Admin] Host items: not done - Nothing to remove: what's left is in use or has to stay.
+   (seen 5 times in total)
+[15:23:57.575] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 64 (game id ok): Health 12, Stamina 1, Speed 0, Strength 12, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 2, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[15:24:10.070] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[15:24:26.874] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.047] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.171] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.346] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.538] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.646] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.823] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:27.936] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.125] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.244] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.356] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.560] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.678] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.835] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:28.959] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.136] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.277] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.402] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.575] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.699] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:29.873] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.001] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.134] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.321] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.454] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.659] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.804] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:30.960] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.093] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.220] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.378] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.550] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.857] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:31.993] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.131] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.318] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.446] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.624] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.813] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:32.952] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.148] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.344] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.494] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.643] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.785] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:33.972] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.100] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.308] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.451] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.598] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.789] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:34.923] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:35.074] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:35.256] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:35.347] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Orb ×1.
+[15:24:42.807] [Info   :LateJoinPlus] [Death drop] Player 53 died; the host shows them holding 0 item(s).
+[15:24:52.624] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[15:24:52.645] [Warning:Unity Log] Item Item Grenade Human/1 already exists in the dictionary
+   (seen 4 times in total)
+[15:24:52.780] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[15:24:52.941] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[15:24:53.079] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[15:24:54.614] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+   (seen 20 times in total)
+[15:24:57.946] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+   (seen 23 times in total)
+[15:25:05.415] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+   (seen 11 times in total)
+[15:25:06.969] [Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 120 spawned items and valuables at once; some have to go first (or wait for the next level).
+   (seen 11 times in total)
+[15:25:32.385] [Info   :LateJoinPlus] Late joiner Player 59 connected (level Level - Arctic). Catching them up.
+[15:25:32.998] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 59' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:25:35.477] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 59 (without LateJoinPlus).
+[15:25:40.905] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Recharge Orb.
+   (seen 4 times in total)
+[15:25:41.503] [Info   :LateJoinPlus] Late joiner Player 59 finished loading in 8,9 s (without LateJoinPlus).
+[15:25:41.503] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Recharge Orb.
+   (seen 18 times in total)
+[15:25:46.130] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Human Gun.
+   (seen 5 times in total)
+[15:25:47.920] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 59's map (66 messages).
+[15:25:50.753] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Gun.
+   (seen 2 times in total)
+[15:25:52.191] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Recharge Orb.
+   (seen 3 times in total)
+[15:25:53.707] [Info   :LateJoinPlus] [Death drop] Player 59 died; the host shows them holding 0 item(s).
+[15:25:54.039] [Info   :LateJoinPlus] [Admin] Host items: done - Removing 1 of Recharge Orb.
+[15:26:03.021] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 59' (player #28, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 92 messages (about 57 bytes each).
+[15:26:10.275] [Info   :LateJoinPlus] [Admin] Host revive Player 59: done - Revived Player 59.
+[15:26:10.416] [Info   :LateJoinPlus] [Admin] Host heal Player 59: done - Healed Player 59.
+   (seen 6 times in total)
+[15:26:12.317] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 4 times in total)
+[15:29:10.503] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[15:29:14.462] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. Cannon ×1.
+[15:29:14.486] [Warning:Unity Log] Item Item Cart Cannon/1 already exists in the dictionary
+[15:29:17.736] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. Laser ×1.
+[15:29:17.752] [Warning:Unity Log] Item Item Cart Laser/1 already exists in the dictionary
+   (seen 2 times in total)
+[15:29:30.121] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. Laser ×1.
+[15:29:31.697] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned POCKET C.A.R.T. ×1.
+[15:29:33.772] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:29:34.411] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #765 0,0 m away, floor 7,56 m | state Idle owner 12101 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate 0 pin -0,04 | view owner 1
+[15:29:34.411] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #774 0,0 m away, floor 7,75 m | state Idle owner 12101 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate 0 pin -0,04 | view owner 1
+[15:29:34.753] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[15:29:34.753] [Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #774 0,3 m away, floor 7,43 m | state Idle owner 12101 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,04 | view owner 1
+[15:29:37.291] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[15:30:09.449] [Info   :LateJoinPlus] [Death drop] Player 69 died; the host shows them holding 1 item(s).
+[15:30:09.660] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 69 when they died: Item Cart Laser(Clone) #786 1,2 m away, floor 0,02 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[15:30:10.015] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 69 when they died: Item Cart Laser(Clone) #786 1,9 m away, floor 0,00 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[15:30:12.445] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 69 when they died: Item Cart Laser(Clone) #786 2,3 m away, floor 0,09 m | state - | held by nobody | kinematic False collisions True colliders on 12/12 | active True deactivate -123 pin 0 | view owner 1
+[15:30:16.678] [Info   :LateJoinPlus] [Admin] Host revive Player 69: done - Revived Player 69.
+[15:30:16.817] [Info   :LateJoinPlus] [Admin] Host heal Player 69: done - Healed Player 69.
+[15:30:18.135] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:30:18.293] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[15:30:25.086] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:32:00.258] [Info   :LateJoinPlus] [Death drop] Player 69 died; the host shows them holding 0 item(s).
+[15:32:29.480] [Info   :LateJoinPlus] [Admin] Host revive Player 69: done - Revived Player 69.
+[15:32:29.615] [Info   :LateJoinPlus] [Admin] Host heal Player 69: done - Healed Player 69.
+[15:32:30.919] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:32:31.059] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[15:32:49.002] [Info   :LateJoinPlus] Late joiner Player 68 connected (level Level - Arctic). Catching them up.
+[15:32:49.373] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 68' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:32:52.138] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 68 (without LateJoinPlus).
+[15:33:10.240] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:33:14.320] [Info   :LateJoinPlus] Late joiner Player 68 finished loading in 25,3 s (without LateJoinPlus).
+[15:33:18.449] [Info   :LateJoinPlus] Player 59 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[15:33:19.137] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 68' (player #29, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 21 messages (about 161 bytes each).
+[15:33:20.477] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 68's map (105 messages).
+[15:34:01.512] [Info   :LateJoinPlus] Late joiner Player 49 connected (level Level - Arctic). Catching them up.
+[15:34:02.340] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 49' (player #30, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[15:34:04.594] [Info   :LateJoinPlus] Sent the setup of 23 level piece(s) once to Player 49 (without LateJoinPlus).
+[15:34:15.661] [Info   :LateJoinPlus] Late joiner Player 49 finished loading in 14,1 s (without LateJoinPlus).
+[15:34:21.962] [Info   :LateJoinPlus] Uncovered 16 explored room(s) on Player 49's map (103 messages).
+[15:34:26.551] [Info   :LateJoinPlus] [Death drop] Player 59 died; the host shows them holding 1 item(s).
+[15:34:26.704] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 59 when they died: Item Gun Shotgun(Clone) #775 1,0 m away, floor 0,00 m | state Idle owner 12101 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,05 | view owner 1
+[15:34:27.072] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 59 when they died: Item Gun Shotgun(Clone) #775 1,2 m away, floor none below | state Idle owner 12101 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,05 | view owner 1
+[15:34:29.601] [Info   :LateJoinPlus] [Death drop] An item held by Player 59 when they died is gone (destroyed or picked up into a slot).
+[15:34:32.115] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 49' (player #30, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 36 messages (about 140 bytes each).
+[15:34:44.884] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:34:45.036] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 2 times in total)
+[15:34:46.890] [Info   :LateJoinPlus] [Admin] Host revive Player 59: done - Revived Player 59.
+[15:34:47.029] [Info   :LateJoinPlus] [Admin] Host heal Player 59: done - Healed Player 59.
+   (seen 2 times in total)
+[15:34:48.070] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 4 times in total)
+[15:34:49.974] [Info   :LateJoinPlus] [Admin] Host heal Player 69: done - Healed Player 69.
+   (seen 4 times in total)
+[15:34:57.873] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:35:03.967] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[15:35:04.650] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+   (seen 2 times in total)
+[15:35:21.875] [Info   :LateJoinPlus] [Admin] Host heal Player 69: done - Healed Player 69.
+   (seen 2 times in total)
+[15:35:23.337] [Info   :LateJoinPlus] [Admin] Host revive Player 64: done - Revived Player 64.
+[15:35:23.477] [Info   :LateJoinPlus] [Admin] Host heal Player 64: done - Healed Player 64.
+   (seen 3 times in total)
+[15:35:25.344] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[15:35:25.490] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 2 times in total)
+[15:35:31.519] [Info   :LateJoinPlus] [Death drop] Player 68 died; the host shows them holding 0 item(s).
+[15:35:59.422] [Info   :LateJoinPlus] [Death drop] Player 69 died; the host shows them holding 0 item(s).
+[15:36:26.938] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[15:36:34.872] [Info   :LateJoinPlus] [Admin] Host revive Player 69: done - Revived Player 69.
+[15:36:35.102] [Info   :LateJoinPlus] [Admin] Host heal Player 69: done - Healed Player 69.
+   (seen 3 times in total)
+[15:36:36.779] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[15:36:36.916] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+   (seen 2 times in total)
+[15:36:53.136] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[15:37:51.547] [Info   :LateJoinPlus] [Death drop] Player 49 died; the host shows them holding 0 item(s).
+[15:38:17.664] [Info   :LateJoinPlus] [Death drop] Player 69 died; the host shows them holding 0 item(s).
+[15:38:20.658] [Info   :LateJoinPlus] [Death drop] Player 64 died; the host shows them holding 0 item(s).
+[15:39:03.556] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
