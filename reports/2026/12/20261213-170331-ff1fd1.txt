@@ -1,0 +1,409 @@
+LateJoinPlus bug report 20261213-170331-ff1fd1
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Wizard"
+players: 7
+language: "en-US"
+test: false
+
+Mods (20):
+- "REPOGambling" | "DirtyGames.REPOGambling" | "1.8.2"
+- "NoItemSpawnLimit" | "HeroHanex.NoItemSpawnLimit" | "1.0.9"
+- "Improved Stamina" | "ImprovedStamina" | "1.2.0"
+- "Item Conjurer" | "ItemConjurer" | "2.1.0"
+- "More Shop Items" | "Jettcodey.MoreShopItems" | "4.3.2"
+- "MoreHead" | "Mhz.REPOMoreHead" | "1.4.6"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "CustomPaintings" | "UnderratedJunk.CustomPaintings" | "1.2.0"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "XH_REPO_DamageShow&EnemyHealthBar_Mod" | "com.XhPlugin.Repo_Mod" | "1.0.3"
+- "MoreHeadUtilities" | "com.maygik.moreheadutilities" | "1.0.8"
+- "REPO Diagnostic" | "com.yourname.repodiagnostic" | "2.0.0"
+- "REPO Monster Fix" | "com.yourname.repomonsterfix" | "23.0.0"
+- "loaforcsSoundAPI" | "me.loaforc.soundapi" | "2.0.13"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Enemy/Valuable Spawn Manager" | "soundedsquash.spawnmanager" | "[ip]"
+- "GameTools" | "zichen.gametools" | "1.1.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 0
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: 13th Gen Intel(R) Core(TM) i7-13650HX (20 threads)
+Memory: 16068 MB
+Graphics: NVIDIA GeForce RTX 4050 Laptop GPU (5920 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 10506 ms
+Most memory this game: 14518 MB
+Most texture memory this game: 8492 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  GameObject.AddComponent: me.loaforc.soundapi (postfix)
+  LoadBalancingClient.OnEvent: ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.LoadingLevelAnimationCompletedRPC: UnderratedJunk.CustomPaintings (prefix), UnderratedJunk.CustomPaintings (postfix)
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (39):
+  EnemyDirector.Start: soundedsquash.spawnmanager (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyHealth.Awake: com.yourname.repomonsterfix (prefix), com.XhPlugin.Repo_Mod (postfix), com.yourname.repomonsterfix (finalizer)
+  EnemyHealth.Hurt: com.yourname.repomonsterfix (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  EnemyHealth.HurtRPC: com.yourname.repomonsterfix (prefix), com.XhPlugin.Repo_Mod (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  ItemBattery.Update: zichen.gametools (prefix), zichen.gametools (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  LevelGenerator.GenerateDone: HeroHanex.NoItemSpawnLimit (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  LevelGenerator.Start: DirtyGames.REPOGambling (prefix), ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.latejoinplus (finalizer)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObjectImpactDetector.Break: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Awake: Mhz.REPOMoreHead (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), Mhz.REPOMoreHead (postfix), zichen.gametools (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Update: ricketywrecked.repo.fixes (prefix), Mhz.REPOMoreHead (postfix), zichen.gametools (postfix)
+  PlayerController.Update: ImprovedStamina (postfix), zichen.gametools (postfix)
+  PlayerHealth.Hurt: Vippy.SharedUpgradesPlus (prefix), zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerHealth.Update: zichen.gametools (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (finalizer)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  PunManager.TruckPopulateItemVolumes: HeroHanex.NoItemSpawnLimit (prefix), Jettcodey.MoreShopItems (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (postfix)
+  PunManager.UpgradeDeathHeadBattery: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradeMapPlayerCount: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerCrouchRest: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerEnergy: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerExtraJump: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabRange: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerHealth: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerSprintSpeed: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerThrowStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleClimb: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleLaunch: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleWings: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  RunManager.Awake: soundedsquash.spawnmanager (prefix), REPOLib (postfix), Jettcodey.MoreShopItems (postfix)
+  RunManager.ChangeLevel: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (prefix), soundedsquash.spawnmanager (prefix), Vippy.SharedUpgradesPlus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  ShopManager.ShopInitialize: Vippy.SharedUpgradesPlus (prefix), Jettcodey.MoreShopItems (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 15):
+  16:57:39 an error from Unity Log
+  16:57:41 an error from HarmonyX
+  16:57:49 an error from Unity Log
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from REPOLib
+  16:57:54 an error from ItemConjurer
+  16:57:54 an error from ItemConjurer
+  16:57:54 an error from ItemConjurer
+  16:58:36 an error from Unity Log
+(end of settings)
+[Warning:me.loaforc.soundapi] Native backend is not yet supported for unity version: 6000.3.28f1
+[Warning:me.loaforc.soundapi] Native backend failed, falling back to default harmony backend!
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[Info   :R.E.P.O Fixes+] [Mod guards] XH DamageShow & EnemyHealthBar found; its welcome popup is hidden (health bars and damage numbers are unchanged).
+[Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 62 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SteamManager and name HostLobby and parameters 
+[Error  : Unity Log] ArgumentException: Undefined target method for patch method static bool CustomPaintings.CustomPaintings+HostLobbyPatch::Prefix()
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+CustomPaintings.CustomPaintings.Awake () (at <762a073d8f284d659aeec3a02346306b>:0)
+UnityEngine.GameObject:DMD<UnityEngine.GameObject::AddComponent>(GameObject, Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[Warning:ItemConjurer] No tabs created - no spawnables available
+   (seen 4 times in total)
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 867 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 881 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[Info   :LateJoinPlus] Timing: slowest frame so far 2489 ms, 2 s after start.
+[Info   :LateJoinPlus] Timing: game memory 12635 MB of 16068 MB, 97 MB of it from mods and scripts; textures 8242 MB of 5920 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 12 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 7.2 ms (17 fonts).
+[Info   :LateJoinPlus] Timing: slowest frame so far 10506 ms, 13 s after start.
+[Error  :   REPOLib] Failed to register enemy "Enemy - FlashforceOnion". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Animation System". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Chase Loop 2". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Audio Source". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Animation System". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Chase Loop 2". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Audio Source". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "RickRoll/RickAstley". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "GipsyDanger/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "GipsyDangerShip/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Wallace/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "freddy/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "ghostface/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "JasonVoorhees/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Leatherface/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "BarneyThePurpleDino/Animation". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - Oblina". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Zoidberg/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - badger". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "PBJT/Body". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "SaladFingers/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "EggBeetle/EggBeetle". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - Meatwad". Enemy already exists with the same name.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "HEVSUIT/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - MimicHW". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "MushroomChild/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Omega/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Ornstein/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - Pikminy". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "RLStine/Character1_Spine". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Smuph/Character1_Spine". No AudioMixerGroup is assigned.
+[Error  :   REPOLib] Failed to register enemy "Enemy - RLStine". Enemy is already registered!
+[Error  :   REPOLib] Failed to register enemy "Enemy - Smough". Enemy is already registered!
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "Toejam/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[Warning:   REPOLib] Failed to fix AudioMixerGroup on GameObject "WitchL4D/witch_reference". No AudioMixerGroup is assigned.
+[Error  :ItemConjurer] [BaseDiscovery] Error during Items discovery: Field not found: UnityEngine.GameObject .Item.prefab Due to: Could not find field in class
+[Error  :ItemConjurer] [BaseDiscovery] Error during Valuables discovery: Method not found: System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> REPOLib.Modules.Valuables.get_AllValuables()
+[Error  :ItemConjurer] [EnemySystemBridge] Error retrieving enemy setups: Method `REPOLib.Extensions.EnemyDirectorExtensions.GetEnemies(EnemyDirector)' is inaccessible from method `ItemConjurer.Core.Infrastructure.Game.EnemySystemBridge+<>c.<GetAllEnemySetups>b__6_0()'
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 13276 MB of 16068 MB, 110 MB of it from mods and scripts; textures 8345 MB of 5920 MB video memory.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-13T16:58:28] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 20' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 19' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 22' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 22's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 19's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-13T16:58:32] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 13008 found. Remote voice p#11 v#1 not linked.
+[Info   :LateJoinPlus] The host has not sent 9 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 1 key proof(s).
+[Info   :LateJoinPlus] Host room connections received: 9 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] The host says we're a moderator: Kicking, Banning, Block List, Notes, Calls, Run control; host has the Admin page: yes.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 1 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Error  : Unity Log] IOException: Sharing violation on path C:\Users\[user]\AppData\Roaming\Thunderstore Mod Manager\DataFolder\REPO\profiles\pisun\BepInEx\plugins\UnderratedJunk-CustomPaintings\CustomPaintings_log.txt
+Stack trace:
+System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+(wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.IO.StreamWriter..ctor (System.String path, System.Boolean append) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+(wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string,bool)
+System.IO.File.AppendAllText (System.String path, System.String contents) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+CustomPaintings.CP_Logger.WriteLog (System.String level, System.String message) (at <762a073d8f284d659aeec3a02346306b>:0)
+CustomPaintings.CP_Logger.LogDebug (System.String message) (at <762a073d8f284d659aeec3a02346306b>:0)
+CustomPaintings.CP_Loader.UpdateGrungeMaterialParameters () (at <762a073d8f284d659aeec3a02346306b>:0)
+CustomPaintings.CustomPaintings+PaintingSwapPatch.Prefix () (at <762a073d8f284d659aeec3a02346306b>:0)
+(wrapper dynamic-method) PlayerAvatar.DMD<PlayerAvatar::LoadingLevelAnimationCompletedRPC>(PlayerAvatar,Photon.Pun.PhotonMessageInfo)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Realtime.LoadBalancingClient.DMD<Photon.Realtime.LoadBalancingClient::OnEvent>(Photon.Realtime.LoadBalancingClient,ExitGames.Client.Photon.EventData)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Rethrow as AggregateException: Caught 2 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+[Warning:More Shop Items] Host does NOT have the mod Enabled or is using a different Version, Mod is disabled! Client running on v4.3.2.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 23' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Moderators] Status: moderator (Kicking, Banning, Block List, Notes, Calls, Run control); moderators here: none; with LateJoinPlus: 2; Admin page: not allowed.
+=== Previous game session ===
+[Warning:me.loaforc.soundapi] Native backend is not yet supported for unity version: 6000.3.28f1
+[Warning:me.loaforc.soundapi] Native backend failed, falling back to default harmony backend!
+[16:07:07.993] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[16:07:08.004] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[16:07:08.092] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[16:07:08.172] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[16:07:08.254] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[16:07:08.257] [Info   :R.E.P.O Fixes+] [Mod guards] XH DamageShow & EnemyHealthBar found; its welcome popup is hidden (health bars and damage numbers are unchanged).
+[16:07:08.528] [Info   :R.E.P.O Fixes+] [Truck items] NoItemSpawnLimit found; bought items that don't fit the truck's spots are put on top of spots in the truck.
+[16:07:08.528] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 62 patches applied, 0 failed.
+[16:07:09.212] [Warning:HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SteamManager and name HostLobby and parameters 
+[16:07:09.216] [Error  :Unity Log] ArgumentException: Undefined target method for patch method static bool CustomPaintings.CustomPaintings+HostLobbyPatch::Prefix()
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+CustomPaintings.CustomPaintings.Awake () (at <762a073d8f284d659aeec3a02346306b>:0)
+UnityEngine.GameObject:DMD<UnityEngine.GameObject::AddComponent>(GameObject, Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[16:07:10.561] [Warning:ItemConjurer] No tabs created - no spawnables available
+   (seen 3 times in total)
+[16:07:11.313] [Error  :HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[16:07:11.613] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[16:07:11.613] [Warning:HarmonyX] AccessTools.Method: type is null
+[16:07:18.714] [Error  :Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[16:07:20.858] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[16:07:20.861] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[16:07:20.861] [Info   :LateJoinPlus] Timing: start-up took 848 ms.
+[16:07:20.861] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[16:07:20.861] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[16:07:20.861] [Info   :LateJoinPlus] Timing: late patches took 850 ms.
+[16:07:20.894] [Warning:Unity Log] Unable to load font face for [] font asset.
+[16:07:21.000] [Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[16:07:21.201] [Info   :LateJoinPlus] Timing: slowest frame so far 2468 ms, 2 s after start.
+[16:07:21.201] [Info   :LateJoinPlus] Timing: game memory 12642 MB of 16068 MB, 98 MB of it from mods and scripts; textures 8242 MB of 5920 MB video memory.
+[16:07:21.202] [Info   :LateJoinPlus] Timing: Chinese font set-up took 13 ms and 17 MB.
+[16:07:21.202] [Info   :LateJoinPlus] Timing: the 3-second font scan took 6.8 ms (17 fonts).
+[16:07:21.584] [Info   :LateJoinPlus] Timing: slowest frame so far 9277 ms, 12 s after start.
+[16:07:23.122] [Error  :REPOLib] Failed to register enemy "Enemy - FlashforceOnion". Enemy is already registered!
+[16:07:23.124] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Animation System". No AudioMixerGroup is assigned.
+[16:07:23.124] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Chase Loop 2". No AudioMixerGroup is assigned.
+[16:07:23.125] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles/Audio Source". No AudioMixerGroup is assigned.
+[16:07:23.126] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Animation System". No AudioMixerGroup is assigned.
+[16:07:23.126] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Chase Loop 2". No AudioMixerGroup is assigned.
+[16:07:23.127] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "KraftSingles1/Audio Source". No AudioMixerGroup is assigned.
+[16:07:23.127] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "RickRoll/RickAstley". No AudioMixerGroup is assigned.
+[16:07:23.159] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "GipsyDanger/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.161] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "GipsyDangerShip/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.163] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Wallace/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.202] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "freddy/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.203] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "ghostface/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.203] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "JasonVoorhees/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.203] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Leatherface/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.249] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "BarneyThePurpleDino/Animation". No AudioMixerGroup is assigned.
+[16:07:23.251] [Error  :REPOLib] Failed to register enemy "Enemy - Oblina". Enemy is already registered!
+[16:07:23.252] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Zoidberg/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.336] [Error  :REPOLib] Failed to register enemy "Enemy - badger". Enemy is already registered!
+[16:07:23.337] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "PBJT/Body". No AudioMixerGroup is assigned.
+[16:07:23.337] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "SaladFingers/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.380] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "EggBeetle/EggBeetle". No AudioMixerGroup is assigned.
+[16:07:23.381] [Error  :REPOLib] Failed to register enemy "Enemy - Meatwad". Enemy already exists with the same name.
+[16:07:23.383] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "HEVSUIT/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.384] [Error  :REPOLib] Failed to register enemy "Enemy - MimicHW". Enemy is already registered!
+[16:07:23.385] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "MushroomChild/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.386] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Omega/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.386] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Ornstein/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.388] [Error  :REPOLib] Failed to register enemy "Enemy - Pikminy". Enemy is already registered!
+[16:07:23.390] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "RLStine/Character1_Spine". No AudioMixerGroup is assigned.
+[16:07:23.390] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Smuph/Character1_Spine". No AudioMixerGroup is assigned.
+[16:07:23.391] [Error  :REPOLib] Failed to register enemy "Enemy - RLStine". Enemy is already registered!
+[16:07:23.391] [Error  :REPOLib] Failed to register enemy "Enemy - Smough". Enemy is already registered!
+[16:07:23.392] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "Toejam/Audio Source - Stunned - Loop". No AudioMixerGroup is assigned.
+[16:07:23.393] [Warning:REPOLib] Failed to fix AudioMixerGroup on GameObject "WitchL4D/witch_reference". No AudioMixerGroup is assigned.
+[16:07:23.507] [Error  :ItemConjurer] [BaseDiscovery] Error during Items discovery: Field not found: UnityEngine.GameObject .Item.prefab Due to: Could not find field in class
+[16:07:23.510] [Error  :ItemConjurer] [BaseDiscovery] Error during Valuables discovery: Method not found: System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> REPOLib.Modules.Valuables.get_AllValuables()
+[16:07:23.512] [Error  :ItemConjurer] [EnemySystemBridge] Error retrieving enemy setups: Method `REPOLib.Extensions.EnemyDirectorExtensions.GetEnemies(EnemyDirector)' is inaccessible from method `ItemConjurer.Core.Infrastructure.Game.EnemySystemBridge+<>c.<GetAllEnemySetups>b__6_0()'
+[16:07:33.685] [Info   :Unity Log] leaving photon
+[16:07:33.692] [Info   :Unity Log] Leave to Main Menu
+[16:07:41.892] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[16:07:41.892] [Info   :LateJoinPlus] Timing: game memory 13295 MB of 16068 MB, 105 MB of it from mods and scripts; textures 8345 MB of 5920 MB video memory.
+[16:07:44.698] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
