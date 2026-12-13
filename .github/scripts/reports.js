@@ -1046,7 +1046,9 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       }
     }
     const possibleRows = [...possible.values()].sort((a, b) => a.rule.name.localeCompare(b.rule.name))
-      .map(({ rule, versions, reports }) => [cell(rule.name), [...versions].sort(compareVersions).join(', '), reports.join(' ')]);
+      // A common mod (REPOLib) is in nearly every report, so the list is capped (12-13: ~300 numbers).
+      .map(({ rule, versions, reports }) => [cell(rule.name), [...versions].sort(compareVersions).join(', '),
+        reports.slice(0, 6).join(' ') + (reports.length > 6 ? ' and ' + (reports.length - 6) + ' more' : '')]);
     const suspectTable = [...suspectRows].map(([guid, issues]) => [guid, String(issues.length),
       issues.sort(oldest).slice(0, 6).map(issue => '#' + issue.number).join(' ')])
       .sort((a, b) => Number(b[1]) - Number(a[1]) || a[0].localeCompare(b[0]));
