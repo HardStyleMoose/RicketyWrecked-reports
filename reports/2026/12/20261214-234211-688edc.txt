@@ -1,0 +1,482 @@
+LateJoinPlus bug report 20261214-234211-688edc
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Arctic"
+players: 2
+language: "en-US"
+test: false
+
+Mods (14):
+- "EnemyOrbMerge" | "REPOJP.EnemyOrbMerge" | "4.0.0"
+- "REPOLib" | "REPOLib" | "4.5.1"
+- "Remove Monster Orb Cap" | "RavenMother.OrbCap" | "1.0.2"
+- "Valuable Tracker" | "ValuableTracker" | "1.0.10"
+- "ZoomyEyes" | "ZoomyEyes" | "1.1.0"
+- "FogClear" | "com.Aartyns.fogclear" | "0.3.3"
+- "Repo Steam Networking" | "com.rune580.reposteamnetworking" | "0.1.2"
+- "Pocket Dimension Cart" | "empress.repo.pocketdimensioncart" | "1.7.0"
+- "DeadTTS" | "flipf17.DeadTTS" | "1.1.1"
+- "Librarium" | "giosuel.Librarium" | "0.0.7"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "LobbyImprovements" | "uk.1a3.lobbyimprovements" | "1.2.7"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 10
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = true
+Lobby/ContinueStuckLevelChangeSeconds = 600
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = true
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = true
+Players/MaxPlayers = 20
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 9600X 6-Core Processor  (12 threads)
+Memory: 15237 MB
+Graphics: NVIDIA GeForce RTX 4060 Ti (7949 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 1716 ms
+Most memory this game: 4246 MB
+Most texture memory this game: 351 MB
+BepInEx: [ip]
+Patchers: BepInExMonoModDebug, LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (19):
+  DebugCommandHandler.Start: REPOLib (prefix), uk.1a3.lobbyimprovements (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  EnvironmentDirector.FogLogic: com.Aartyns.fogclear (postfix), ricketywrecked.repo.fixes (finalizer)
+  LevelGenerator.GenerateDone: harmony-auto-66621307-bb22-4112-88a1-1010710bfbfc (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuButton.OnSelect: ricketywrecked.repo.latejoinplus (prefix), uk.1a3.lobbyimprovements (prefix)
+  MenuPageEsc.PlayerGainSlidersUpdate: uk.1a3.lobbyimprovements (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuPageLobby.ButtonStart: uk.1a3.lobbyimprovements (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  MenuPageMain.Start: ricketywrecked.repo.latejoinplus (postfix), uk.1a3.lobbyimprovements (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlatformManager.Awake: REPOLib (postfix), uk.1a3.lobbyimprovements (postfix)
+  PlayerAvatar.Awake: DeadTTS (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix), uk.1a3.lobbyimprovements (postfix), ZoomyEyes (postfix)
+  PlayerAvatar.Update: ricketywrecked.repo.fixes (prefix), ZoomyEyes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  RoundDirector.HaulCheck: empress.repo.pocketdimensioncart (postfix), harmony-auto-66621307-bb22-4112-88a1-1010710bfbfc (postfix)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), uk.1a3.lobbyimprovements (prefix), uk.1a3.lobbyimprovements (postfix), harmony-auto-66621307-bb22-4112-88a1-1010710bfbfc (postfix)
+  SemiFunc.DebugTester: REPOLib (prefix), uk.1a3.lobbyimprovements (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  SpectateCamera.StopSpectate: com.Aartyns.fogclear (postfix), ricketywrecked.repo.fixes (finalizer)
+Timeline (last 33):
+  17:55:50 an error from Unity Player 343
+  17:55:51 an error from Unity Player 343
+  17:55:55 an error from Unity Player 343
+  17:55:55 an error from Unity Player 343
+  17:57:45 an error from Unity Player 343
+  18:08:03 an error from Unity Player 343
+  18:08:03 an error from Unity Player 343
+  18:08:03 an error from Unity Player 343
+  18:08:03 an error from Unity Player 343
+  18:08:04 an error from Unity Player 343
+  18:13:37 an error from Unity Player 343
+  18:15:06 an error from Unity Player 343
+  18:15:52 an error from Unity Player 343
+  18:15:54 an error from Unity Player 343
+  18:22:22 an error from Unity Player 343
+  18:22:22 an error from Unity Player 343
+  18:22:22 an error from Unity Player 343
+  18:22:23 an error from Unity Player 343
+  18:22:23 an error from Unity Player 343
+  18:22:23 an error from Unity Player 343
+  18:22:23 an error from Unity Player 343
+  18:22:23 an error from Unity Player 343
+  18:22:41 an error from Unity Player 343
+  18:24:34 an error from Unity Player 343
+  18:29:15 an error from Unity Player 343
+  18:29:50 an error from Unity Player 343
+  18:34:15 an error from Unity Player 343
+  18:34:51 an error from Unity Player 343
+  18:37:32 an error from Unity Player 343
+  18:38:26 an error from Unity Player 343
+  18:38:53 an error from Unity Player 343
+  18:41:41 an error from Unity Player 343
+  18:41:52 an error from Unity Player 343
+(end of settings)
+[Warning:  HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SteamManager and name Awake and parameters 
+[Error  : Unity Player 343] ArgumentException: Undefined target method for patch method static void RepoSteamNetworking.Patches.SteamManagerPatches+OnAwakePatch::Postfix(SteamManager __instance)
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0047)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_006A)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_006C)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0095)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0007)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0014)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0006)
+HarmonyLib.Harmony.CreateAndPatchAll (System.Reflection.Assembly assembly, System.String harmonyInstanceId) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_001E)
+RepoSteamNetworking.RepoSteamNetworkingPlugin.Awake () (at /home/[user]/work/RepoSteamNetworking/RepoSteamNetworking/RepoSteamNetworking/RepoSteamNetworkingPlugin.cs:32)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1025 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 608 ms.
+[Warning: Unity Player 343] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 1716 ms, 2 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1617 MB of 15237 MB, 103 MB of it from mods and scripts; textures 88 MB of 7949 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 10 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.2 ms (13 fonts).
+[Info   : Unity Player 343] leaving photon
+[Info   : Unity Player 343] Leave to Main Menu
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Player 343] [2026-12-14T22:53:09] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 45' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Player 343] [2026-12-14T22:53:09] [Warning] [Recorder] [Voice(Clone)] [PV] MicWrapper: microphone does not support suggested frequency 48000 (min: 16000, max: 16000). Setting to 16000
+   (seen 3 times in total)
+[Warning: Unity Player 343] [2026-12-14T22:53:10] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Local voice #1 audio source frequency 16000 and encoder sampling rate 48000 do not match. Resampling will occur before encoding (FramerResampler, interp).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 16 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 113 messages/s (flood limit 500); most data from one player 9 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Menu] Text from Player 45.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Timing: game memory 2431 MB of 15237 MB, 110 MB of it from mods and scripts; textures 255 MB of 7949 MB video memory.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 113 messages/s (flood limit 500); most data from one player 12 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 109 messages/s (flood limit 500); most data from one player 15 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 126 messages/s (flood limit 500); most data from one player 20 KB/s (limit 100); 0 messages dropped.
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+ItemUpgradePlayerGrabStrength.Upgrade () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0000)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0010)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0022)
+ItemUpgrade.PlayerUpgrade () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_005C)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0010)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0022)
+ItemToggle.ToggleItemLogic (System.Boolean toggle, System.Int32 player) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_001A)
+ItemToggle.ToggleItemRPC (System.Boolean toggle, System.Int32 player, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0000)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_006A)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0083)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0000)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_077A)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_00AF)
+Photon.Realtime.LoadBalancingClient.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <6d41d911c33340eb95bba0b14f9c0a8d>:IL_051D)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:IL_02EA)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_03EF)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_0038)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_003E)
+Rethrow as AggregateException: Caught 4 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_009E)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_000C)
+   (seen 9 times in total)
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+ItemUpgradePlayerGrabRange.Upgrade () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0000)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0010)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0022)
+ItemUpgrade.PlayerUpgrade () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_005C)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0010)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0022)
+ItemToggle.ToggleItemLogic (System.Boolean toggle, System.Int32 player) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_001A)
+ItemToggle.ToggleItemRPC (System.Boolean toggle, System.Int32 player, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0000)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_006A)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0083)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0000)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_077A)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_00AF)
+Photon.Realtime.LoadBalancingClient.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <6d41d911c33340eb95bba0b14f9c0a8d>:IL_051D)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:IL_02EA)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_03EF)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_0038)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_003E)
+Rethrow as AggregateException: Caught 4 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_009E)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_000C)
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+ItemGrenadeExplosive.Explosion () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0035)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0010)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:IL_0022)
+ItemGrenade.TickEndRPC (Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0024)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_006A)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0083)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0000)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_0662)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_00AF)
+Photon.Realtime.LoadBalancingClient.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <6d41d911c33340eb95bba0b14f9c0a8d>:IL_051D)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:IL_02EA)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_03EF)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_0038)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_003E)
+Rethrow as AggregateException: Caught 1 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_009E)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_000C)
+   (seen 13 times in total)
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+ItemToggle.ToggleItem (System.Boolean toggle, System.Int32 player) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0007)
+ItemGrenade.GrenadeReset () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0029)
+ItemGrenade.TickEndRPC (Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_00C7)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_006A)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0083)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:IL_0000)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_0662)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_00AF)
+Photon.Realtime.LoadBalancingClient.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <6d41d911c33340eb95bba0b14f9c0a8d>:IL_051D)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:IL_02EA)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_03EF)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:IL_0038)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_003E)
+Rethrow as AggregateException: Caught 1 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_009E)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:IL_000C)
+   (seen 8 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   : Unity Player 343] Master client left...
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Player 343] leaving photon
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Player 343] Leave to Main Menu
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Warning: Unity Player 343] [2026-12-14T23:12:13] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 45' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=True, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 79 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 101 messages/s (flood limit 500); most data from one player 17 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 91 messages/s (flood limit 500); most data from one player 13 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+REPO_DeadTTS.Patches.PlayerPatcher.OnToggleOffLobbyChat (System.Boolean _lobby, System.Boolean _distorted, PlayerAvatar& ___playerAvatar, PlayerVoiceChat __instance) (at <eb7d1252184a43199f9d178903bf1d20>:IL_0044)
+PlayerVoiceChat.ToggleMixer (System.Boolean _lobby, System.Boolean _distorted) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0172)
+PlayerVoiceChat.Start () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0079)
+   (seen 9 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 140' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning: Unity Player 343] Received RPC "ClearSeatRPC" for viewID 195 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 45' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Player 343] Received RPC "SetSeatGrabberRPC" for viewID 195 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 45' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Player 343] Received RPC "TumbleSetRPC" for viewID 1050 but this PhotonView does not exist! Was remote PV. Owner called. By: #01 'Player 45' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 5 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 45's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 45' peaked at 248 messages/s (flood limit 500); most data from one player 21 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 140's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 140' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 165 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 19' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 19' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning: Unity Player 343] Received RPC "ToggleItemRPC" for viewID 438 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 140' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 290 times in total)
+[Warning: Unity Player 343] Received RPC "ToggleItemRPC" for viewID 438 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 19' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 289 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 104' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 104' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 168 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 26' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 26' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 155 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 2985 MB of 15237 MB, 135 MB of it from mods and scripts; textures 319 MB of 7949 MB video memory.
+[Warning:Lobby Guard] [Lobby Guard] 'Player 45' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]) is flooding the lobby (870 messages per second; limit 500). Tell the host; no local player block applied.
+[Warning: Unity Player 343] Received RPC "ToggleItemRPC" for viewID 493 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 26' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 253 times in total)
+[Warning: Unity Player 343] Received RPC "ToggleItemRPC" for viewID 493 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 104' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 195 times in total)
+[Warning: Unity Player 343] [2026-12-14T23:28:13] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #4 of player 5 not found when trying to remove
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 202' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 202' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 155 bytes each).
+[Warning: Unity Player 343] Received RPC "ToggleItemRPC" for viewID 665 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 202' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 13 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 216' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 216' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 160 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 146' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 146' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 31 messages (about 163 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 301' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 43' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 301' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 18 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 43' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 34 messages (about 148 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   : Unity Player 343] Master client left...
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] SCOUT BATTLES'; as typed: ''.
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped a player's Item Gun Revolver from a slot: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here in the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 7 player(s) (0 on the results screen, 0 loading, 7 ready); the players panel is up.
+[Info   : Unity Player 343] leaving photon
+[Warning: Unity Player 343] RaiseEvent(201) failed. Your event is not being sent! Check if your are in a Room
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Player 343] Leave to Main Menu
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+[Error  : Unity Player 343] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+SemiFunc.PlayerGetName (PlayerAvatar player) (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0012)
+PlayerAvatar.AddToStatsManager () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_0000)
+PlayerAvatar.Start () (at <96f57d40dcbf47f69f2dc2b21df972b3>:IL_00C1)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 330' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] The host has not sent 6 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[Error  : Unity Player 343] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+=== Previous game session: closed unexpectedly ===
+[Warning:  HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SteamManager and name Awake and parameters 
+[Error  : Unity Player 343] ArgumentException: Undefined target method for patch method static void RepoSteamNetworking.Patches.SteamManagerPatches+OnAwakePatch::Postfix(SteamManager __instance)
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0047)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_006A)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_006C)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0095)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0007)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0014)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_0006)
+HarmonyLib.Harmony.CreateAndPatchAll (System.Reflection.Assembly assembly, System.String harmonyInstanceId) (at <474744d65d8e460fa08cd5fd82b5d65f>:IL_001E)
+RepoSteamNetworking.RepoSteamNetworkingPlugin.Awake () (at /home/[user]/work/RepoSteamNetworking/RepoSteamNetworking/RepoSteamNetworking/RepoSteamNetworkingPlugin.cs:32)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[20:53:09.727] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[20:53:09.737] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[20:53:09.815] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[20:53:09.886] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[20:53:09.960] [Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[20:53:10.200] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 60 patches applied, 0 failed.
+[20:53:11.738] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[20:53:11.940] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[20:53:12.205] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[20:53:12.205] [Warning:HarmonyX] AccessTools.Method: type is null
+[20:53:13.074] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[20:53:13.077] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[20:53:13.077] [Info   :LateJoinPlus] Timing: start-up took 948 ms.
+[20:53:13.078] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[20:53:13.078] [Info   :LateJoinPlus] Timing: late patches took 662 ms.
+[20:53:13.105] [Warning:Unity Player 343] Unable to load font face for [] font asset.
+[20:53:13.309] [Info   :LateJoinPlus] Timing: slowest frame so far 1856 ms, 2 s after start.
+[20:53:13.309] [Info   :LateJoinPlus] Timing: game memory 1700 MB of 15237 MB, 128 MB of it from mods and scripts; textures 88 MB of 7949 MB video memory.
+[20:53:13.310] [Info   :LateJoinPlus] Timing: Chinese font set-up took 11 ms and 1 MB.
+[20:53:13.310] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.0 ms (16 fonts).
+[20:53:23.811] [Info   :Unity Player 343] leaving photon
+[20:53:23.813] [Info   :Unity Player 343] Leave to Main Menu
+[20:53:44.796] [Info   :Unity Player 343] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[20:54:07.807] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[20:54:07.809] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:54:07.809] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 23' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:54:07.828] [Warning:Unity Player 343] [2026-12-14T01:54:07] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+[20:54:08.170] [Info   :LateJoinPlus] Waited 0.1 s for Player 16's Steam ID before loading their upgrades and name tag.
+[20:54:08.280] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[20:54:08.280] [Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+[20:54:08.322] [Info   :LateJoinPlus] Waited 0.1 s for Player 23's Steam ID before loading their upgrades and name tag.
+[20:54:08.402] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[20:54:08.674] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 16' peaked at 60 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :Player.Player 343] GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+[Info   :Player.Player 343]   at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+[Info   :Player.Player 343] Crash!!!
+[Info   :Player.Player 343] A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+[Info   :Player.Player 343]  * C:\Users\[user]/AppData/Local/Temp/semiwork/REPO/Crashes
