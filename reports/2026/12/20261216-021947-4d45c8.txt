@@ -1,0 +1,343 @@
+LateJoinPlus bug report 20261216-021947-4d45c8
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Desert"
+players: 4
+language: "en-US"
+test: false
+
+Mods (13):
+- "MobScanner" | "Liore.MobScanner" | "1.0"
+- "ExtractionAutoRevive" | "REPOJP.ExtractionAutoRevive" | "4.0.1"
+- "ScalerCore" | "Vippy.ScalerCore" | "1.1.1"
+- "Player Health Regen" | "com.bridgegpt.repo.playerhealthregen" | "1.0.1"
+- "Friendly Duck" | "com.purplehaxttv.friendlyduck" | "2.1.1"
+- "REPO Infinite Energy" | "com.sangbigye.repoinfiniteenergy" | "1.0.0"
+- "Always Map 常驻地图" | "com.yanyan.repo.alwaysmap" | "1.5.3"
+- "Murphy's Shared Upgrades" | "murphydev.repo.sharedupgrades" | "1.1.3"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.3.0"
+- "Tiny Cart" | "purplehaxttv.TinyCart" | "1.2.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: 13th Gen Intel(R) Core(TM) i7-13700KF (24 threads)
+Memory: 32520 MB
+Graphics: NVIDIA GeForce RTX 4070 (12011 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 1755 ms
+Most memory this game: 3159 MB
+Most texture memory this game: 289 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (14):
+  EnemyDuck.Update: ricketywrecked.repo.latejoinplus (prefix), com.purplehaxttv.friendlyduck (postfix)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerEnteredRoom: murphydev.repo.sharedupgrades (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: murphydev.repo.sharedupgrades (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: Vippy.ScalerCore (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Start: Vippy.ScalerCore (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: Vippy.ScalerCore (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), Vippy.ScalerCore (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  RunManager.ChangeLevel: Vippy.ScalerCore (prefix), REPOJP.ExtractionAutoRevive (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  RunManager.RestartScene: REPOJP.ExtractionAutoRevive (prefix), ricketywrecked.repo.latejoinplus (prefix)
+Timeline (last 80):
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:11:28 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+  20:15:50 an error from Unity Log
+(end of settings)
+[Warning: Unity Log] Failed to create agent because it is not close enough to the NavMesh
+   (seen 7 times in total)
+=== Previous game session ===
+[Error  : Unity Log] AmbiguousMatchException: Ambiguous match found.
+Stack trace:
+System.RuntimeType.GetMethodImplCommon (System.String name, System.Int32 genericParameterCount, System.Reflection.BindingFlags bindingAttr, System.Reflection.Binder binder, System.Reflection.CallingConventions callConv, System.Type[] types, System.Reflection.ParameterModifier[] modifiers) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.RuntimeType.GetMethodImpl (System.String name, System.Reflection.BindingFlags bindingAttr, System.Reflection.Binder binder, System.Reflection.CallingConventions callConv, System.Type[] types, System.Reflection.ParameterModifier[] modifiers) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Type.GetMethod (System.String name, System.Reflection.BindingFlags bindingAttr) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+HarmonyLib.AccessTools.DeclaredMethod (System.Type type, System.String name, System.Type[] parameters, System.Type[] generics) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchTools.GetOriginalMethod (HarmonyLib.HarmonyMethod attr) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Ambiguous match for HarmonyMethod[(class=PunManager, methodname=ShopPopulateItemVolumes, type=Normal, args=undefined)]
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.<PatchAll>b__11_0 (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.CollectionExtensions.Do[T] (System.Collections.Generic.IEnumerable`1[T] sequence, System.Action`1[T] action) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll (System.Reflection.Assembly assembly) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+MobScanner.MobScanner.Patch () (at MobScanner/MobScanner.cs:162)
+MobScanner.MobScanner.Awake () (at MobScanner/MobScanner.cs:137)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[19:44:37.849] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[19:44:37.849] [Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[19:44:37.857] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 54 patches applied, 0 failed.
+[19:44:39.084] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[19:44:39.161] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+[19:44:39.256] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[19:44:39.481] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[19:44:39.481] [Warning:HarmonyX] AccessTools.Method: type is null
+[19:44:40.232] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonNetwork and name CurrentRoom
+[19:44:40.282] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[19:44:40.284] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[19:44:40.284] [Info   :LateJoinPlus] Timing: start-up took 1263 ms.
+[19:44:40.284] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[19:44:40.285] [Info   :LateJoinPlus] Timing: late patches took 532 ms.
+[19:44:40.308] [Warning:Unity Log] Unable to load font face for [] font asset.
+[19:44:40.594] [Info   :LateJoinPlus] Timing: slowest frame so far 1754 ms, 2 s after start.
+[19:44:40.594] [Info   :LateJoinPlus] Timing: game memory 1486 MB of 32520 MB, 72 MB of it from mods and scripts; textures 88 MB of 12011 MB video memory.
+[19:44:40.595] [Info   :LateJoinPlus] Timing: Chinese font set-up took 8 ms and 1 MB.
+[19:44:40.595] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.1 ms (13 fonts).
+[19:44:47.229] [Info   :Unity Log] leaving photon
+[19:44:47.231] [Info   :Unity Log] Leave to Main Menu
+[19:44:56.585] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[19:45:22.236] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[19:45:22.250] [Warning:Unity Log] [2026-12-16T01:45:22] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[19:45:22.586] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[19:45:22.697] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[19:45:22.745] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:45:22.745] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:45:22.745] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:45:22.745] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:45:24.724] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:45:25.277] [Error  :Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 9001. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[19:45:37.142] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[19:45:48.297] [Error  :Unity Log] Ev Destroy Failed. Could not find PhotonView with instantiationId 12. Sent by actorNr: 1
+   (seen 70 times in total)
+[19:45:51.753] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 39 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[19:45:51.767] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[19:45:51.844] [Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[19:45:51.879] [Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[19:45:51.899] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[19:45:51.938] [Info   :LateJoinPlus] Waited 0.1 s for Player 16's Steam ID before loading their upgrades and name tag.
+[19:45:54.757] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 16' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 124 bytes each).
+[19:45:57.062] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Photon.Pun.PhotonView and name feetTransform
+   (seen 10 times in total)
+[19:45:57.063] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyRobe and name feetTransform
+[19:45:57.063] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Enemy and name feetTransform
+   (seen 9 times in total)
+[19:45:57.063] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHealth and name feetTransform
+   (seen 9 times in total)
+[19:45:57.064] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateSpawn and name feetTransform
+   (seen 9 times in total)
+[19:45:57.064] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateDespawn and name feetTransform
+   (seen 9 times in total)
+[19:45:57.064] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateStunned and name feetTransform
+   (seen 9 times in total)
+[19:45:57.064] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyVision and name feetTransform
+   (seen 7 times in total)
+[19:45:57.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyStateInvestigate and name feetTransform
+   (seen 9 times in total)
+[19:45:57.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyNavMeshAgent and name feetTransform
+   (seen 8 times in total)
+[19:45:57.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyOnScreen and name feetTransform
+   (seen 9 times in total)
+[19:45:57.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerDistance and name feetTransform
+   (seen 9 times in total)
+[19:45:57.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyPlayerRoom and name feetTransform
+   (seen 8 times in total)
+[19:45:57.685] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 16' (player #9) (to object 9009): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[19:46:09.684] [Info   :LateJoinPlus] Timing: game memory 2113 MB of 32520 MB, 89 MB of it from mods and scripts; textures 248 MB of 12011 MB video memory.
+[19:46:33.740] [Warning:Unity Log] BoxCollider does not support negative scale or size.
+   (seen 3 times in total)
+[19:48:14.538] [Warning:HarmonyX] AccessTools.Field: Could not find field for type Photon.Realtime.Player and name ActorNumber
+[19:51:43.518] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[19:52:13.562] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[19:55:01.892] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 14' peaked at 114 messages/s (flood limit 500); most data from one player 26 KB/s (limit 100); 0 messages dropped.
+[19:55:01.997] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[19:55:02.059] [Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[19:55:02.137] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[19:56:29.610] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[19:56:29.698] [Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[19:56:29.757] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[19:56:30.091] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 14' peaked at 127 messages/s (flood limit 500); most data from one player 16 KB/s (limit 100); 0 messages dropped.
+[19:56:52.510] [Info   :LateJoinPlus] Waited 0.1 s for Player 14's Steam ID before loading their upgrades and name tag.
+[19:56:52.598] [Info   :LateJoinPlus] Waited 0.1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[19:56:52.679] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[19:56:53.116] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 14' peaked at 78 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[19:56:56.442] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBombThrower and name feetTransform
+[19:56:56.464] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyBirthdayBoy and name feetTransform
+   (seen 3 times in total)
+[20:03:28.775] [Info   :Unity Log] leaving photon
+[20:03:28.808] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[20:03:28.810] [Info   :Unity Log] Leave to Main Menu
+[20:03:38.460] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[20:05:17.328] [Warning:Unity Log] [2026-12-16T02:05:17] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Headset Microphone (CORSAIR HS80 RGB Wireless Gaming Headset)
+[20:05:17.487] [Warning:Unity Log] Received RPC "SetupCosmeticsRPC" for viewID 7086 but this PhotonView does not exist! Was remote PV. Owner called. By: #07 'Player 17' Maybe GO was destroyed but RPC not cleaned up.
+[20:05:17.487] [Warning:Unity Log] Received RPC "SetupColorsRPC" for viewID 7086 but this PhotonView does not exist! Was remote PV. Owner called. By: #07 'Player 17' Maybe GO was destroyed but RPC not cleaned up.
+[20:05:17.487] [Warning:Unity Log] Received RPC "SetupCosmeticsRPC" for viewID 1376 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 17' Maybe GO was destroyed but RPC not cleaned up.
+[20:05:17.487] [Warning:Unity Log] Received RPC "SetupColorsRPC" for viewID 1376 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 17' Maybe GO was destroyed but RPC not cleaned up.
+[20:05:18.016] [Info   :LateJoinPlus] Waited 0.1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[20:05:18.129] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:18.129] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:18.129] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:18.129] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 17' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:18.130] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #21, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:18.130] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #22, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:05:19.065] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyHunter and name feetTransform
+   (seen 2 times in total)
+[20:05:19.140] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyOogly and name feetTransform
+[20:05:19.141] [Warning:HarmonyX] AccessTools.Field: Could not find field for type EnemyDebugGUI and name feetTransform
+[20:05:19.182] [Warning:HarmonyX] AccessTools.Field: Could not find field for type GameEventObjectSwap and name feetTransform
+[20:05:19.288] [Info   :LateJoinPlus] The host has not sent 13 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[20:05:19.385] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 7' (player #1) (to object 1482): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[20:05:19.552] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[20:05:19.552] [Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+[20:05:19.651] [Info   :LateJoinPlus] [Moderators] Roles from the host: 0 moderator(s), 0 protected, 2 with LateJoinPlus.
+[20:05:20.300] [Info   :LateJoinPlus] Host room connections received: 13 matched our estimate, 0 corrected to the host's.
+[20:05:39.770] [Info   :LateJoinPlus] Timing: game memory 2941 MB of 32520 MB, 109 MB of it from mods and scripts; textures 338 MB of 12011 MB video memory.
