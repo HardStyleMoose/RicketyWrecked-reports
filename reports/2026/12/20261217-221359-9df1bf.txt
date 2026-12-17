@@ -1,0 +1,662 @@
+LateJoinPlus bug report 20261217-221359-9df1bf
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Shop Dead Forest"
+players: 2
+language: "en-US"
+test: false
+
+Mods (14):
+- "Add Extraction Button" | "DJDarkLucky.AddExtractionButton" | "0.2.0"
+- "EnemyHealthBar" | "DarkSpider90.EnemyHealthBar" | "1.2.0"
+- "REPOLib" | "REPOLib" | "4.5.2"
+- "ALL Shop Items spawn in Level" | "REPO_All_Shop_Items_in_Level" | "1.1.0"
+- "Valuable Tracker" | "ValuableTracker" | "1.0.10"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "REPO Command Console" | "com.jameskieley.repo.commandconsole" | "2.3.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.4.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Enemy/Valuable Spawn Manager" | "soundedsquash.spawnmanager" | "[ip]"
+- "CarryFriend" | "zichen.carryfriend" | "1.0.5"
+- "SaveKeeper" | "zichen.savekeeper" | "1.4.0"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Plain
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 6
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: 12th Gen Intel(R) Core(TM) i7-12700H (20 threads)
+Memory: 65245 MB
+Graphics: NVIDIA GeForce RTX 3060 Laptop GPU (5994 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 2878 ms
+Most memory this game: 5454 MB
+Most texture memory this game: 1198 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (30):
+  EnemyDirector.Start: soundedsquash.spawnmanager (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  GameDirector.Update: harmony-auto-64936b70-906c-4e7b-aa98-7c7115ceb3ed (postfix), zichen.savekeeper.patch (postfix)
+  LevelGenerator.GenerateDone: harmony-auto-64936b70-906c-4e7b-aa98-7c7115ceb3ed (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  MenuAPI.CreateREPOButton: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOInputField: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOLabel: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOSlider: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOSlider: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOSlider: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOSlider: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  MenuAPI.CreateREPOToggle: zichen.carryfriend (postfix), zichen.savekeeper.patch (postfix)
+  NetworkConnect.OnConnectedToMaster: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (postfix)
+  NetworkConnect.OnJoinRoomFailed: ricketywrecked.repo.fixes (prefix), zichen.savekeeper.patch (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), zichen.savekeeper.patch (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: ricketywrecked.repo.latejoinplus (postfix), zichen.savekeeper.patch (postfix)
+  PlayerAvatar.Revive: zichen.savekeeper.patch (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), zichen.carryfriend (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix), zichen.carryfriend (postfix)
+  PlayerHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.Awake: soundedsquash.spawnmanager (prefix), REPOLib (postfix)
+  RunManager.ChangeLevel: REPO_All_Shop_Items_in_Level (prefix), ricketywrecked.repo.latejoinplus (prefix), soundedsquash.spawnmanager (prefix), Vippy.SharedUpgradesPlus (prefix), zichen.savekeeper.patch (prefix), REPO_All_Shop_Items_in_Level (postfix), harmony-auto-64936b70-906c-4e7b-aa98-7c7115ceb3ed (postfix), Vippy.SharedUpgradesPlus (postfix), zichen.savekeeper.patch (postfix)
+  RunManager.RestartScene: ricketywrecked.repo.latejoinplus (prefix), zichen.savekeeper.patch (prefix), zichen.savekeeper.patch (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.LoadGame: Vippy.SharedUpgradesPlus (postfix), zichen.savekeeper.patch (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 13):
+  21:53:02 an error from HarmonyX
+  21:53:03 an error from Unity Log
+  22:01:46 an error from Unity Log
+  22:05:16 Level 'Level - Arctic'
+  22:06:58 an error from Unity Log
+  22:12:49 an error from Unity Log
+  22:25:13 an error from Add Extraction Button
+  22:25:13 an error from Add Extraction Button
+  22:27:01 Level 'Level - Desert'
+  22:39:48 an error from Unity Log
+  22:40:50 an error from Unity Log
+  22:41:49 Level 'Level - Manor'
+  23:00:29 Level change waited 275 s for everyone's results screen; the last to finish: Player 2, Player 5 (267 s after the others).
+(end of settings)
+[Warning:  HarmonyX] AccessTools.Method: Could not find method for type ValuableDirector and name Spawn and parameters 
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 2648 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1131 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 2878 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1852 MB of 65245 MB, 80 MB of it from mods and scripts; textures 179 MB of 5994 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 12 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.1 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-17T20:54:46] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] FR CHILL !!!+18!!!'; as typed: 'FR CHILL !!!+18!!!'.
+[Info   :LateJoinPlus] Player 2 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 2 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :LateJoinPlus] [Admin] Player 2's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 2 holds no moderator key of ours.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Timing: game memory 2394 MB of 65245 MB, 83 MB of it from mods and scripts; textures 220 MB of 5994 MB video memory.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 36 messages (about 118 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 25 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 38 messages (about 96 bytes each).
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 9 times in total)
+[Info   :LateJoinPlus] Timing: game memory 2856 MB of 65245 MB, 97 MB of it from mods and scripts; textures 777 MB of 5994 MB video memory.
+[Info   :LateJoinPlus] [Run] Run started at once (Shift-click).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 12' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Late joiner Player 7 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 7 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 7 finished loading in 7.6 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 4 explored room(s) on Player 7's map (31 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 7' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 33 messages (about 156 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 7 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 12 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 12 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 12 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 10 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 10 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 12 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 12's map (54 messages).
+[Info   :LateJoinPlus] Late joiner Player 10 finished loading in 9.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 11 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 10's map (53 messages).
+[Warning:LateJoinPlus] Your lobby is full: 6 players, and LJ+ menu > Max Players is 6. Full lobbies don't show in the server list and refuse new players. Raise Max Players (up to 20) to let more in.
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 11 (without LateJoinPlus).
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 6 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 34 messages (about 160 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 28 messages (about 158 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 11 finished loading in 21.4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 11's map (53 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #7' (player #7, Steam ID unknown), first 30 s: busiest second 1 KB in 14 messages (about 141 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 6 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 6 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 6 finished loading in 9.2 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 7 explored room(s) on Player 6's map (54 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 6' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Timing: game memory 3610 MB of 65245 MB, 105 MB of it from mods and scripts; textures 980 MB of 5994 MB video memory.
+[Warning: Unity Log] Received RPC "GrabEndedRPC" for viewID 1026 but this PhotonView does not exist! View was/is ours. Remote called. By: #02 'Player 2'
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Arctic': OK | joins 5 (0 with LateJoinPlus), loaded 5 (avg 11.0 s, slowest 21.4 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 5 (32 rooms) | extraction: opened for joiner 5, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 4 | slow catch-up steps 1 (slowest 25 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 68 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Menu] Text from Player 2.
+   (seen 13 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Error  : Unity Log] GUI Error: You are pushing more GUIClips than you are popping. Make sure they are balanced.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 7' peaked at 49 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 136 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 136 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Melee Whip/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 139 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 12' Maybe GO was destroyed but RPC not cleaned up.
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 139 but this PhotonView does not exist! Was remote PV. Remote called. By: #05 'Player 12' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 6' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 6's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Melee Whip/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Grenade Stun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 12 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Grenade Stun/1 out of slot 2 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Whip/2 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Warning:SaveKeeper] 检测到单人死亡，已临时阻止存档覆盖。
+   (seen 5 times in total)
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Grenade Stun/1 in slot 2.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 2 when they died: Item Melee Whip(Clone) #223 1.8 m away, floor 0.02 m | state Idle owner 1093 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 2 when they died: Item Melee Whip(Clone) #223 2.6 m away, floor 0.00 m | state Idle owner 1093 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 2 when they died: Item Melee Whip(Clone) #223 3.3 m away, floor 0.02 m | state Idle owner 1093 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Grenade Stun/1 out of slot 2 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 5 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 5 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Melee Whip/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 5 finished loading in 15.4 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 5's map (43 messages).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Melee Whip/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 148 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Melee Whip/1 out of slot 1 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 6 when they died: Item Melee Whip(Clone) #250 2.8 m away, floor 0.02 m | state Idle owner 8024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 6 when they died: Item Melee Whip(Clone) #250 2.6 m away, floor 0.27 m | state Idle owner 8024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 6 when they died: Item Melee Whip(Clone) #250 2.7 m away, floor 0.02 m | state Idle owner 8024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Player 5 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning: Unity Log] Received RPC "GrabEndedRPC" for viewID 1117 but this PhotonView does not exist! View was/is ours. Remote called. By: #04 'Player 7'
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=True, level menu=True, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 5 when they died: Item Drone Torque(Clone) #251 2.1 m away, floor 1.23 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 5 when they died: Item Drone Torque(Clone) #251 2.1 m away, floor 0.04 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 5 when they died: Item Drone Torque(Clone) #251 2.4 m away, floor 0.12 m | state Idle | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Melee Whip/1 out of slot 2 (1.4 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Melee Whip/1 in slot 2.
+[Error  :Add Extraction Button] No safe floor placement was found at 'Extraction Point': no fully supported collision-free candidate was found; proxyOffsets=center=(0, 0.491, -0.282), size=(0.785, 0.961, 0.504), rejections=[entrance left: support height varies by 0.066m across the footprint [center=0.06@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-left=0.029@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-right=0.027@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-left=0.093@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.091@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; entrance right: support height varies by 0.066m across the footprint [center=0.052@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-left=0.022@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-right=0.02@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-left=0.085@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.083@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; entrance left +0.2m: support height varies by 0.063m across the footprint [center=0.03@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-left=0@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Sand Floor/Floor Desert 1x1 (3)', near-right=0@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Sand Floor/Floor Desert 1x1 (3)', far-left=0.063@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.061@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; entrance right +0.2m: support height varies by 0.087m across the footprint [center=0.023@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-left=0@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Sand Floor/Floor Desert 1x1 (3)', near-right=0.087@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Shack Floor/Floor Desert Shack 1x1 COMBINED (1)/NavMesh Box', far-left=0.055@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.053@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; entrance left +0.4m: support height varies by 0.05m across the footprint [center=0@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', near-left=0.05@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Shack Floor/Floor Desert Shack 0.5x0.5 COMBINED (3)/NavMesh Box', near-right=0.05@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Shack Floor/Floor Desert Shack 0.5x0.5 COMBINED (3)/NavMesh Box', far-left=0.033@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.031@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; entrance right +0.4m: support height varies by 0.087m across the footprint [center=0@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Sand Floor/Floor Desert 1x1 (3)', near-left=0.087@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Shack Floor/Floor Desert Shack 1x1 COMBINED (1)/NavMesh Box', near-right=0.087@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Level ------------/Floor/Shack Floor/Floor Desert Shack 1x1 COMBINED (1)/NavMesh Box', far-left=0.025@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh', far-right=0.023@'Level/Module - Desert - E - 1 - Lone Cowboy (Clone)/---- Dependencies ----/Extraction Point/Scale/Platform/Extraction point/Colliders/Ramp/Ramp Mesh']; left side 0.25: support probe 'center' found no usable floor; right side 0.25: support probe 'center' found no usable floor; left side 0.65: support probe 'center' found no usable floor; right side 0.65: support probe 'near-right' found no usable floor].
+[Error  :Add Extraction Button] Could not create the network clown at 'Extraction Point'. Vanilla extraction remains available while the mod retries.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Drone Torque/1 in slot 3.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/2 out of slot 2 (1.2 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/2 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 8024 but this PhotonView does not exist! Was remote PV. Owner called. By: #08 'Player 6' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Desert': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 15.4 s, slowest 15.4 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (6 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 30 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 7' peaked at 55 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1147 but this PhotonView does not exist! View was/is ours. Remote called. By: #04 'Player 7'
+   (seen 15 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1147 but this PhotonView does not exist! View was/is ours. Remote called. By: #08 'Player 6'
+   (seen 15 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1147 but this PhotonView does not exist! View was/is ours. Remote called. By: #02 'Player 2'
+   (seen 15 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1147 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 5'
+   (seen 15 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1147 but this PhotonView does not exist! View was/is ours. Remote called. By: #06 'Player 10'
+   (seen 15 times in total)
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] An item held by Player 5 when they died is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] Timing: game memory 4138 MB of 65245 MB, 122 MB of it from mods and scripts; textures 1150 MB of 5994 MB video memory.
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 6 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 7' peaked at 57 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 2's Item Melee Whip/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 7's Item Drone Torque/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Drone Torque/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 7' peaked at 42 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 2's Item Melee Whip/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 6's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 1211 but this PhotonView does not exist! View was/is ours. Remote called. By: #06 'Player 10'
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 1211 but this PhotonView does not exist! View was/is ours. Remote called. By: #06 'Player 10'
+[Warning: Unity Log] Received RPC "GrabStartedRPC" for viewID 1211 but this PhotonView does not exist! View was/is ours. Remote called. By: #06 'Player 10'
+[Info   :LateJoinPlus] [Slots] Player 7's slot 2 should hold an item from before, but there's no such item on this level.
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning:SaveKeeper] 已阻止多人全灭后的存档覆盖: REPO_SAVE_2026_12_17_21_54_41
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 10' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.4 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 6 put Item Orb Zero Gravity/1 in slot 2.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 1239 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 5'
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 1239 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 5'
+[Warning: Unity Log] Received RPC "GrabStartedRPC" for viewID 1239 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 5'
+[Info   :Lobby Guard] [Lobby Guard] You kicked 'Player 10' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] Player 6 took Item Gun Handgun/1 out of slot 1 (1.9 m away, 1.5 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] You kicked 'Player 6' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Slots] LateJoinPlus dropped Player 6's Item Orb Zero Gravity/1 from slot 2: they're no longer here.
+[Info   :LateJoinPlus] Dropped 1 item(s) left in the inventory of a player who is no longer here where they last stood.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 10 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 10 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 10 finished loading in 11.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 3 explored room(s) on Player 10's map (22 messages).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Mine Shockwave/1 in slot 2.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 147 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 10 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Mine Shockwave/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 9 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 9 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 9 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 9's map (47 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 9' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 32 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Warning:Lobby Guard] [Lobby Guard] You banned 'Player 9' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill You: done - You was killed.
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 4 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 4 (without LateJoinPlus).
+[Info   :LateJoinPlus] Ignored a request to start extraction point 462 (requested by a player): it is Complete, not ready. Starting it would have locked every other extraction point for the rest of the level (prevented).
+[Info   :LateJoinPlus] Late joiner Player 4 finished loading in 7.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 6 explored room(s) on Player 4's map (44 messages).
+[Info   :LateJoinPlus] Player 4 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Drone Torque/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Error  : Unity Log] RPC method 'RPC_RequestEquip(Int32, Int32)' not found on object with PhotonView 562. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 5 times in total)
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 2 when they died: Rigidbody #557 1.9 m away, floor 0.02 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 2 when they died: Rigidbody #557 1.9 m away, floor 0.02 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Gun Handgun/1 out of slot 2 (1.4 m away, 1.3 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 37 messages (about 146 bytes each).
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 2 when they died: Rigidbody #557 2.1 m away, floor 0.03 m | state - | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Warning: Unity Log] Item Item Health Pack Small/1 already exists in the dictionary
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Late joiner Player 8 connected (level Level - Manor). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 8 (without LateJoinPlus).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Gun Handgun/1 out of slot 2 (1.7 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] Not waiting for Player 8 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (5 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 6 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 0 KB in 5 messages (about 144 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Added Player 4 ([steamid]) to your block list.
+[Warning:Lobby Guard] [Lobby Guard] You banned 'Player 4' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]) and added them to your block list.
+[Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 4 (0 with LateJoinPlus), loaded 3 (avg 9.1 s, slowest 11.8 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 3 (15 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 1, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 2, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 4 | slow catch-up steps 4 (slowest 37 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 60 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host heal Player 2: done - Healed Player 2.
+[Info   :LateJoinPlus] [Admin] Host heal Player 5: done - Healed Player 5.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] 2 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Torque/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host heal Player 7: done - Healed Player 7.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Valuable Tracker/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Valuable Tracker/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Valuable Tracker/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/1 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Drone Torque/1 out of slot 2 (1.8 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Torque/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Inflatable Hammer/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (0.6 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Torque/1 out of slot 3 (0.5 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Torque/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Melee Whip/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 7 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 7 when they died: Item Melee Whip(Clone) #679 1.3 m away, floor 0.00 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 7's Item Valuable Tracker/1 was forced out of slot 2, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 7 when they died: Item Melee Whip(Clone) #679 2.1 m away, floor 0.01 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Valuable Tracker(Clone) #701 0.5 m away, floor 2.01 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Valuable Tracker(Clone) #701 3.7 m away, floor 0.02 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 7 when they died: Item Melee Whip(Clone) #679 6.6 m away, floor 0.03 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Valuable Tracker(Clone) #701 2.3 m away, floor 0.02 m | state Idle owner 4059 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Torque/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Inflatable Hammer/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.8 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Whip/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Whip/1 out of slot 3 (2.3 m away, 2.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Whip/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Whip/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Whip/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.0 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Staff Torque/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Melee Inflatable Hammer/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Inflatable Hammer/1 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.8 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Melee Inflatable Hammer/1 out of slot 2 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Melee Inflatable Hammer/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Drone Torque/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Orb Zero Gravity/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 put Item Valuable Tracker/1 in slot 3.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.0 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Staff Torque/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Staff Torque/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Tranq/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Orb Zero Gravity/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Drone Torque/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 7 took Item Valuable Tracker/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Tranq/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/1 out of slot 2 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (3 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning: Unity Log] [2026-12-17T21:59:49] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 9 not found when trying to remove
+[Info   : Unity Log] leaving photon
+[Warning: Unity Log] RaiseEvent(201) failed. Your event is not being sent! Check if your are in a Room
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Run] Level change waited 275 s for everyone's results screen; the last to finish: Player 2, Player 5 (267 s after the others).
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Report] Session (3 level(s) with activity): OK | joins 10 (0 with LateJoinPlus), loaded 9 (avg 10.9 s, slowest 21.4 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 9 (53 rooms) | extraction: opened for joiner 8, already had it 0, softlocks prevented 1, auto-presses ignored 7 | Lobby Guard: blocked 0, banned 2, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 9 | slow catch-up steps 6 (slowest 37 ms)
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:SaveKeeper] 已保存公开房间名: REPO_SAVE_2026_12_17_21_54_41 -> FR - CHILL !!+18!!
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] [2026-12-17T22:01:26] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] FR - CHILL !!+18!!'; as typed: 'FR - CHILL !!+18!!'.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Player 2 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 2 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Player 2's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 2 holds no moderator key of ours.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :Lobby Guard] [Lobby Guard] Added Player 6 ([steamid]) to your block list.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 36 messages (about 117 bytes each).
+[Info   :LateJoinPlus] [Admin] Host crown Player 2: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Upgrades page for Player 2 (game id ok): Health 2, Stamina 5, Speed 1, Strength 2, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Host money: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 2' peaked at 40 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
