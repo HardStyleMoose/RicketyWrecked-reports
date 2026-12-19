@@ -1,0 +1,558 @@
+LateJoinPlus bug report 20261219-060541-abd40a
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "crash"
+description: ""
+role: "host"
+level: "Level - Shop Harbor"
+players: 1
+language: "en-US"
+test: false
+
+Mods (13):
+- "EnemyOrbMerge" | "REPOJP.EnemyOrbMerge" | "4.0.0"
+- "ExtractionAutoRevive" | "REPOJP.ExtractionAutoRevive" | "4.0.1"
+- "REPOLib" | "REPOLib" | "4.5.2"
+- "Remove Monster Orb Cap" | "RavenMother.OrbCap" | "1.0.2"
+- "EXTRA SHOP ITEMS" | "Rehaan.ExtraShopItems" | "1.0.0"
+- "WeaponUpgrades" | "carlmarks.WeaponUpgrades" | "1.0"
+- "JumpscareFoxy" | "com.olivr.jumpscareFoxy" | "1.6.2"
+- "REPO Enemy Health Bar" | "com.sangbigye.repo.enemyhealthbar" | "1.0.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "RepoMenu" | "repo.menu" | "0.0.5"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Enemy/Valuable Spawn Manager" | "soundedsquash.spawnmanager" | "[ip]"
+
+Log:
+Player picked: Crash or error
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = false
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 11
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 5625U with Radeon Graphics  (12 threads)
+Memory: 15711 MB
+Graphics: AMD Radeon (TM) Graphics (7855 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 7879 ms
+Most memory this game: 4941 MB
+Most texture memory this game: 733 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Who patches the methods in this log's errors:
+  EnemyHealth.DeathImpulseRPC: repomenu.rules (postfix)
+  PhotonNetwork.InstantiateRoomObject: ricketywrecked.repo.latejoinplus (postfix)
+  PhotonNetwork.RPC: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (19):
+  HurtCollider.EnemyHurt: carlmarks.WeaponUpgrades (transpiler), repomenu.rules (prefix)
+  ShopManager.GetAllItemsFromStatsManager: carlmarks.WeaponUpgrades (transpiler), Rehaan.ExtraShopItems (postfix)
+  EnemyDirector.Start: soundedsquash.spawnmanager (postfix), ricketywrecked.repo.fixes (finalizer)
+  EnemyHealth.DeathRPC: com.sangbigye.repo.enemyhealthbar (postfix), repomenu.rules (postfix)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), com.sangbigye.repo.enemyhealthbar (postfix)
+  EnemyStateChaseBegin.Update: repomenu.rules (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: repomenu.rules (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), repomenu.rules (postfix)
+  PlayerHealth.Hurt: repomenu.rules (prefix), ricketywrecked.repo.latejoinplus (prefix), repomenu.rules (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TruckPopulateItemVolumes: ricketywrecked.repo.fixes (prefix), carlmarks.WeaponUpgrades (postfix), ricketywrecked.repo.fixes (postfix)
+  RunManager.Awake: soundedsquash.spawnmanager (prefix), REPOLib (postfix)
+  RunManager.ChangeLevel: REPOJP.ExtractionAutoRevive (prefix), ricketywrecked.repo.latejoinplus (prefix), soundedsquash.spawnmanager (prefix)
+  RunManager.RestartScene: REPOJP.ExtractionAutoRevive (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+Timeline (last 56):
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:14:59 an error from Unity Log
+  12:17:18 an error from Unity Log
+  12:17:29 an error from Unity Log
+  12:18:44 an error from Unity Log
+  12:20:19 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:45 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:46 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:47 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:48 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:49 an error from Unity Log
+  12:52:50 an error from Unity Log
+  12:53:00 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Warning:EXTRA SHOP ITEMS] Another mod that also fills the shop is active: WeaponUpgrades. Two shop mods at once can put items on top of each other or fight over the numbers. EXTRA SHOP ITEMS leaves the shop alone for now (setting 'Make Room For Other Shop Mods'). Turn one of the two mods off for the best result.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 3339 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1984 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 5231 ms, 5 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1715 MB of 15711 MB, 71 MB of it from mods and scripts; textures 179 MB of 7855 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 25 ms and 17 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 3.7 ms (13 fonts).
+[Info   :LateJoinPlus] Timing: slowest frame so far 7879 ms, 13 s after start.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] Timing: game memory 2296 MB of 15711 MB, 78 MB of it from mods and scripts; textures 276 MB of 7855 MB video memory.
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] Timing: game memory 3402 MB of 15711 MB, 84 MB of it from mods and scripts; textures 545 MB of 7855 MB video memory.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Timing: game memory 2806 MB of 15711 MB, 76 MB of it from mods and scripts; textures 415 MB of 7855 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-19T04:59:26] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] PLAY'; as typed: 'PLAY'.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] RaiseEvent(231) failed. Your event is not being sent! Check if your are in a Room and the eventCode must be less than 200 (0..199).
+   (seen 42792 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Stun Upgrade' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] Timing: game memory 3352 MB of 15711 MB, 96 MB of it from mods and scripts; textures 616 MB of 7855 MB video memory.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Health for You: 0 -> 30; max health on the host 100.00 -> 700.00 (expected 700.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 30.
+[Info   :LateJoinPlus] [Admin] Host upgrade You: not done - You already has that.
+[Info   :LateJoinPlus] [Admin] Health for You: 30 -> 0; max health on the host 700.00 -> 100.00 (expected 100.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 0.
+[Info   :LateJoinPlus] [Admin] Health for You: 0 -> 30; max health on the host 100.00 -> 700.00 (expected 700.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 30.
+[Info   :LateJoinPlus] [Admin] Health for You: 30 -> 0; max health on the host 700.00 -> 100.00 (expected 100.00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 0.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] You's Health went from 0 to 1: they used an upgrade.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:LateJoinPlus] [Admin] You's Health went back up to 6 after it was lowered to 1 (another mod's upgrade command). Mods that change upgrades: none found.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Battery Upgrade' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 13' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Warning: Unity Log] [2026-12-19T05:09:53] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 4 not found when trying to remove
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] PLAY'; as typed: 'PLAY'.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings (as host).
+   (seen 12 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Warning: Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_19_12_10_30
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 16' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0.1 s for Player 16's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-19T05:14:57] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 6008 found. Remote voice p#6 v#1 not linked.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] Failed to find a PhotonView with ID=138 for incoming OwnershipUpdate event (newOwnerActorNumber=1), sender=1. If you load scenes, make sure to pause the message queue.
+   (seen 11 times in total)
+[Warning: Unity Log] Received RPC "ModuleConnectionSetRPC" for viewID 48 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 16' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 9 times in total)
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Warning:LateJoinPlus] Joined mid-level: the host's late-join mod set up 1 level piece(s) that never reached this game (no floors or walls there). Nothing on this side can rebuild them; the next level loads fresh.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 15' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 8 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 15' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 34 messages (about 86 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 3' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 32 messages (about 83 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 14' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 14' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 97 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 31 messages (about 85 bytes each).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] [2026-12-19T05:24:03] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] PLAY'; as typed: 'PLAY'.
+[Info   :LateJoinPlus] Lobby is now friends and invites only.
+[Info   :LateJoinPlus] Lobby is now invites only.
+[Info   :LateJoinPlus] Lobby is now closed to new players.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (started now by the host).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Lifesteal Upgra' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Damage Upgrade' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=True, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] Timing: game memory 3912 MB of 15711 MB, 146 MB of it from mods and scripts; textures 601 MB of 7855 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Error  : Unity Log] System.Exception: AllocateViewID() failed. The room (user 0) is out of 'room' viewIDs. It seems all available are in use.
+  at Photon.Pun.PhotonNetwork.AllocateViewID (System.Int32 ownerId) [0x00057] in <80c2d2b358a24fef9466c5da0999ef7b>:0 
+  at Photon.Pun.PhotonNetwork.NetworkInstantiate (Photon.Pun.InstantiateParameters parameters, System.Boolean roomObject, System.Boolean instantiateEvent) [0x000df] in <80c2d2b358a24fef9466c5da0999ef7b>:0 
+  at (wrapper dynamic-method) Photon.Pun.PhotonNetwork.DMD<Photon.Pun.PhotonNetwork::InstantiateRoomObject>(string,UnityEngine.Vector3,UnityEngine.Quaternion,byte,object[])
+  at DebugCommandHandler.<Start>b__56_62 (System.Boolean isDebugConsole, System.String[] args) [0x00131] in <96f57d40dcbf47f69f2dc2b21df972b3>:0 
+  at DebugCommandHandler.Execute (System.String input, System.Boolean isDebugConsole) [0x0006a] in <96f57d40dcbf47f69f2dc2b21df972b3>:0 
+   (seen 87 times in total)
+[Error  : Unity Log] Exception: AllocateViewID() failed. The room (user 0) is out of 'room' viewIDs. It seems all available are in use.
+Stack trace:
+Photon.Pun.PhotonNetwork.AllocateViewID (System.Int32 ownerId) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.NetworkInstantiate (Photon.Pun.InstantiateParameters parameters, System.Boolean roomObject, System.Boolean instantiateEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Pun.PhotonNetwork.DMD<Photon.Pun.PhotonNetwork::InstantiateRoomObject>(string,UnityEngine.Vector3,UnityEngine.Quaternion,byte,object[])
+EnemyParent.Despawn () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+EnemyAnimal.OnDeath () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:0)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:0)
+(wrapper dynamic-method) EnemyHealth.DMD<EnemyHealth::DeathImpulseRPC>(EnemyHealth,Photon.Pun.PhotonMessageInfo)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Pun.PhotonNetwork.DMD<Photon.Pun.PhotonNetwork::RPC>(Photon.Pun.PhotonView,string,Photon.Pun.RpcTarget,Photon.Realtime.Player,bool,object[])
+Photon.Pun.PhotonNetwork.RPC (Photon.Pun.PhotonView view, System.String methodName, Photon.Pun.RpcTarget target, System.Boolean encrypt, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonView.RPC (System.String methodName, Photon.Pun.RpcTarget target, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+EnemyHealth.Update () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+   (seen 9 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 1 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+=== Previous game session ===
+[11:35:46.484] [Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[11:35:49.971] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[11:35:50.510] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[11:35:51.274] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[11:35:51.275] [Warning:HarmonyX] AccessTools.Method: type is null
+[11:35:57.560] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[11:35:57.568] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[11:35:57.569] [Info   :LateJoinPlus] Timing: start-up took 3228 ms.
+[11:35:57.570] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[11:35:57.570] [Info   :LateJoinPlus] Timing: late patches took 1858 ms.
+[11:35:57.649] [Warning:Unity Log] Unable to load font face for [] font asset.
+[11:36:00.073] [Info   :LateJoinPlus] Timing: slowest frame so far 5105 ms, 5 s after start.
+[11:36:00.074] [Info   :LateJoinPlus] Timing: game memory 1939 MB of 15711 MB, 84 MB of it from mods and scripts; textures 219 MB of 7855 MB video memory.
+[11:36:00.074] [Info   :LateJoinPlus] Timing: Chinese font set-up took 30 ms and 1 MB.
+[11:36:00.074] [Info   :LateJoinPlus] Timing: the 3-second font scan took 4.6 ms (14 fonts).
+[11:36:01.593] [Info   :LateJoinPlus] Timing: slowest frame so far 8146 ms, 13 s after start.
+[11:36:02.100] [Warning:REPOLib] Level "Level - PAC-Maze" does not have any valuable presets! Adding generic preset.
+[11:36:02.124] [Error  :REPOLib] Bundle skrek contains no mods!
+[11:36:13.052] [Info   :Unity Log] leaving photon
+[11:36:13.057] [Info   :Unity Log] Leave to Main Menu
+[11:36:21.921] [Info   :LateJoinPlus] Timing: game memory 2737 MB of 15711 MB, 82 MB of it from mods and scripts; textures 437 MB of 7855 MB video memory.
+[11:36:25.533] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview.
+   (seen 3 times in total)
+[11:37:39.555] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: History.
+[11:37:49.944] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List.
+[11:37:51.901] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings.
+[11:41:12.232] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[11:41:17.002] [Info   :LateJoinPlus] [Phone] Key P: blocked (room=False, moderation=True, admin=False, menu=False, level menu=True, typing=True).
+   (seen 2 times in total)
+[11:41:45.812] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[11:41:45.812] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[11:41:46.149] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[11:41:46.159] [Warning:Unity Log] [2026-12-19T04:41:46] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[11:41:46.524] [Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] PLAY'; as typed: 'PLAY'.
+[11:42:07.984] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:12.930] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[11:42:15.066] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:15.711] [Info   :LateJoinPlus] [Moderators] Status: host; moderators here: none; with LateJoinPlus: 0; run starts in 0:05.
+[11:42:20.099] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[11:42:22.553] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:24.999] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 3 times in total)
+[11:42:27.589] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[11:42:34.686] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:39.728] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[11:42:41.387] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:41.894] [Info   :LateJoinPlus] [Run] Run start called off by You.
+[11:42:41.894] [Info   :LateJoinPlus] [Run] You asked to cancel: Called off.
+[11:42:46.177] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:47.136] [Info   :LateJoinPlus] [Run] Run start called off by the host.
+[11:42:48.757] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:42:50.004] [Error  :Unity Log] RPC method 'ModdedSetModelRPC(Int32)' not found on object with PhotonView 2002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[11:42:50.130] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:42:50.357] [Info   :LateJoinPlus] [Run] Run start called off by the host.
+[11:42:55.573] [Error  :Unity Log] RPC method 'TriggerSpecialIdleRPC()' not found on object with PhotonView 2002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[11:42:59.234] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:42:59.563] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'TriggerSpecialIdleRPC' messages from 'Player 2' (player #2) (to object 2002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:43:00.763] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'ModdedSetModelRPC' messages from 'Player 2' (player #2) (to object 2002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:43:06.007] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 2 times in total)
+[11:43:15.175] [Error  :Unity Log] RPC method 'UpdateAllDecorationsCompressed(Byte[], String[], String[], Byte[])' not found on object with PhotonView 4002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[11:43:15.437] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:43:15.967] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'UpdateAllDecorationsCompressed' messages from 'Player 4' (player #4) (to object 4002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:43:18.421] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+[11:43:19.328] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+[11:43:19.491] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 97 bytes each).
+[11:43:20.709] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings (as host).
+[11:43:29.623] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 8' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 30 messages (about 121 bytes each).
+[11:43:30.243] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[11:43:35.246] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[11:43:37.172] [Info   :LateJoinPlus] [Run] Run started at once (Shift-click).
+[11:43:38.220] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[11:43:39.058] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[11:43:41.862] [Info   :LateJoinPlus] [Report] Level 'Level - Lobby Menu': OK | joins 0 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 0
+[11:43:41.900] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[11:43:42.015] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 8' peaked at 37 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[11:43:42.078] [Info   :LateJoinPlus] Waited 0.1 s for Player 8's Steam ID before loading their upgrades and name tag.
+[11:43:42.125] [Info   :LateJoinPlus] Waited 0.1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[11:43:42.198] [Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[11:43:44.989] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 8 KB in 92 messages (about 94 bytes each).
+[11:43:48.439] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/A' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:48.466] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Bananas' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:48.466] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/strawberry' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:48.523] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/N' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:48.572] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Health' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:48.573] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Life' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:43:49.738] [Warning:Unity Log] [2026-12-19T04:43:49] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 3 not found when trying to remove
+   (seen 4 times in total)
+[11:43:50.347] [Error  :Unity Log] RuntimeNavMeshBuilder: Source mesh berry is skipped because it does not allow read access
+[11:43:51.759] [Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: rooms, 3.6 s from the first player to the last, Player 2.
+[11:43:51.882] [Error  :Unity Log] Concave Mesh Colliders are not supported when used with dynamic Rigidbody GameObjects.
+   (seen 3 times in total)
+[11:43:52.158] [Info   :LateJoinPlus] Timing: game memory 3705 MB of 15711 MB, 122 MB of it from mods and scripts; textures 684 MB of 7855 MB video memory.
+[11:43:55.378] [Warning:Unity Log] RaiseEvent(231) failed. Your event is not being sent! Check if your are in a Room and the eventCode must be less than 200 (0..199).
+   (seen 13 times in total)
+[11:44:18.910] [Info   :LateJoinPlus] Late joiner Player 2 connected (level Level - Wizard). Catching them up.
+[11:44:19.705] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:44:21.956] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 2 (without LateJoinPlus).
+[11:44:27.342] [Info   :LateJoinPlus] Late joiner Player 2 finished loading in 8.4 s (without LateJoinPlus).
+[11:44:28.683] [Info   :LateJoinPlus] Uncovered 1 explored room(s) on Player 2's map (6 messages).
+[11:44:44.824] [Error  :Unity Log] RPC method 'SetExpressionRPC(Int32)' not found on object with PhotonView 5002. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[11:44:45.741] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetExpressionRPC' messages from 'Player 2' (player #5) (to object 5002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:44:49.306] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 147 bytes each).
+[11:44:50.844] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'TriggerSpecialIdleRPC' messages from 'Player 2' (player #5) (to object 5002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:44:58.950] [Info   :LateJoinPlus] Late joiner Player 10 connected (level Level - Wizard). Catching them up.
+[11:44:59.454] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 10' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:45:00.550] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'ModdedSetModelRPC' messages from 'Player 2' (player #5) (to object 5002): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[11:45:02.020] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 10 (without LateJoinPlus).
+[11:45:06.662] [Info   :LateJoinPlus] Late joiner Player 10 finished loading in 7.7 s (without LateJoinPlus).
+[11:45:08.423] [Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 10's map (11 messages).
+[11:45:29.828] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 10' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 31 messages (about 171 bytes each).
+[11:47:12.442] [Info   :LateJoinPlus] Late joiner Player 9 connected (level Level - Wizard). Catching them up.
+[11:47:13.463] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[11:47:15.462] [Info   :LateJoinPlus] Not waiting for Player 9 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[11:47:22.450] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (2 on the results screen, 0 loading, 2 ready); the players panel is up.
+[11:47:23.050] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 2 times in total)
+[11:47:23.752] [Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 10 (0 s after the others).
+[11:47:23.805] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[11:47:23.985] [Warning:Unity Log] Received RPC "OnScreenPlayerUpdateRPC" for viewID 111 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[11:47:24.109] [Warning:Unity Log] Received RPC "GroundingPoseSyncRequestRPC" for viewID 111 but this PhotonView does not exist! Was remote PV. Remote called. By: #07 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[11:47:24.846] [Warning:Unity Log] Received RPC "OverrideDisableSpecialGrabPowersSetRPC" for viewID 7002 but this PhotonView does not exist! Was remote PV. Owner called. By: #07 'Player 9' Maybe GO was destroyed but RPC not cleaned up.
+[11:47:25.227] [Warning:REPOLib] Failed to register network prefab "Level/Shop/Modules/Module - Shop - DE - Solo Wheel". Prefab is already registered.
+[11:47:25.265] [Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 3 (0 with LateJoinPlus), loaded 2 (avg 8.1 s, slowest 8.4 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 2 (3 rooms) | extraction: opened for joiner 1, already had it 1, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 3 | slow catch-up steps 2 (slowest 38 ms)
+[11:47:25.281] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[11:47:25.514] [Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[11:47:25.579] [Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[11:47:25.590] [Info   :LateJoinPlus] Waited 0.1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[11:47:25.611] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 107 messages/s (flood limit 500); most data from one player 10 KB/s (limit 100); 0 messages dropped.
+[11:47:26.784] [Warning:Lobby Guard] [Lobby Guard] 'Level/Shop/Modules/Module - Shop' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[11:47:42.951] [Info   :Lobby Guard] [Lobby Guard] Joiner 'player #7' (player #7, Steam ID unknown), first 30 s: busiest second 1 KB in 20 messages (about 80 bytes each).
+[11:47:56.198] [Info   :LateJoinPlus] [Menu] Call phone opened.
+[11:47:56.200] [Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[11:48:05.950] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+[11:48:11.054] [Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+   (seen 4 times in total)
+[11:50:43.019] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
