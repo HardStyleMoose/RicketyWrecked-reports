@@ -1,0 +1,624 @@
+LateJoinPlus bug report 20261220-144010-6faaf8
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "client"
+level: "Level - Museum"
+players: 8
+language: "en-US"
+test: false
+
+Mods (8):
+- "SharePermissions" | "RED.SharePermissions" | "2.53.0"
+- "REPOLib" | "REPOLib" | "4.5.2"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "Crouch Heal 蹲起回血" | "com.yanyan.repo.crouchheal" | "1.2.1"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.4.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 7
+Players/MaxPlayersEnabled = true
+PC: Windows 10  (10.0.19045) 64bit
+CPU: AMD Ryzen 5 1600 Six-Core Processor  (12 threads)
+Memory: 16336 MB
+Graphics: NVIDIA GeForce GTX 1060 6GB (6029 MB, Direct3D11)
+Screen: 2560x1440
+Slowest frame this game: 13984 ms
+Most memory this game: 6815 MB
+Most texture memory this game: 503 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility, SharePermissions.Preloader
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (14):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  MenuButton.OnSelect: ricketywrecked.repo.latejoinplus (prefix), RED.SharePermissions (prefix)
+  MenuManager.PagePopUpTextInput: RED.SharePermissions (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  MenuPageEsc.Start: ricketywrecked.repo.latejoinplus (postfix), RED.SharePermissions (postfix)
+  MenuPlayerListed.Update: ricketywrecked.repo.latejoinplus (prefix), RED.SharePermissions (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkConnect.OnJoinedRoom: RED.SharePermissions (postfix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerLeftRoom: ricketywrecked.repo.latejoinplus (postfix), RED.SharePermissions (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: RED.SharePermissions (prefix), ricketywrecked.repo.latejoinplus (postfix), RED.SharePermissions (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: RED.SharePermissions (postfix), ricketywrecked.repo.fixes (postfix)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), RED.SharePermissions (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 80):
+  23:40:03 an error from Unity Log
+  23:40:03 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:04 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:05 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:06 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:07 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:08 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:09 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:10 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:11 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:12 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:13 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:14 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:15 an error from Unity Log
+  23:40:16 an error from Unity Log
+  23:40:16 an error from Unity Log
+  23:40:16 an error from Unity Log
+  23:40:16 an error from Unity Log
+  23:40:16 an error from Unity Log
+  23:40:16 an error from Unity Log
+(end of settings)
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type REPOConfig.ConfigMenu and name changedEntryValues
+[Warning:  HarmonyX] AccessTools.Field: Could not find field for type REPOConfig.ConfigMenu and name originalEntryValues
+[Warning: Unity Log] [2026-12-20T13:43:53] [Warning] [INIT] [] VoiceLogger object is not found in the scene. Creating one.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 3021 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 2202 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 7818 ms, 8 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1536 MB of 16336 MB, 73 MB of it from mods and scripts; textures 89 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 31 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 2.2 ms (13 fonts).
+[Warning:LateJoinPlus] Key Y is LateJoinPlus's Answer key and also SharePermissions's Voice1on1AcceptKey: one press does both. Change one of them.
+[Warning:LateJoinPlus] Key N is LateJoinPlus's Decline key and also SharePermissions's Voice1on1DeclineKey: one press does both. Change one of them.
+[Warning:LateJoinPlus] Key End is LateJoinPlus's Leave key and also SharePermissions's Voice1on1HangUpKey: one press does both. Change one of them.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-20T13:45:16] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 5 times in total)
+[Warning: Unity Log] [2026-12-20T13:45:16] [Warning] [Recorder] [Voice(Clone)] [PV] MicWrapper: microphone does not support suggested frequency 48000 (min: 16000, Player 97: 16000). Setting to 16000
+   (seen 5 times in total)
+[Warning: Unity Log] [2026-12-20T13:45:16] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Local voice #1 audio source frequency 16000 and encoder sampling rate 48000 do not match. Resampling will occur before encoding (FramerResampler, interp).
+   (seen 5 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 119's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: slowest frame so far 13984 ms, 107 s after start.
+[Warning: Unity Log] [2026-12-20T13:45:50] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 13008 found. Remote voice p#13 v#2 not linked.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Error  : Unity Log] Ev Destroy Failed. Could not find PhotonView with instantiationId 1251. Sent by actorNr: 1
+   (seen 28 times in total)
+[Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[Error  : Unity Log] Level has no TruckSafetySpawnPoint!
+[Error  : Unity Log] RPC method 'UpdateAllDecorationsCompressed(Byte[], String[], String[], Byte[])' not found on object with PhotonView 2087. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if Player 102 enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 17's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 119's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 54's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 30's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :LateJoinPlus] Timing: game memory 2454 MB of 16336 MB, 89 MB of it from mods and scripts; textures 266 MB of 6029 MB video memory.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning: Unity Log] Received RPC "UpdateStateRPC" for viewID 127 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 20' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 60's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 60's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 60's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-20T13:50:29] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #2 of player 2 not found when trying to remove
+   (seen 6 times in total)
+[Info   :LateJoinPlus] Timing: game memory 3019 MB of 16336 MB, 120 MB of it from mods and scripts; textures 410 MB of 6029 MB video memory.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 60's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 515 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 120' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 515 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 120' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 98's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   : Unity Log] Master client left...
+[Info   : Unity Log] Master client left...
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Waited 0.1 s for Player 57's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 122's Steam ID before loading their upgrades and name tag.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 114's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 176 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 79' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 176 but this PhotonView does not exist! Was remote PV. Remote called. By: #08 'Player 79' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 114's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 114's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 20's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 25's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for 릎's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 93's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 79's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 58's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 120's Steam ID before loading their upgrades and name tag.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] Waited 0.1 s for Player 142's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 29's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 50's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 55's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 83's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 80's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host has not sent 12 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 103's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] RPC method 'PocketDimensionSyncStoredTotals(Int32, Int32)' not found on object with PhotonView 644. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if Player 102 enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 300 times in total)
+[Info   :LateJoinPlus] Host room connections received: 12 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+=== Previous game session ===
+(earlier lines left out)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[16:45:55.781] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[16:45:55.782] [Warning:HarmonyX] AccessTools.Method: type is null
+[16:45:59.422] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[16:45:59.435] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[16:45:59.436] [Info   :LateJoinPlus] Timing: start-up took 2998 ms.
+[16:45:59.437] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[16:45:59.438] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[16:45:59.439] [Info   :LateJoinPlus] Timing: late patches took 2251 ms.
+[16:45:59.481] [Warning:Unity Log] Unable to load font face for [] font asset.
+[16:46:01.251] [Info   :LateJoinPlus] Timing: slowest frame so far 8168 ms, 8 s after start.
+[16:46:01.252] [Info   :LateJoinPlus] Timing: game memory 1523 MB of 16336 MB, 73 MB of it from mods and scripts; textures 89 MB of 6029 MB video memory.
+[16:46:01.254] [Info   :LateJoinPlus] Timing: Chinese font set-up took 46 ms and 1 MB.
+[16:46:01.255] [Info   :LateJoinPlus] Timing: the 3-second font scan took 2.3 ms (13 fonts).
+[16:46:13.079] [Warning:LateJoinPlus] Key Y is LateJoinPlus's Answer key and also SharePermissions's Voice1on1AcceptKey: one press does both. Change one of them.
+[16:46:13.081] [Warning:LateJoinPlus] Key N is LateJoinPlus's Decline key and also SharePermissions's Voice1on1DeclineKey: one press does both. Change one of them.
+[16:46:13.082] [Warning:LateJoinPlus] Key End is LateJoinPlus's Leave key and also SharePermissions's Voice1on1HangUpKey: one press does both. Change one of them.
+[16:46:17.259] [Info   :Unity Log] leaving photon
+[16:46:17.265] [Info   :Unity Log] Leave to Main Menu
+[16:48:23.771] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[16:48:38.877] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[16:48:38.910] [Warning:Unity Log] [2026-12-20T07:48:38] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 3 times in total)
+[16:48:39.008] [Warning:Unity Log] [2026-12-20T07:48:39] [Warning] [Recorder] [Voice(Clone)] [PV] MicWrapper: microphone does not support suggested frequency 48000 (min: 16000, Player 97: 16000). Setting to 16000
+   (seen 3 times in total)
+[16:48:39.178] [Warning:Unity Log] [2026-12-20T07:48:39] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Local voice #1 audio source frequency 16000 and encoder sampling rate 48000 do not match. Resampling will occur before encoding (FramerResampler, interp).
+   (seen 3 times in total)
+[16:49:02.772] [Info   :LateJoinPlus] Timing: slowest frame so far 11659 ms, 183 s after start.
+[16:49:02.773] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[16:49:02.774] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[16:49:02.775] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[16:49:34.268] [Info   :LateJoinPlus] Timing: game memory 2101 MB of 16336 MB, 78 MB of it from mods and scripts; textures 194 MB of 6029 MB video memory.
+[16:49:34.289] [Warning:Unity Log] [2026-12-20T07:49:34] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 22008 found. Remote voice p#22 v#1 not linked.
+   (seen 2 times in total)
+[16:49:48.479] [Info   :LateJoinPlus] The host has not sent 16 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[16:49:49.569] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[16:49:49.820] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[16:49:51.759] [Info   :LateJoinPlus] Host room connections received: 16 matched our estimate, 0 corrected to the host's.
+[16:50:06.823] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 4 times in total)
+[16:51:24.251] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[16:51:24.318] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[16:51:24.329] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[16:51:24.411] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[16:51:26.051] [Info   :LateJoinPlus] Waited 0.1 s for Player 73's Steam ID before loading their upgrades and name tag.
+[16:51:51.852] [Info   :Unity Log] leaving photon
+[16:51:51.914] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[16:51:51.920] [Info   :Unity Log] Leave to Main Menu
+[16:52:14.185] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[16:52:33.347] [Info   :LateJoinPlus] Waited 0.1 s for Player 112's Steam ID before loading their upgrades and name tag.
+[16:52:33.348] [Info   :LateJoinPlus] Waited 0.1 s for Player 71's Steam ID before loading their upgrades and name tag.
+[16:52:33.349] [Info   :LateJoinPlus] Waited 0.1 s for Player 77's Steam ID before loading their upgrades and name tag.
+[16:52:33.350] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[16:52:34.489] [Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[16:52:35.037] [Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[16:52:35.176] [Info   :LateJoinPlus] Waited 0.1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[16:52:40.508] [Error  :Unity Log] Ev Destroy Failed. Could not find PhotonView with instantiationId 1816. Sent by actorNr: 1
+   (seen 28 times in total)
+[16:52:48.377] [Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[16:52:56.035] [Info   :LateJoinPlus] Waited 0.1 s for Player 112's Steam ID before loading their upgrades and name tag.
+[16:52:56.055] [Info   :LateJoinPlus] Waited 0.1 s for Player 77's Steam ID before loading their upgrades and name tag.
+[16:52:56.072] [Info   :LateJoinPlus] Waited 0.1 s for Player 71's Steam ID before loading their upgrades and name tag.
+[16:52:56.170] [Info   :LateJoinPlus] Waited 0.1 s for Player 32's Steam ID before loading their upgrades and name tag.
+[16:52:56.184] [Info   :LateJoinPlus] Waited 0.1 s for Player 24's Steam ID before loading their upgrades and name tag.
+[16:52:58.801] [Info   :LateJoinPlus] Timing: game memory 2750 MB of 16336 MB, 104 MB of it from mods and scripts; textures 292 MB of 6029 MB video memory.
+[16:53:11.253] [Info   :Unity Log] leaving photon
+[16:53:11.294] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[16:53:11.300] [Info   :Unity Log] Leave to Main Menu
+[16:53:18.431] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[16:53:39.003] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[16:53:39.004] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[16:53:39.005] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[16:53:39.006] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[16:53:39.488] [Info   :LateJoinPlus] The host has not sent 3 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[16:53:40.477] [Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[16:53:40.545] [Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[16:53:40.856] [Info   :LateJoinPlus] Host room connections received: 3 matched our estimate, 0 corrected to the host's.
+[16:53:49.505] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[16:53:49.557] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[16:53:49.600] [Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[16:53:49.693] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[16:53:49.755] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[16:53:58.346] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 657 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 78' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 32 times in total)
+[16:53:58.349] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 657 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 78' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 32 times in total)
+[16:54:36.152] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[16:54:36.192] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[16:54:36.219] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[16:54:36.237] [Info   :LateJoinPlus] Waited 0.1 s for Player 10's Steam ID before loading their upgrades and name tag.
+[16:54:36.311] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[16:55:11.109] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 750 but this PhotonView does not exist! Was remote PV. Remote called. By: #21 'Player 135' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[16:55:11.110] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 750 but this PhotonView does not exist! Was remote PV. Remote called. By: #21 'Player 135' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 12 times in total)
+[17:03:17.789] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 828 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 53' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 6 times in total)
+[17:03:17.791] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 828 but this PhotonView does not exist! Was remote PV. Remote called. By: #29 'Player 53' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 6 times in total)
+[17:10:17.274] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:10:17.356] [Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[17:10:17.369] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:10:17.429] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:10:17.450] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:11:29.032] [Info   :LateJoinPlus] Timing: game memory 3651 MB of 16336 MB, 146 MB of it from mods and scripts; textures 813 MB of 6029 MB video memory.
+[17:12:21.104] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:12:21.194] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:12:21.207] [Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[17:12:21.269] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:12:21.290] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:13:02.947] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:13:03.001] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:13:03.015] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:13:03.033] [Info   :LateJoinPlus] Waited 0.1 s for Player 53's Steam ID before loading their upgrades and name tag.
+[17:13:03.151] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:16:22.350] [Warning:Unity Log] [2026-12-20T08:16:22] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #4 of player 28 not found when trying to remove
+   (seen 4 times in total)
+[17:30:59.638] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:30:59.661] [Info   :LateJoinPlus] Waited 0.1 s for Player 36's Steam ID before loading their upgrades and name tag.
+[17:30:59.692] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:30:59.815] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:31:00.034] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:34:04.693] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:34:04.746] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:34:04.771] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:34:04.948] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:34:54.182] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:34:54.266] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:34:54.310] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:34:54.328] [Info   :LateJoinPlus] Waited 0.1 s for Player 74's Steam ID before loading their upgrades and name tag.
+[17:55:20.534] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:55:20.593] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:55:20.773] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:57:39.938] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:57:39.988] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:57:40.025] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[17:58:49.104] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[17:58:49.171] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[17:58:49.188] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:08:51.663] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 146 but this PhotonView does not exist! Was remote PV. Remote called. By: #36 'Player 40' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[18:08:51.664] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 146 but this PhotonView does not exist! Was remote PV. Remote called. By: #36 'Player 40' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[18:12:29.576] [Warning:Unity Log] Received RPC "UpdatePlayerTargetRPC" for viewID 196 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[18:12:29.927] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:12:29.953] [Info   :LateJoinPlus] Waited 0.1 s for Player 40's Steam ID before loading their upgrades and name tag.
+[18:12:29.968] [Info   :LateJoinPlus] Waited 0.1 s for Player 104's Steam ID before loading their upgrades and name tag.
+[18:12:29.999] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:12:30.081] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:15:20.054] [Warning:Unity Log] Received RPC "UpdateStateRPC" for viewID 241 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[18:15:20.056] [Warning:Unity Log] Received RPC "BigSensorBreakerRPC" for viewID 241 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[18:15:20.057] [Warning:Unity Log] Received RPC "SetRandomScanRotationRPC" for viewID 241 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[18:15:20.058] [Warning:Unity Log] Received RPC "ShowNewEmojiRPC" for viewID 241 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[18:15:20.060] [Warning:Unity Log] Received RPC "PlayLineRPC" for viewID 241 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+[18:15:20.281] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:15:20.324] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:15:20.408] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:15:47.630] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:15:47.706] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:15:47.726] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:28:53.848] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:28:53.870] [Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[18:28:53.907] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:28:53.993] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:29:44.724] [Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[18:29:44.743] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:29:44.773] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:29:44.865] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:29:56.959] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:29:56.992] [Info   :LateJoinPlus] Waited 0.1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[18:29:57.006] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:29:57.042] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:32:07.998] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:32:08.043] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:32:08.061] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:33:10.944] [Warning:Unity Log] Received RPC "DiscoverRPC" for viewID 19 but this PhotonView does not exist! Was remote PV. Remote called. By: #22 'Player 78' Maybe GO was destroyed but RPC not cleaned up.
+[18:34:07.110] [Warning:Unity Log] Received RPC "DestroyObjectRPC" for viewID 70 but this PhotonView does not exist! Was remote PV. Remote called. By: #01 'Player 35' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[18:34:07.436] [Info   :LateJoinPlus] Waited 0.1 s for Player 35's Steam ID before loading their upgrades and name tag.
+[18:34:07.503] [Info   :LateJoinPlus] Waited 0.1 s for Player 78's Steam ID before loading their upgrades and name tag.
+[18:34:07.517] [Info   :LateJoinPlus] Waited 0.1 s for Player 135's Steam ID before loading their upgrades and name tag.
+[18:34:18.230] [Info   :Unity Log] leaving photon
+[18:34:18.261] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[18:34:18.266] [Info   :Unity Log] Leave to Main Menu
