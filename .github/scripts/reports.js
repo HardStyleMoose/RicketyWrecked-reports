@@ -29,6 +29,7 @@ const COLORS = {
   'other-mod': 'e4e669',
   'suspect-mod': 'fef2c0',
   harmless: 'c2e0c6',
+  'unverified-mods': 'f9d0c4',
 };
 const MOD = /^mod:/;
 
@@ -823,6 +824,13 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       }
     }
 
+    // LateJoinPlus names mods that weren't installed from Thunderstore; it isn't supported with them.
+    if (/^Not from Thunderstore: /m.test((await storedLog(issue)) || issue.body || '')) {
+      await add(issue, 'unverified-mods');
+      await once(issue, 'unverified-mods', 1,
+        'This game had mods that weren\'t installed from Thunderstore (the report lists them under "Not from Thunderstore"). ' +
+        'LateJoinPlus is only supported with mods from Thunderstore: please try without them, and if it still happens, send a new report from the game.');
+    }
     if (await otherMod(issue, true)) return;
 
     // A stuck-loading report is grouped and named by what the loading screen waited for.

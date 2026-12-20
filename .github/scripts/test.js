@@ -611,6 +611,24 @@ test('harmless lines with our own errors in the section or stored log stay open'
   }
 });
 
+test('reports from games with mods not from Thunderstore are labelled once', async () => {
+  const env = fake([issue(1)]);
+  env.state.rules = conflicts.loadRules();
+  storedReport(env, 'Not from Thunderstore: Some Imported Mod 1.0.0');
+  await env.fire();
+  await env.fire();
+  assert(has(env.issues.get(1), 'unverified-mods'));
+  assert.equal(env.count(1, 'unverified-mods'), 1);
+});
+
+test('reports without that line get no unverified label', async () => {
+  const env = fake([issue(1)]);
+  env.state.rules = conflicts.loadRules();
+  storedReport(env, 'Patchers: Foo');
+  await env.fire();
+  assert(!has(env.issues.get(1), 'unverified-mods'));
+});
+
 test('suspects take precedence over harmless error lines', async () => {
   const env = fake([issue(1)]);
   env.state.rules = conflicts.loadRules();
