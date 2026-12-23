@@ -1,0 +1,689 @@
+LateJoinPlus bug report 20261223-202350-2aeeb2
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "admin"
+description: ""
+role: "host"
+level: "Level - Lobby"
+players: 1
+language: "en-US"
+test: false
+
+Mods (5):
+- "REPOLib" | "REPOLib" | "4.5.3"
+- "REPO Enemy Health Bar" | "com.sangbigye.repo.enemyhealthbar" | "1.0.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Admin
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 110
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Large
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 0
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = true
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 5500H with Radeon Graphics  (8 threads)
+Memory: 15724 MB
+Graphics: NVIDIA GeForce RTX 2050 (3965 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 4403 ms
+Most memory this game: 4233 MB
+Most texture memory this game: 1046 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Game methods several mods patch (7):
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), com.sangbigye.repo.enemyhealthbar (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+Timeline (last 18):
+  02:07:55 Level 'Level - Shop Harbor'
+  02:19:23 an error from Unity Log
+  02:21:02 Level 'Level - Museum'
+  02:21:13 Level loading waited 10 s for everyone to load; the last to finish: Player 75 (9 s after the others).
+  02:21:31 Level built in 28 s. Slowest step: rooms, 10.6 s from the first player to the last, Player 75.
+  02:24:45 Level 'Level - Shop Suburb'
+  02:24:54 Level built in 9 s. Slowest step: rooms, 5.5 s from the first player to the last, Player 75.
+  02:25:23 Level 'Level - Lobby'
+  02:26:53 Level built in 89 s. Slowest step: rooms, 59.7 s from the first player to the last, Player 75.
+  02:38:22 Level change waited 11 s for everyone's results screen; the last to finish: Player 75 (6 s after the others).
+  02:38:27 Level 'Level - Wizard'
+  02:39:19 Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 75 (a slow PC, or their game has stopped answering). Where…
+  02:40:30 Level building moved again. Where everyone is: Player 214 33% (valuables, last message 0 s ago), Player 75 33% (valuables, last message 0 s ago), Pla…
+  02:40:42 Level built in 135 s. Slowest step: rooms, 117.6 s from the first player to the last, Player 75.
+  02:44:46 Level built in 10 s. Slowest step: rooms, 3.5 s from the first player to the last, Player 214.
+  02:56:03 Level change waited 8 s for everyone's results screen; the last to finish: Player 276 (0 s after the others).
+  02:59:46 Level built in 9 s. Slowest step: rooms, 3 s from the first player to the last, Player 214.
+  03:21:57 Everyone back to the lobby (NamSky2003); Start picks up at the truck.
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.DistributionService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1905 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 5 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1269 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 4403 ms, 4 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1495 MB of 15724 MB, 69 MB of it from mods and scripts; textures 88 MB of 3965 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 25 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.7 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-23T18:53:08] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] VIET NAM MUON NAM'; as typed: 'VIET NAM MUON NAM'.
+[Info   :LateJoinPlus] [Run] Run started (no countdown set).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] RaiseEvent(231) failed. Your event is not being sent! Check if your are in a Room and the eventCode must be less than 200 (0..199).
+   (seen 192 times in total)
+[Info   :LateJoinPlus] Timing: game memory 2304 MB of 15724 MB, 76 MB of it from mods and scripts; textures 258 MB of 3965 MB video memory.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 6 times in total)
+[Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - Enemies ignore them for NamSky2003: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - Endless stamina for NamSky2003: on.
+[Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - Enemies ignore them for NamSky2003: off.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] Timing: game memory 2879 MB of 15724 MB, 88 MB of it from mods and scripts; textures 376 MB of 3965 MB video memory.
+[Info   :LateJoinPlus] Late joiner Player 301 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 301' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 301 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 301 finished loading in 7.7 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'player #2' (player #2, Steam ID unknown), first 30 s: busiest second 4 KB in 31 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Harbor': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7.7 s, slowest 7.7 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 1 (slowest 21 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 36 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.1 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.1 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 214 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 214' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 214 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 214 finished loading in 7.8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 5 explored room(s) on Player 214's map (35 messages).
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+   (seen 13 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 214' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 27 messages (about 162 bytes each).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] Late joiner Player 75 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 75' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 75 (without LateJoinPlus).
+[Error  : Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 75' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 12 messages (about 99 bytes each).
+[Info   :LateJoinPlus] Not waiting for Player 75 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (1 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "OnScreenPlayerUpdateRPC" for viewID 238 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 75' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "VolumesAndSwitchReadyRPC" for viewID 3 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 75' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 2 (0 with LateJoinPlus), loaded 1 (avg 7.8 s, slowest 7.8 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 1 (5 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 2 (slowest 24 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 214' peaked at 39 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level loading waited 10 s for everyone to load; the last to finish: Player 75 (9 s after the others).
+[Info   :LateJoinPlus] Waited 0.1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 28 s. Slowest step: rooms, 10.6 s from the first player to the last, Player 75.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1075 but this PhotonView does not exist! View was/is ours. Remote called. By: #03 'Player 214'
+   (seen 18 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1075 but this PhotonView does not exist! View was/is ours. Remote called. By: #04 'Player 75'
+   (seen 6 times in total)
+[Info   :LateJoinPlus] Late joiner Player 199 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 199' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 199 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 199 finished loading in 8.0 s (without LateJoinPlus).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 199' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 162 bytes each).
+[Info   :LateJoinPlus] Late joiner Player 12 connected (shop). Catching them up.
+[Info   :LateJoinPlus] Player 12 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 12 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 12' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Player 12's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 12 holds no moderator key of ours.
+[Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 12 (has LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 12 finished loading in 6.2 s (has LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 276 connected (shop). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 276' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Not waiting for Player 276 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (5 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 3 (1 with LateJoinPlus), loaded 2 (avg 7.1 s, slowest 8.0 s), left while loading 0, still loading at level end 1, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 2 | slow catch-up steps 2 (slowest 21 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 75' peaked at 47 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 199's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: rooms, 5.5 s from the first player to the last, Player 75.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 12' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 30 messages (about 121 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 276' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 106 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (6 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 0 loading, 6 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Lobby': OK | joins 0 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 0, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 1 | slow catch-up steps 0
+[Info   :LateJoinPlus] [Moderators] Loading screen: 6 player(s) (0 on the results screen, 5 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 12's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 199's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 199' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Menu] Volume for Player 276 set to 25%.
+   (seen 3 times in total)
+[Warning: Unity Log] [2026-12-23T19:25:57] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #4 of player 6 not found when trying to remove
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Run] Level built in 89 s. Slowest step: rooms, 59.7 s from the first player to the last, Player 75.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Melee Whip/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Warning:LateJoinPlus] Making a new Steam lobby so everyone can invite friends: 'Player 276' couldn't get into it (their game already holds this lobby's ID).
+[Info   :LateJoinPlus] New Steam lobby ready (109775244209991869); sent it to 3 player(s).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] 4 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Gun Shockwave/1 out of slot 1 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Gun Shockwave/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Gun Shockwave/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Gun Shockwave/1 out of slot 1 (1.3 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (2.0 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 276 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Gun Shockwave/1 was forced out of slot 1, as happens when someone dies (0.8 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Melee Whip/1 was forced out of slot 2, as happens when someone dies (0.9 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #397 0.3 m away, floor 0.09 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Melee Whip(Clone) #396 0.6 m away, floor 0.04 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #397 7.2 m away, floor 0.71 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Melee Whip(Clone) #396 6.8 m away, floor 2.17 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #397 17.7 m away, floor 1.65 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Melee Whip(Clone) #396 10.1 m away, floor 0.18 m | state Idle owner 7017 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] Late joiner Player 55 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 55' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 55 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 55 finished loading in 8.0 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 55's map (50 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 55' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 34 messages (about 159 bytes each).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Melee Whip/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Melee Whip/1 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 55 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (0.9 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] Late joiner Player 276 connected (level Level - Wizard). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 276' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 7 level piece(s) once to Player 276 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 276 finished loading in 7.9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 8 explored room(s) on Player 276's map (54 messages).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 2 (1.9 m away, 1.5 m above their feet).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 276' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 29 messages (about 167 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 75 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (0.5 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (3 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 11 s for everyone's results screen; the last to finish: Player 75 (6 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 7.9 s, slowest 8.0 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (16 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 1, re-sent to players 5 | slow catch-up steps 4 (slowest 31 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 75's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Run] Level building has made no progress for 45 s on step ModuleSpawnRemote, waiting for Player 75 (a slow PC, or their game has stopped answering). Where everyone is: Player 75 16% (rooms, last message 0 s ago), Player 214 33% (valuables, last message 0 s ago), Player 276 33% (valuables, last message 0 s ago), NamSky2003 33% (valuables).
+[Info   :LateJoinPlus] [Run] Level building moved again. Where everyone is: Player 214 33% (valuables, last message 0 s ago), Player 75 33% (valuables, last message 0 s ago), Player 276 33% (valuables, last message 0 s ago), NamSky2003 33% (valuables).
+[Info   :LateJoinPlus] Timing: game memory 3712 MB of 15724 MB, 99 MB of it from mods and scripts; textures 602 MB of 3965 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] You kicked 'Player 75' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Run] Level built in 135 s. Slowest step: rooms, 117.6 s from the first player to the last, Player 75.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1157 but this PhotonView does not exist! View was/is ours. Remote called. By: #09 'Player 276'
+   (seen 12 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 276' peaked at 36 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] Timing: game memory 3134 MB of 15724 MB, 101 MB of it from mods and scripts; textures 471 MB of 3965 MB video memory.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 495 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 214' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 495 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 214' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 2 (1.4 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 214' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 10 s. Slowest step: rooms, 3.5 s from the first player to the last, Player 214.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Gun Shockwave/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (0.8 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Melee Whip/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Drone Indestructible/1 out of slot 2 (1.3 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Drone Indestructible/1 out of slot 2 (1.1 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] NamSky2003 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #623 0.3 m away, floor 1.92 m | state Idle owner 1184 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #623 1.4 m away, floor 0.01 m | state Idle owner 1184 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #623 4.8 m away, floor 0.Player 298 m | state Idle owner 1184 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shotgun/1 in slot 3.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shotgun/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (2 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 276 (0 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 214' peaked at 60 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 276' peaked at 42 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Melee Frying Pan/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 276' peaked at 39 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: rooms, 3 s from the first player to the last, Player 214.
+[Info   :LateJoinPlus] [Slots] Player 214's Item Drone Indestructible/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 276's Item Melee Whip/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Melee Frying Pan/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Gun Shockwave/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Cart Small/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Grenade Human/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] 7 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Grenade Human/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Cart Small/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Drone Indestructible/1 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 took Item Gun Shockwave/1 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Grenade Human/2 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 214 put Item Gun Shockwave/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Cart Small/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Grenade Human/1 out of slot 3 (1.7 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 214 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 214's Item Gun Shockwave/1 was forced out of slot 2, as happens when someone dies (2.0 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, dropped from a dead player's slot: Item Gun Shockwave(Clone) #867 0.0 m away, floor 0.07 m | state Idle owner 3066 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0.01 | view owner 1
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 3.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 869 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 276' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 869 but this PhotonView does not exist! Was remote PV. Remote called. By: #09 'Player 276' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Grenade Human/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Cart Small/1 out of slot 2 (2.3 m away, 2.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Drone Indestructible/1 out of slot 2 (1.2 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Drone Indestructible/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Drone Indestructible/1 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Cart Small/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 3 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 214 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held by Player 214 when they died: Valuable Arctic Sample Six Pack(Clone) #877 7.4 m away, floor 0.63 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held by Player 214 when they died: Valuable Arctic Sample Six Pack(Clone) #877 7.4 m away, floor 0.60 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 214 when they died: Valuable Arctic Sample Six Pack(Clone) #877 7.4 m away, floor 0.60 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Cart Small/1 out of slot 2 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Cart Small/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 1 (0.8 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (2.0 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Cart Small/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Cart Small/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 put Item Melee Whip/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Melee Whip/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Grenade Human/1 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Drone Indestructible/1 out of slot 3 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 276 took Item Cart Small/1 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 276' peaked at 62 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0.1 s for Player 276's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Timing: game memory 4116 MB of 15724 MB, 124 MB of it from mods and scripts; textures 1046 MB of 3965 MB video memory.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 5 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings (as host).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 38 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] NamSky2003's Item Melee Frying Pan/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] NamSky2003 took Item Melee Frying Pan/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Run] Everyone back to the lobby (NamSky2003); Start picks up at the truck.
+[Info   :LateJoinPlus] [Run] NamSky2003 asked to lobby: Everyone is going back to the lobby.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Run started (no countdown set).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Death drop] NamSky2003 died; the host shows them holding 0 item(s).
+=== Previous game session ===
+(earlier lines left out)
+[18:36:02.493] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named SharedUpgradesPlus.Services.SyncService
+[18:36:02.887] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[18:36:02.887] [Warning:HarmonyX] AccessTools.Method: type is null
+[18:36:03.509] [Error  :Unity Log] MissingMethodException: Method not found: void .MetaManager.DeleteSaveFile(string)
+Stack trace:
+REPOLib.Patches.MetaManagerPatch.LoadPatch (MetaManager __instance) (at ./Patches/MetaManagerPatch.cs:188)
+(wrapper dynamic-method) MetaManager.DMD<MetaManager::Load>(MetaManager)
+MetaManager.Start () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+[18:36:04.292] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[18:36:04.296] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[18:36:04.297] [Info   :LateJoinPlus] Timing: start-up took 1885 ms.
+[18:36:04.297] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 5 Steam IDs, on).
+[18:36:04.297] [Info   :LateJoinPlus] Timing: late patches took 1002 ms.
+[18:36:04.346] [Warning:Unity Log] Unable to load font face for [] font asset.
+[18:36:04.452] [Error  :REPOLib] Exception occured while invoking event: System.MissingMethodException: Method not found: void .MetaManager.DeleteSaveFile(string)
+  at REPOLib.Modules.Cosmetics.RegisterCosmetics () [0x0005f] in ./Modules/Cosmetics.cs:44 
+  at REPOLib.Modules.Utilities.SafeInvokeEvent (System.Action action) [0x00000] in ./Modules/Utilities.cs:59 
+[18:36:04.624] [Info   :LateJoinPlus] Timing: slowest frame so far 3268 ms, 3 s after start.
+[18:36:04.624] [Info   :LateJoinPlus] Timing: game memory 1495 MB of 15724 MB, 71 MB of it from mods and scripts; textures 88 MB of 3965 MB video memory.
+[18:36:04.625] [Info   :LateJoinPlus] Timing: Chinese font set-up took 25 ms and 1 MB.
+[18:36:04.625] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.9 ms (13 fonts).
+[18:36:15.381] [Info   :Unity Log] leaving photon
+[18:36:15.385] [Info   :Unity Log] Leave to Main Menu
+[18:37:02.111] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[18:37:38.952] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[18:37:38.952] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[18:37:39.302] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[18:37:39.315] [Warning:Unity Log] [2026-12-22T11:37:39] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 2 times in total)
+[18:37:39.318] [Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] VIET NAM MUON NAM'; as typed: 'VIET NAM MUON NAM'.
+[18:37:49.222] [Info   :LateJoinPlus] [Run] Run started (no countdown set).
+[18:37:50.242] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[18:37:50.813] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[18:37:50.997] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[18:37:57.893] [Warning:Unity Log] RaiseEvent(231) failed. Your event is not being sent! Check if your are in a Room and the eventCode must be less than 200 (0..199).
+   (seen 4 times in total)
+[18:38:03.246] [Info   :LateJoinPlus] Timing: game memory 2246 MB of 15724 MB, 81 MB of it from mods and scripts; textures 280 MB of 3965 MB video memory.
+[18:38:06.370] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+[18:38:16.575] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[18:38:17.068] [Info   :Unity Log] leaving photon
+[18:38:17.266] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[18:38:17.277] [Info   :Unity Log] Leave to Main Menu
+[18:38:17.279] [Warning:Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_22_18_37_31
+   (seen 2 times in total)
+[18:46:57.745] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[18:47:47.680] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[18:47:47.680] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[18:47:47.853] [Warning:Unity Log] [2026-12-22T11:47:47] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 2 times in total)
+[18:47:48.152] [Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] VIET NAM MUON NAM'; as typed: 'VIET NAM MUON NAM'.
+[18:48:00.744] [Info   :LateJoinPlus] [Run] Run started (no countdown set).
+[18:48:01.766] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[18:48:02.310] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[18:48:02.488] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[18:48:06.144] [Error  :Unity Log] [2026-12-22T11:48:06] [Error] [Recorder] [Voice(Clone)] [PV] MicWrapper: Microphone is no longer recording
+   (seen 2 times in total)
+[18:48:23.879] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 2 times in total)
+[18:48:38.951] [Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[18:48:38.952] [Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - God mode for NamSky2003: on.
+[18:48:39.347] [Info   :LateJoinPlus] [Admin] Our powers from the host: God mode, Endless stamina.
+[18:48:39.347] [Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - Endless stamina for NamSky2003: on.
+[18:48:39.855] [Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - Enemies ignore them for NamSky2003: on.
+[18:48:41.959] [Info   :LateJoinPlus] [Admin] Host power NamSky2003: done - No tumbling for NamSky2003: on.
+[18:48:53.267] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[18:49:04.848] [Info   :LateJoinPlus] [Admin] Health for NamSky2003: 0 -> 5; max health on the host 100.Player 298 -> 200.Player 298 (expected 200.Player 298)
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] Stamina for NamSky2003: 0 -> 5.
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] Speed for NamSky2003: 0 -> 5.
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] Strength for NamSky2003: 0 -> 5; grab strength on the host 1.Player 298 -> 2.Player 298 (expected 2.Player 298)
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] Range for NamSky2003: 0 -> 5; grab range on the host 2.50 -> 7.50 (expected 7.50)
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] Throw for NamSky2003: 0 -> 5; throw strength on the host 0.Player 298 -> 1.50 (expected 1.50)
+[18:49:04.849] [Info   :LateJoinPlus] [Admin] ExtraJump for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] Launch for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] TumbleWings for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] TumbleClimb for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] CrouchRest for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] DeathHeadBattery for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] MapPlayerCount for NamSky2003: 0 -> 5.
+[18:49:04.851] [Info   :LateJoinPlus] [Admin] Host upgradeall NamSky2003: done - NamSky2003: every upgrade set to 5.
+[18:49:06.697] [Info   :LateJoinPlus] [Admin] Health for NamSky2003: 5 -> 0; max health on the host 200.Player 298 -> 100.Player 298 (expected 100.Player 298)
+[18:49:06.697] [Info   :LateJoinPlus] [Admin] Stamina for NamSky2003: 5 -> 0.
+[18:49:06.697] [Info   :LateJoinPlus] [Admin] Speed for NamSky2003: 5 -> 0.
+[18:49:06.697] [Info   :LateJoinPlus] [Admin] Strength for NamSky2003: 5 -> 0; grab strength on the host 2.Player 298 -> 1.Player 298 (expected 1.Player 298)
+[18:49:06.698] [Info   :LateJoinPlus] [Admin] Range for NamSky2003: 5 -> 0; grab range on the host 7.50 -> 2.50 (expected 2.50)
+[18:49:06.698] [Info   :LateJoinPlus] [Admin] Throw for NamSky2003: 5 -> 0; throw strength on the host 1.50 -> 0.Player 298 (expected 0.Player 298)
+[18:49:06.698] [Info   :LateJoinPlus] [Admin] ExtraJump for NamSky2003: 5 -> 0.
+[18:49:06.698] [Info   :LateJoinPlus] [Admin] Launch for NamSky2003: 5 -> 0.
+[18:49:06.699] [Info   :LateJoinPlus] [Admin] TumbleWings for NamSky2003: 5 -> 0.
+[18:49:06.699] [Info   :LateJoinPlus] [Admin] TumbleClimb for NamSky2003: 5 -> 0.
+[18:49:06.699] [Info   :LateJoinPlus] [Admin] CrouchRest for NamSky2003: 5 -> 0.
+[18:49:06.699] [Info   :LateJoinPlus] [Admin] DeathHeadBattery for NamSky2003: 5 -> 0.
+[18:49:06.699] [Info   :LateJoinPlus] [Admin] MapPlayerCount for NamSky2003: 5 -> 0.
+[18:49:06.701] [Info   :LateJoinPlus] [Admin] Host upgradeall NamSky2003: done - NamSky2003: every upgrade set to 0.
+[18:49:09.440] [Info   :LateJoinPlus] [Admin] ExtraJump for NamSky2003: 0 -> 7.
+[18:49:09.441] [Info   :LateJoinPlus] [Admin] Host upgrade NamSky2003: done - NamSky2003: ExtraJump set to 7.
+[18:49:10.048] [Info   :LateJoinPlus] [Admin] ExtraJump for NamSky2003: 7 -> 5.
+[18:49:10.049] [Info   :LateJoinPlus] [Admin] Host upgrade NamSky2003: done - NamSky2003: ExtraJump set to 5.
+[18:49:14.272] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[18:49:16.134] [Info   :LateJoinPlus] [Slots] NamSky2003 put Item Gun Handgun/1 in slot 1.
+[18:50:34.405] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[18:50:34.901] [Info   :Unity Log] leaving photon
+[18:50:34.960] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[18:50:34.965] [Info   :Unity Log] Leave to Main Menu
+[18:50:34.974] [Info   :LateJoinPlus] [Admin] Our powers from the host: none.
