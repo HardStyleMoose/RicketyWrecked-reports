@@ -1,0 +1,486 @@
+LateJoinPlus bug report 20261225-230940-26246f
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "calls"
+description: ""
+role: "client"
+level: "Level - Desert"
+players: 2
+language: "en-US"
+test: false
+
+Mods (15):
+- "ReviveHeadInTruckOrExtractionPoint" | "Hypn.ReviveHeadInTruckOrExtractionPoint" | "1.2.0"
+- "Better Team Upgrades" | "MrBytesized.REPO.BetterTeamUpgrades" | "2.2.1"
+- "ReturnToLobby" | "OrigamiCoder.ReturnToLobby" | "1.0.6"
+- "More Revive HP" | "Tidaleus.MoreReviveHP" | "1.0.1"
+- "ScalerCore" | "Vippy.ScalerCore" | "1.1.2"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.1"
+- "HealthRegen" | "com.rybirb.healthregen" | "2.8.6"
+- "REPOFly" | "dev.coolchair.REPOFly" | "1.0.7"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.4.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "MorePlayerList" | "yazirushi.MorePlayerList" | "0.9.95"
+- "CarryFriend" | "zichen.carryfriend" | "1.0.5"
+- "GameTools" | "zichen.gametools" | "1.1.2"
+
+Log:
+Player picked: Calls
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 186
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Night
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: Intel(R) Core(TM) i5-14400F (16 threads)
+Memory: 16165 MB
+Graphics: NVIDIA GeForce RTX 5060 (7895 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 2608 ms
+Most memory this game: 4047 MB
+Most texture memory this game: 437 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  LevelGenerator.Start: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.latejoinplus (finalizer)
+  LoadBalancingClient.OnEvent: ricketywrecked.repo.latejoinplus (prefix)
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (46):
+  MenuPageEsc.PlayerGainSlidersUpdate: yazirushi.MorePlayerList (transpiler), ricketywrecked.repo.latejoinplus (postfix)
+  MenuPlayerListed.Update: yazirushi.MorePlayerList (transpiler), ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  EnemyHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (postfix)
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  HurtCollider.PlayerHurt: Vippy.ScalerCore (prefix), zichen.carryfriend (prefix), Vippy.ScalerCore (postfix)
+  ItemBattery.Update: zichen.gametools (prefix), zichen.gametools (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  ItemUpgrade.PlayerUpgrade: MrBytesized.REPO.BetterTeamUpgrades (prefix), Vippy.SharedUpgradesPlus (prefix), MrBytesized.REPO.BetterTeamUpgrades (postfix), Vippy.SharedUpgradesPlus (postfix), Vippy.SharedUpgradesPlus (finalizer)
+  ItemUpgradePlayerTumbleWingsLogic.LoopSound: zichen.gametools (prefix), zichen.carryfriend (prefix)
+  MenuAPI.CreateREPOButton: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOInputField: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOLabel: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOSlider: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOSlider: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOSlider: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOSlider: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  MenuAPI.CreateREPOToggle: zichen.gametools (postfix), zichen.carryfriend (postfix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PhysGrabObjectImpactDetector.Break: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.PlayerDeathRPC: ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix)
+  PlayerAvatar.ReviveRPC: ricketywrecked.repo.latejoinplus (prefix), zichen.gametools (postfix), Tidaleus.MoreReviveHP (postfix), zichen.carryfriend (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix), Vippy.ScalerCore (postfix), zichen.carryfriend (postfix)
+  PlayerAvatar.Update: ricketywrecked.repo.fixes (prefix), zichen.gametools (postfix)
+  PlayerController.Start: dev.coolchair.REPOFly (postfix), zichen.gametools (postfix)
+  PlayerDeathHead.Update: Hypn.ReviveHeadInTruckOrExtractionPoint (postfix), zichen.gametools (postfix), Vippy.ScalerCore (postfix)
+  PlayerHealth.Hurt: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerHealth.Update: zichen.gametools (prefix), ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.fixes (finalizer)
+  PlayerTumble.SetupDone: Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix), Vippy.ScalerCore (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  PunManager.UpgradeDeathHeadBattery: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradeMapPlayerCount: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerCrouchRest: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerEnergy: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerExtraJump: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabRange: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerGrabStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerHealth: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerSprintSpeed: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerThrowStrength: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleClimb: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleLaunch: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.UpgradePlayerTumbleWings: zichen.gametools (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), Vippy.ScalerCore (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.ScalerCore (postfix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.Start: MrBytesized.REPO.BetterTeamUpgrades (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 5):
+  17:49:56 an error from HarmonyX
+  17:53:27 an error from Unity Log
+  17:53:27 an error from Unity Log
+  17:53:28 an error from Unity Log
+  18:06:34 an error from Unity Log
+(end of settings)
+[Info   :R.E.P.O Fixes+] Kept your settings from the old settings file.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; ProhibitOthers is only re-sent to the room when it actually changes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; only the host can remotely kill, revive or heal you, and a kill + revive requested at the same time is ignored.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; its extraction-point auto revive waits while an extraction is running, so the game revives those players when it finishes.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a head revived on a cart is moved to the floor beside the cart first, so the player isn't revived inside it.
+[Info   :R.E.P.O Fixes+] [Mod guards] GameTools found; a player who dies in a cart is only cart-revived once their head has been taken out and put back.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 59 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 927 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1154 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 2608 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1442 MB of 16165 MB, 85 MB of it from mods and scripts; textures 88 MB of 7895 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 12 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1,4 ms (16 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 35s, resends to 10; voice chat 35s.
+[Warning: Unity Log] [2026-12-25T22:53:20] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for Microphone (WT01)
+   (seen 3 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 6' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 3' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #20, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #24, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #25, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #26, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 8' (player #27, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0,1 s for Player 5's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 6's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 3's Steam ID before loading their upgrades and name tag.
+[Warning: Unity Log] [2026-12-25T22:53:24] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] No PhotonView with ID 27008 found. Remote voice p#27 v#2 not linked.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] Timing: game memory 2775 MB of 16165 MB, 107 MB of it from mods and scripts; textures 343 MB of 7895 MB video memory.
+[Info   :LateJoinPlus] The host has not sent 22 room connection(s) yet; rebuilt them from the level layout. The host's data replaces them if it arrives and differs.
+[Error  : Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 3065. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+   (seen 2 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 6' (player #1) (to object 1282): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 3' (player #3) (to object 1288): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 7's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 2's Steam ID before loading their upgrades and name tag.
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object.
+Stack trace:
+PlayerDeathHead.SpectatedSetRPCLogic (System.Boolean _active) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+PlayerDeathHead.SpectatedSetRPC (System.Boolean _active, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonNetwork.OnEvent (ExitGames.Client.Photon.EventData photonEvent) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Realtime.LoadBalancingClient.DMD<Photon.Realtime.LoadBalancingClient::OnEvent>(Photon.Realtime.LoadBalancingClient,ExitGames.Client.Photon.EventData)
+ExitGames.Client.Photon.PeerBase.DeserializeMessageAndCallback (ExitGames.Client.Photon.StreamBuffer stream) (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.EnetPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+ExitGames.Client.Photon.PhotonPeer.DispatchIncomingCommands () (at <7ad2e4f1c831437d95834db428ad5455>:0)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Rethrow as AggregateException: Caught 1 exception(s) in methods called by DispatchIncomingCommands(). Rethrowing first only (see above). (Exception has been thrown by the target of an invocation.)
+Photon.Pun.PhotonHandler.Dispatch () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonHandler.FixedUpdate () (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+[Info   :LateJoinPlus] The host is running a compatible late-join mod (LJ+ 1.2.2), late join on: the host catches us up on the run in progress.
+[Info   :LateJoinPlus] [Moderators] The host asked for our moderator key; answered with 0 key proof(s).
+[Info   :LateJoinPlus] Host room connections received: 22 matched our estimate, 0 corrected to the host's.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 4's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Moderators] Roles from the host: 1 moderator(s), 0 protected, 3 with LateJoinPlus.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: REPORT.
+   (seen 13 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] On call #3 with Player 6.
+[Info   :LateJoinPlus] [Calls] Voice now private: listening to and sending on call #3's voice group.
+[Info   :LateJoinPlus] [Calls] Microphone on the call's voice group; told the host we're connected.
+[Info   :LateJoinPlus] [Moderators] Status: player; moderators here: Player 3; with LateJoinPlus: 3; call #3: Player 6, You.
+[Info   :LateJoinPlus] [Calls] Leaving the call.
+[Info   :LateJoinPlus] [Calls] Voice back to everyone (left the call's voice group).
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 6 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :R.E.P.O Fixes+] [Mod guards] Held GameTools' extraction auto revive while the extraction is running (Success); the game revives heads in the extraction point when it finishes.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   :LateJoinPlus] [Calls] Asked the host (Player 6) for a call.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] GDHF SDJHASDJLDSHA JG'; as typed: 'gdhf sdjhasdjldsha jg'.
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 12 times in total)
+[Info   :LateJoinPlus] [Admin] Host heal You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host truck You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 0, Strength 0, Range 0, Throw 0, ExtraJump 0, Launch 0, TumbleWings 0, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host power You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host heal You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host world: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Moderators (as host).
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: History (as host).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Block List (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Settings (as host).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host healall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host heal You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host heal You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host truck You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host truck You: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host shop: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host money.delta: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Moderators] Status: host; moderators here: none; with LateJoinPlus: 0; run starts in 0:01.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Calls (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Enemies ignore them for You: on.
+[Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode, Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×10.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×10.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×10.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×10.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Slots] You put Item Melee Sword/24 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host level: done - Going to Swiftbroom Academy.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Host level: done - Going to Swiftbroom Academy.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: none.
+[Info   :LateJoinPlus] [Admin] Host alloff: done - Every world switch and power is off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies are frozen: on.
+[Info   :LateJoinPlus] [Slots] You's slot 1 should hold an item from before, but there's no such item on this level.
+[Info   :LateJoinPlus] [Admin] Host world: done - Endless batteries: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Free shopping: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - No traps: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - The shopkeeper sleeps: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - The duck stays friendly: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't hear: on.
+[Info   :LateJoinPlus] [Admin] Host staffstart: done - Only Staff Start is on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't see anyone: on.
+[Info   :LateJoinPlus] [Admin] Host staffstart: done - Only Staff Start is off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies die in one hit: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: on.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies are frozen: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Endless batteries: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies die in one hit: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't see anyone: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Enemies can't hear: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - The duck stays friendly: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - Free shopping: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - No traps: off.
+[Info   :LateJoinPlus] [Admin] Host world: done - The shopkeeper sleeps: off.
+[Info   :LateJoinPlus] [Admin] Health for You: 0 -> 30; max health on the host 100,00 -> 700,00 (expected 700,00)
+[Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 30.
+[Info   :LateJoinPlus] [Admin] Stamina for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Speed for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Strength for You: 0 -> 30; grab strength on the host 1,00 -> 7,00 (expected 7,00)
+[Info   :LateJoinPlus] [Admin] Range for You: 0 -> 30; grab range on the host 2,50 -> 32,50 (expected 32,50)
+[Info   :LateJoinPlus] [Admin] Throw for You: 0 -> 30; throw strength on the host 0,00 -> 9,00 (expected 9,00)
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Launch for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 0 -> 30.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: done - You: every upgrade set to 30.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: not done - You already has that.
+[Info   :LateJoinPlus] [Admin] Health for You: 30 -> 5; max health on the host 700,00 -> 200,00 (expected 200,00)
+[Info   :LateJoinPlus] [Admin] Stamina for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] Speed for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] Strength for You: 30 -> 5; grab strength on the host 7,00 -> 2,00 (expected 2,00)
+[Info   :LateJoinPlus] [Admin] Range for You: 30 -> 5; grab range on the host 32,50 -> 7,50 (expected 7,50)
+[Info   :LateJoinPlus] [Admin] Throw for You: 30 -> 5; throw strength on the host 9,00 -> 1,50 (expected 1,50)
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] Launch for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 30 -> 5.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: done - You: every upgrade set to 5.
+[Info   :LateJoinPlus] [Admin] Health for You: 5 -> 10; max health on the host 200,00 -> 300,00 (expected 300,00)
+[Info   :LateJoinPlus] [Admin] Stamina for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Speed for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Strength for You: 5 -> 10; grab strength on the host 2,00 -> 3,00 (expected 3,00)
+[Info   :LateJoinPlus] [Admin] Range for You: 5 -> 10; grab range on the host 7,50 -> 12,50 (expected 12,50)
+[Info   :LateJoinPlus] [Admin] Throw for You: 5 -> 10; throw strength on the host 1,50 -> 3,00 (expected 3,00)
+[Info   :LateJoinPlus] [Admin] ExtraJump for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Launch for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleWings for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] TumbleClimb for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] CrouchRest for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 5 -> 10.
+[Info   :LateJoinPlus] [Admin] Host upgradeall You: done - You: every upgrade set to 10.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host crown You: done - You has the crown.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill You: done - You was killed.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host crown You: done - You has the crown.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host crown You: done - You has the crown.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill You: done - You was killed.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host kill You: done - You was killed.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host shop: done - Going to the shop.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $9446K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $9346K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $4631K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $4621K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $868K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $878K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $0K.
+[Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host bringall: not done - Nobody could be moved.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: on.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: Endless stamina.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: on.
+[Info   :LateJoinPlus] [Admin] Host power You: done - No tumbling for You: off.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: none.
+[Info   :LateJoinPlus] [Admin] Host power You: done - Endless stamina for You: off.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - Only in a level.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $10K.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - Only in a level.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $110K.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - No extraction point is open.
+[Info   :LateJoinPlus] [Admin] Host extract.done: not done - No extraction point is open.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Warning: Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_25_18_00_29
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+(wrapper dynamic-method) LevelGenerator.DMD<LevelGenerator::Start>(LevelGenerator)
+[Warning:R.E.P.O Fixes+] Suppressed exception in EnemyDirector.Start (1 so far): NullReferenceException: Object reference not set to an instance of an object
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 9' (player #1, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Waited 0,1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] The host did not answer within 15 s: the host is not running LateJoinPlus, so joining mid-run relies on the host's own late-join mod or the game alone.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 9' peaked at 42 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] Waited 0,1 s for Player 9's Steam ID before loading their upgrades and name tag.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
