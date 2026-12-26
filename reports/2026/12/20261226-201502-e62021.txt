@@ -1,0 +1,1763 @@
+LateJoinPlus bug report 20261226-201502-e62021
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Wizard"
+players: 4
+language: "pt-BR"
+test: false
+
+Mods (11):
+- "DefaultUpgrade" | "REPOJP.DefaultUpgrade" | "4.0.0"
+- "Simple_ValuableScaler" | "REPOJP.Simple_ValuableScaler" | "1.0.0"
+- "REPOLib" | "REPOLib" | "4.5.3"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.1"
+- "NoOrbLimit" | "com.reponoorblimit.host" | "1.1.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.7.0"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.4.0"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "Hover Hauler" | "ricketywrecked.repo.hoverhauler" | "1.0.3"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "Loadout" | "shaboingboings.loadout" | "1.0"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 7 5700X 8-Core Processor  (16 threads)
+Memory: 16294 MB
+Graphics: NVIDIA GeForce RTX 5060 Ti (16052 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 13005 ms
+Most memory this game: 4476 MB
+Most texture memory this game: 1089 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  EnemyDirector.SetInvestigate: ricketywrecked.repo.latejoinplus (prefix)
+  PhotonNetwork.RPC: ricketywrecked.repo.latejoinplus (prefix)
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (15):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  LevelGenerator.GenerateDone: REPOJP.DefaultUpgrade (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  LevelGenerator.Start: ricketywrecked.repo.latejoinplus (prefix), com.reponoorblimit.host (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  NetworkManager.OnPlayerEnteredRoom: REPOJP.DefaultUpgrade (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: REPOJP.DefaultUpgrade (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.LateStart: REPOJP.DefaultUpgrade (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: REPOJP.DefaultUpgrade (prefix), ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), shaboingboings.loadout (postfix), Vippy.SharedUpgradesPlus (postfix)
+  SemiFunc.EnemySpawn: REPOLib (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 27):
+  13:36:04 an error from HarmonyX
+  13:41:30 Level built in 12 s. Slowest step: rooms, 2,5 s from the first player to the last, Player 2.
+  13:48:54 Level built in 9 s. Slowest step: valuables, 2,5 s from the first player to the last, Player 2.
+  13:53:57 Level built in 15 s. Slowest step: rooms, 5,5 s from the first player to the last, Player 2.
+  14:10:43 Level change waited 8 s for everyone's results screen; the last to finish: Player 2 (0 s after the others).
+  14:10:53 Level built in 9 s. Slowest step: valuables, 3 s from the first player to the last, Player 2.
+  14:16:30 Level built in 41 s. Slowest step: rooms, 22,6 s from the first player to the last, Player 2.
+  14:40:27 Level 'Level - Museum'
+  14:40:36 Level built in 9 s. Slowest step: rooms, 3 s from the first player to the last, Player 2.
+  14:46:33 Level built in 30 s. Slowest step: rooms, 16,1 s from the first player to the last, Player 2.
+  15:12:55 Level change waited 8 s for everyone's results screen; the last to finish: Player 5, Player 2 (1 s after the others).
+  15:12:56 Level 'Level - Desert'
+  15:13:05 Level built in 9 s. Slowest step: rooms, 2,5 s from the first player to the last, Player 2.
+  15:18:43 Level built in 24 s. Slowest step: rooms, 10,6 s from the first player to the last, Player 2.
+  15:42:26 an error from Unity Log
+  15:42:26 an error from Unity Log
+  15:42:26 Level change waited 16 s for everyone's results screen; the last to finish: Player 5, Player 4, Player 2 (14 s after the others).
+  15:46:28 Level built in 13 s. Slowest step: rooms, 5 s from the first player to the last, Player 2.
+  16:00:30 Level built in 29 s. Slowest step: rooms, 7,6 s from the first player to the last, Player 2.
+  16:28:17 Level 'Level - Arctic'
+  16:28:32 Level built in 15 s. Slowest step: rooms, 8,1 s from the first player to the last, Player 2.
+  16:40:48 Level built in 27 s. Slowest step: valuables, 7,1 s from the first player to the last, Player 2.
+  17:08:14 an error from Unity Log
+  17:08:14 an error from Unity Log
+  17:08:14 an error from Unity Log
+  17:12:57 Level built in 16 s. Slowest step: rooms, 8,6 s from the first player to the last, Player 2.
+  17:15:15 Level built in 12 s. Slowest step: valuables, 4,5 s from the first player to the last, Player 2.
+(end of settings)
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 55 patches applied, 0 failed.
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 2155 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1915 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 3999 ms, 4 s after start.
+[Info   :LateJoinPlus] Timing: game memory 2146 MB of 16294 MB, 93 MB of it from mods and scripts; textures 401 MB of 16052 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 22 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 13,5 ms (13 fonts).
+[Info   :LateJoinPlus] Timing: slowest frame so far 13005 ms, 17 s after start.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Warning: Unity Log] [2026-12-26T16:36:39] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+   (seen 5 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 31 messages (about 122 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 29 messages (about 104 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 32 messages (about 104 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Warning: Unity Log] RaiseEvent(201) failed. Your event is not being sent! Check if your are in a Room
+   (seen 3 times in total)
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Warning: Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_26_13_36_30
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Warning: Unity Log] [2026-12-26T16:38:59] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for 
+   (seen 4 times in total)
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 28 messages (about 113 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 114 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 22 messages (about 113 bytes each).
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 37 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: rooms, 2,5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 45 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: valuables, 2,5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] Timing: game memory 2800 MB of 16294 MB, 105 MB of it from mods and scripts; textures 340 MB of 16052 MB video memory.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "LandRPC" for viewID 3017 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 5' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 15 s. Slowest step: rooms, 5,5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 111 times in total)
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 2 (0 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "GroundingPoseSyncRequestRPC" for viewID 280 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 48 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: valuables, 3 s from the first player to the last, Player 2.
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 330 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 5' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 330 but this PhotonView does not exist! Was remote PV. Remote called. By: #04 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "SwingHitRPC" for viewID 330 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 51 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You put Item Mine Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 38 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Warning: Unity Log] [2026-12-26T17:16:26] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #4 of player 4 not found when trying to remove
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Run] Level built in 41 s. Slowest step: rooms, 22,6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Mine Explosive/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 4 connected (level Level - Museum). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 4 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 4 finished loading in 7,9 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 4's map (14 messages).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 32 messages (about 156 bytes each).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Slots] You took Item Mine Explosive/1 out of slot 1 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Mine Explosive/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] You took Item Mine Explosive/1 out of slot 1 (1.5 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7,9 s, slowest 7,9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (2 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 2 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 2 (slowest 74 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: rooms, 3 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] Timing: game memory 3459 MB of 16294 MB, 125 MB of it from mods and scripts; textures 615 MB of 16052 MB video memory.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 4 when they died: Item Mine Stun(Clone) #463 2,1 m away, floor 1,05 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 4 when they died: Item Mine Stun(Clone) #463 2,3 m away, floor 1,51 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 4 when they died: Item Mine Stun(Clone) #463 5,6 m away, floor 0,38 m | state Idle | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 50 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 482 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 7 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 482 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 7 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 39 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 30 s. Slowest step: rooms, 16,1 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] Late joiner Player 4 connected (level Level - Desert). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 4 (without LateJoinPlus).
+[Info   :LateJoinPlus] Late joiner Player 4 finished loading in 7,8 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 4's map (15 messages).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 36 messages (about 147 bytes each).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/2 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/2 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 4 when they died: Rigidbody #634 1,9 m away, floor 5,61 m | state - | held by Player 4 | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 4 when they died: Rigidbody #634 2,4 m away, floor 6,26 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 4 when they died: Rigidbody #634 5,8 m away, floor 4,80 m | state - | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.9 m away, 1.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/2 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/2 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/2 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (3 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] [Run] Level change waited 8 s for everyone's results screen; the last to finish: Player 5, Player 2 (1 s after the others).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Desert': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 7,8 s, slowest 7,8 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (2 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 2 (slowest 32 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 51 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 9 s. Slowest step: rooms, 2,5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $205K.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $305K.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 34 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/2 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Warning: Unity Log] Received RPC "GrabStartedRPC" for viewID 703 but this PhotonView does not exist! Was remote PV. Remote called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 5 when they died: Item Gun Handgun(Clone) #721 1,6 m away, floor 1,42 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 5 when they died: Item Gun Handgun(Clone) #721 0,9 m away, floor 0,48 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 5 when they died: Item Gun Handgun(Clone) #721 1,6 m away, floor 0,09 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/2 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 2 (0.9 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 4 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 47 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 24 s. Slowest step: rooms, 10,6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/1 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 3 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/2 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/1 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/2 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/4 in slot 3.
+[Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 4, Stamina 8, Speed 4, Strength 8, Range 1, Throw 1, ExtraJump 5, Launch 2, TumbleWings 2, TumbleClimb 1, CrouchRest 4, DeathHeadBattery 1, MapPlayerCount 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (0.3 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/2 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/3 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 2 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 834 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 5' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 834 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 5' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/2 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/3 out of slot 3 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/3 out of slot 1 (0.9 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/2 out of slot 2 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 3 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Warning: Unity Log] Received RPC "GrabLinkRPC" for viewID 876 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 11 times in total)
+[Warning: Unity Log] Received RPC "GrabPointSyncRPC" for viewID 876 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 11 times in total)
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 2 (0.9 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 3.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/3 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/3 out of slot 3 (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/4 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Handgun/3 out of slot 1 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Warning: Unity Log] Received RPC "GrabStartedRPC" for viewID 887 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Warning: Unity Log] Received RPC "GrabEndedRPC" for viewID 887 but this PhotonView does not exist! Was remote PV. Remote called. By: #06 'Player 4' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 3 (0.9 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/2 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/2 in slot 3.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/3 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/2 out of slot 3 (1.5 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Error  : Unity Log] Connection lost. OnStatusChanged to TimeoutDisconnect. Client state was: Joined. SCS v0 UDP SocketError: 0 
+[Info   : Unity Log] Disconnected from server for reason ClientTimeout
+[Error  : Unity Log] network disconnect report: cause=ClientTimeout, summary=SCS v0 UDP SocketError: 0  (458752), build=0.5.4, scene=Main, game=EndWait, loading=14,2s, receiveGap=6989ms, rtt=140ms, rttVariance=6ms, resends=1376
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Run] Level change waited 16 s for everyone's results screen; the last to finish: Player 5, Player 4, Player 2 (14 s after the others).
+[Info   :LateJoinPlus] [Report] Session (2 level(s) with activity): OK | joins 2 (0 with LateJoinPlus), loaded 2 (avg 7,9 s, slowest 7,9 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 2 (4 rooms) | extraction: opened for joiner 2, already had it 0, softlocks prevented 0, auto-presses ignored 9 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 4 (slowest 74 ms)
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 22 messages (about 106 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 27 messages (about 102 bytes each).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 30 messages (about 106 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 24 messages (about 111 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 35 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 36 messages (about 95 bytes each).
+[Info   :LateJoinPlus] [Run] Level built in 13 s. Slowest step: rooms, 5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $530K.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Boltzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Boltzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 50 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Leaf Blower/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Revolver/1 out of slot 2 (1.6 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/6 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/4 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/3 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/5 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/3 out of slot 1 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/3 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "ResetPhysPusher" for viewID 2017 but this PhotonView does not exist! Was remote PV. Owner called. By: #02 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 70 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 29 s. Slowest step: rooms, 7,6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You's Item Gun Handgun/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Drone Indestructible/4 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Leaf Blower/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Shotgun/3 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/6 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] 6 remembered item(s) are in their slots, 20 s into this level.
+[Info   :LateJoinPlus] Late joiner Player 4 connected (level Level - Arctic). Catching them up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Sent the setup of 15 level piece(s) once to Player 4 (without LateJoinPlus).
+[Info   :LateJoinPlus] Player 4 (without LateJoinPlus) tried an inventory slot, but a joiner's game usually skips its slots until the next level (Try Slots For Joiners Without Mod is off). The item stays in their hand instead of disappearing.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/3 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] Late joiner Player 4 finished loading in 8,1 s (without LateJoinPlus).
+[Info   :LateJoinPlus] Uncovered 2 explored room(s) on Player 4's map (13 messages).
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 148 bytes each).
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/5 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/1 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/1 out of slot 1 (1.1 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/4 out of slot 3 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Laser/1 was forced out of slot 1, as happens when someone dies (0.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/6 was forced out of slot 2, as happens when someone dies (0.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Leaf Blower/1 was forced out of slot 3, as happens when someone dies (0.4 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Leaf blower(Clone) #297 0,1 m away, floor 2,19 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/3 out of slot 2 (1.5 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/4 in slot 3.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/3 out of slot 2 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/4 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Stun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/4 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/5 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Shotgun/4 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/2 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/2 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Revolver/2 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/5 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/5 out of slot 2 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 1: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 2: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 4 tried to put Item Gun Handgun/3 in slot 3: it stays in their hand, as their slots aren't working yet.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/5 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/4 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/4 out of slot 3 (1.4 m away, 1.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/1 out of slot 1 (0.4 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Shotgun/4 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/3 out of slot 2 (0.6 m away, 0.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/3 out of slot 2 (0.6 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Handgun/5 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Handgun/5 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Handgun/5 was forced out of slot 2, as happens when someone dies (0.6 m away, -0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Gun Revolver/3 was forced out of slot 3, as happens when someone dies (0.7 m away, -0.7 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #271 0,0 m away, floor 0,09 m | state Idle owner 2024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #285 0,0 m away, floor 0,12 m | state Idle owner 2024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #271 0,8 m away, floor 0,19 m | state Idle owner 2024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #285 0,8 m away, floor 0,22 m | state Idle owner 2024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 5 when they died: Item Gun Shotgun(Clone) #280 1,7 m away, floor 0,05 m | state Idle owner 2024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item held by Player 5 when they died is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Handgun/1 was forced out of slot 1, as happens when someone dies (1.7 m away, 1.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Stun/2 was forced out of slot 2, as happens when someone dies (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Shotgun/5 was forced out of slot 3, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #272 0,4 m away, floor 4,86 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Stun(Clone) #310 0,0 m away, floor 0,03 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #281 0,2 m away, floor 0,02 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #272 4,3 m away, floor 8,69 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #281 1,4 m away, floor 0,05 m | state Idle owner 4024 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/3 out of slot 2 (1.4 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Too many slot actions in this level: the rest aren't logged.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Birthday Boys ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Milk ×1.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $232K.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Centrifuge ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Cubic Tower ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 10 Gnomes ×10.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum RubenDoll ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Magnet ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Usb stick ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Lighter ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum RubenDoll ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Small Gem ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Cocktail ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Server Rack ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Tall Guy ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Spider Potion ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Distillery ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Vinyl ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Dragon Skull ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Dragon Skull ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #283 0,0 m away, floor 0,13 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #279 0,1 m away, floor 0,03 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #283 1,0 m away, floor 0,50 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #279 1,0 m away, floor 0,03 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #283 1,4 m away, floor 0,10 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #279 1,6 m away, floor 0,00 m | state Idle owner 1048 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Kettle ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Cowboy boot trophy ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Bottle ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Map ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Map ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Trophy ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Ship in a bottle ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Ship in a bottle ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Kettle ×1.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 3 player(s) to you.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Report] Level 'Level - Arctic': OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 8,1 s, slowest 8,1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (2 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 3 (slowest 27 ms)
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 15 s. Slowest step: rooms, 8,1 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] Timing: game memory 4048 MB of 16294 MB, 136 MB of it from mods and scripts; textures 1018 MB of 16052 MB video memory.
+[Info   :LateJoinPlus] [Menu] Volume for Player 5 set to 25%.
+   (seen 4 times in total)
+[Info   :LateJoinPlus] [Menu] Volume for Player 2 set to 25%.
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1088 but this PhotonView does not exist! View was/is ours. Remote called. By: #04 'Player 5'
+   (seen 39 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1088 but this PhotonView does not exist! View was/is ours. Remote called. By: #05 'Player 4'
+   (seen 39 times in total)
+[Warning: Unity Log] Received RPC "ToggleItemRPC" for viewID 1088 but this PhotonView does not exist! View was/is ours. Remote called. By: #02 'Player 2'
+   (seen 39 times in total)
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Small Health Pack (25) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Small Health Pack (25) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Duct Taped Grenades ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Duct Taped Grenades ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Enemies can only be spawned in a level that has enemies.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Death Head Battery Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Roll Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Roll Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Recharge Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Large Health Pack (100) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Large Health Pack (100) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Climb Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Climb Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Range Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Launch Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Large Health Pack (100) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Small Health Pack (25) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Small Health Pack (25) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gun ×1.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 4 when they died: Item Grenade Duct Taped(Clone) #499 1,4 m away, floor 1,73 m | state Idle | held by nobody | kinematic False collisions True colliders on 5/5 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 4 when they died: Item Grenade Duct Taped(Clone) #499 2,3 m away, floor 0,00 m | state Idle | held by nobody | kinematic False collisions True colliders on 5/5 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held by Player 4 when they died: Item Grenade Duct Taped(Clone) #499 1,9 m away, floor 0,11 m | state Idle | held by nobody | kinematic False collisions True colliders on 5/5 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Medium Health Pack (50) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Energy Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - Valuables can only be spawned in a level.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sprint Speed Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Crouch Rest Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Small Health Pack (25) ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1044K.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Shotgun/1 is back in slot 3 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/3 is back in slot 1 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/5 is back in slot 2 (the game restoring slots).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Grenade Duct Taped/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/4 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/5 out of slot 2 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/1 out of slot 3 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/4 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Grenade Duct Taped/2 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Stun/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Phase Bridge/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/1 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Laser/1 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Torque/1 in slot 3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Drone Torque/1 out of slot 3 (2.0 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Drone Torque/1 in slot 3.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 51 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Report] Session (1 level(s) with activity): OK | joins 1 (0 with LateJoinPlus), loaded 1 (avg 8,1 s, slowest 8,1 s), left while loading 0, still loading at level end 0, stuck 0 | map reveal 1 (2 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 3 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, re-sent to players 0 | slow catch-up steps 3 (slowest 27 ms)
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[Info   :LateJoinPlus] Timing: game memory 3531 MB of 16294 MB, 131 MB of it from mods and scripts; textures 793 MB of 16052 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 4' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 1 KB in 19 messages (about 105 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 2' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 26 messages (about 103 bytes each).
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Phone] Key P: blocked (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=True).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 5' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 115 bytes each).
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 37 messages/s (flood limit 500); most data from one player 3 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 27 s. Slowest step: valuables, 7,1 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/2 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/6 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/2 out of slot 1 (1.0 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/8 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/3 out of slot 2 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/3 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Handgun/5 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/3 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Laser/1 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/5 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (2.0 m away, 2.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/5 out of slot 2 (1.0 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Health Pack Medium/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/3 out of slot 3 (0.9 m away, 0.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Leaf Blower/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Leaf Blower/1 out of slot 3 (1.5 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Leaf Blower/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Stun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Stun/2 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Laser/1 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (1.8 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Health Pack Medium/2 was forced out of slot 2, as happens when someone dies (0.4 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 2's Item Leaf Blower/1 was forced out of slot 3, as happens when someone dies (0.1 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Health Pack Medium(Clone) #194 0,0 m away, floor 8,07 m | state Idle owner 3010 | held by nobody | kinematic False collisions True colliders on 1/1 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Leaf blower(Clone) #184 0,0 m away, floor 0,67 m | state Idle owner 3010 | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Stun/2 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You's Item Gun Revolver/3 was forced out of slot 2, as happens when someone dies (0.5 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Stun/2 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #162 0,1 m away, floor 0,13 m | state Idle owner 1010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #162 6,7 m away, floor 13,81 m | state Idle owner 1010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,02 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/6 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host healall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Stun/2 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/6 in slot 1.
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Laser/1 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/4 out of slot 1 (1.3 m away, 1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/4 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Indestructible Drone ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/11 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 5 when they died: Item Gun Revolver(Clone) #281 1,3 m away, floor 0,41 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Shotgun/6 was forced out of slot 1, as happens when someone dies (0.5 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Shotgun/8 was forced out of slot 2, as happens when someone dies (0.7 m away, 0.7 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Handgun/5 was forced out of slot 3, as happens when someone dies (0.6 m away, 0.5 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item held by Player 5 when they died is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #153 0,9 m away, floor 0,15 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #155 0,9 m away, floor 3,26 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Handgun(Clone) #138 0,9 m away, floor 1,87 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #155 13,7 m away, floor 0,21 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #155 11,2 m away, floor 0,00 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/6 in slot 3.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/7 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/1 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/4 was forced out of slot 1, as happens when someone dies (1.6 m away, -1.0 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Stun/2 was forced out of slot 2, as happens when someone dies (1.6 m away, -0.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Laser/1 was forced out of slot 3, as happens when someone dies (1.5 m away, -0.9 m above their feet).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/7 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Revolver/7 out of slot 1 (2.1 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Revolver/7 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/11 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/11 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/11 out of slot 2 (1.9 m away, 1.8 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/11 in slot 2.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/4 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned C.A.R.T. ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/11 out of slot 2 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/4 out of slot 1 (1.2 m away, 0.9 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/9 in slot 1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/11 out of slot 3 (1.5 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You put Item Drone Indestructible/11 in slot 3.
+[Info   :LateJoinPlus] [Death drop] Player 4 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 4 when they died: Valuable Manor Bottle(Clone) #238 2,0 m away, floor 6,67 m | state - | held by nobody | kinematic False collisions True colliders on 3/3 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item held by Player 4 when they died is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Slots] Player 4's Item Gun Revolver/7 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #164 0,0 m away, floor 0,13 m | state Idle owner 2010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #164 2,3 m away, floor 9,39 m | state Idle owner 2010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Bomb Thrower ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Elsas ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Valuable Throwers ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Birthday Boys ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 4 Slow Mouths ×4.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Upscreams ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Head ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Floaters ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 4 Thin Men ×4.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Slow Walker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Slow Walker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shadow ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shadow ×1.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/1 was forced out of slot 1, as happens when someone dies (0.6 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Shotgun/7 was forced out of slot 2, as happens when someone dies (0.6 m away, 0.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/6 was forced out of slot 3, as happens when someone dies (0.5 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #165 0,0 m away, floor 0,24 m | state Idle owner 4010 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate -0,02 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #154 0,0 m away, floor 0,09 m | state Idle owner 4010 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate -0,02 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #163 0,0 m away, floor 0,33 m | state Idle owner 4010 | held by nobody | kinematic True collisions False colliders on 4/4 | active False deactivate -0,02 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #165 6,4 m away, floor 0,00 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #154 4,3 m away, floor 4,14 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #163 0,1 m away, floor 0,14 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #165 9,4 m away, floor 0,09 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #154 12,8 m away, floor 0,02 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #163 2,3 m away, floor 0,12 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/9 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/9 in slot 1.
+[Info   :LateJoinPlus] [Admin] Our powers from the host: God mode.
+[Info   :LateJoinPlus] [Admin] Host power You: done - God mode for You: on.
+[Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host world: done - Valuables don't break: on.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/7 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/7 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/7 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/7 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host despawn: done - Removed 35 enemies.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/7 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/7 out of slot 1 (1.1 m away, 0.8 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Rocking Chair ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Arctic Creature Leg ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Wizard Crystal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Cubic Tower ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Desert Pan Flute ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Manor Vase Small ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Cubic Tower ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Museum Plane ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/13 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/10 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/12 in slot 3.
+[Info   :LateJoinPlus] Timing: game memory 4063 MB of 16294 MB, 146 MB of it from mods and scripts; textures 980 MB of 16052 MB video memory.
+[Info   :LateJoinPlus] [Slots] You took Item Drone Indestructible/11 out of slot 3 (1.7 m away, 1.5 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/13 out of slot 1 (1.8 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/13 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/14 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/11 in slot 2.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/15 in slot 3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 3 Animals ×3.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 2 Spinny ×2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 2 Spinny ×2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Group - 6 Bangs ×6.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Revolver/17 in slot 1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shadow ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Bowtie ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Animal ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Birthday Boy ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gnome ×4.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Gnome ×4.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tick ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Slow Mouth ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Slow Mouth ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tricycle ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Heart Hugger ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object.
+Stack trace:
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <398789c008484afa80c3315b7c00257b>:0)
+UnityEngine.Component.get_transform () (at <398789c008484afa80c3315b7c00257b>:0)
+EnemyGnomeDirector.SetPosition (UnityEngine.Vector3 _initialPosition) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+EnemyGnomeDirector.Investigate (UnityEngine.Vector3 _position) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+EnemyGnome.OnInvestigate () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+UnityEngine.Events.InvokableCall.Invoke () (at <398789c008484afa80c3315b7c00257b>:0)
+UnityEngine.Events.UnityEvent.Invoke () (at <398789c008484afa80c3315b7c00257b>:0)
+EnemyStateInvestigate.SetRPC (UnityEngine.Vector3 position, System.Boolean _pathfindOnly, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Pun.PhotonNetwork.DMD<Photon.Pun.PhotonNetwork::RPC>(Photon.Pun.PhotonView,string,Photon.Pun.RpcTarget,Photon.Realtime.Player,bool,object[])
+Photon.Pun.PhotonNetwork.RPC (Photon.Pun.PhotonView view, System.String methodName, Photon.Pun.RpcTarget target, System.Boolean encrypt, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonView.RPC (System.String methodName, Photon.Pun.RpcTarget target, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+EnemyStateInvestigate.Set (UnityEngine.Vector3 position, System.Boolean _pathFindOnly) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+(wrapper dynamic-method) EnemyDirector.DMD<EnemyDirector::SetInvestigate>(EnemyDirector,UnityEngine.Vector3,single,bool)
+ItemGun.ShootRPC (Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGunRevolver.TriggerRPC (System.Boolean fired, System.Int32 rounds, System.Single angle, Photon.Pun.PhotonMessageInfo _info) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) (at <b2ed3aa968d84284a17b07ec9195055c>:0)
+Photon.Pun.PhotonNetwork.ExecuteRpc (ExitGames.Client.Photon.Hashtable rpcData, Photon.Realtime.Player sender) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+(wrapper dynamic-method) Photon.Pun.PhotonNetwork.DMD<Photon.Pun.PhotonNetwork::RPC>(Photon.Pun.PhotonView,string,Photon.Pun.RpcTarget,Photon.Realtime.Player,bool,object[])
+Photon.Pun.PhotonNetwork.RPC (Photon.Pun.PhotonView view, System.String methodName, Photon.Pun.RpcTarget target, System.Boolean encrypt, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+Photon.Pun.PhotonView.RPC (System.String methodName, Photon.Pun.RpcTarget target, System.Object[] parameters) (at <80c2d2b358a24fef9466c5da0999ef7b>:0)
+ItemGunRevolver.TriggerPull () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGun.Shoot () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGun.ShootLogic () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGun.StateIdle (System.Boolean _fixedUpdate) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGun.StateMachine (System.Boolean _fixedUpdate) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemGun.Update () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+   (seen 3 times in total)
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - At most 30 spawned enemies at once; remove some first.
+[Info   :LateJoinPlus] [Slots] Player 2 took Item Gun Revolver/17 out of slot 1 (1.9 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/13 out of slot 1 (1.5 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5 took Item Gun Shotgun/11 out of slot 2 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 put Item Gun Shotgun/13 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/10 out of slot 2 (1.6 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/12 out of slot 3 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extra Jump Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Strength Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stamina Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Health Upgrade ×1.
+[Info   :LateJoinPlus] [Slots] Player 4 took Item Gun Shotgun/13 out of slot 1 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Death drop] Player 2 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (1.1 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (1.1 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/14 was forced out of slot 1, as happens when someone dies (0.5 m away, 0.1 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/15 was forced out of slot 3, as happens when someone dies (0.3 m away, 0.0 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #414 1,4 m away, floor 0,45 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #415 1,4 m away, floor 3,68 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin -0,01 | view owner 1
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Shotgun/10 in slot 1.
+[Info   :LateJoinPlus] [Slots] Player 5 put Item Gun Revolver/18 in slot 2.
+[Info   :LateJoinPlus] [Death drop] Player 5 died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Shotgun/10 was forced out of slot 1, as happens when someone dies (1.6 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Slots] Player 5's Item Gun Revolver/18 was forced out of slot 2, as happens when someone dies (1.7 m away, 1.6 m above their feet).
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #419 0,2 m away, floor 0,01 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #418 0,1 m away, floor 1,73 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #419 12,4 m away, floor 13,91 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0,5 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #418 4,1 m away, floor 5,39 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Shotgun(Clone) #419 1,8 m away, floor 0,01 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, dropped from a dead player's slot: Item Gun Revolver(Clone) #418 3,2 m away, floor 0,10 m | state Idle owner 4010 | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (0.5 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/9 out of slot 1 (1.0 m away, 0.2 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Shotgun/9 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Shotgun/9 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (1.1 m away, 0.4 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Revolver/12 in slot 2.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Revolver/12 out of slot 2 (1.7 m away, 1.3 m above their feet).
+[Info   :LateJoinPlus] [Slots] You put Item Gun Handgun/4 in slot 1.
+[Info   :LateJoinPlus] [Slots] You took Item Gun Handgun/4 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[Info   :LateJoinPlus] [Admin] Host healall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Not now: wait until the level has loaded.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Warning: Unity Log] Received RPC "OverrideDisableSpecialGrabPowersSetRPC" for viewID 3010 but this PhotonView does not exist! Was remote PV. Owner called. By: #03 'Player 2' Maybe GO was destroyed but RPC not cleaned up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 5' peaked at 66 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 16 s. Slowest step: rooms, 8,6 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sledge Hammer ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sledge Hammer ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Trapzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Trapzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Baseball Bat ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Frying Pan ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Orb ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Orb ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Valuable Tracker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Valuable Tracker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extraction Tracker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Extraction Tracker ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Duck Bucket ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Duck Bucket ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Scout ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Scout ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Hauler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Hauler ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Semibot Walkies ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tumble Climb Upgrade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Adventure Cable ×1.
+[Info   :LateJoinPlus] [Admin] Host money: done - Money set to $1011K.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host spawn: not done - This level has no cosmetic boxes.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 3 player(s) to you.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 3 player(s) to you.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: valuables, 4,5 s from the first player to the last, Player 2.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Stun Grenade ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Boltzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Boltzap ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Pulse Pistol ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Pulse Pistol ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tranq Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tranq Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tranq Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Tranq Gun ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Sword ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Explosive Mine ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Explosive Mine ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Inflatable Hammer ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Inflatable Hammer ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Adventure Cable ×1.
+[Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Human Adventure Cable ×1.
+[Info   :LateJoinPlus] [Slots] Player 2 put Item Gun Shotgun/6 in slot 1.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 4' peaked at 53 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
