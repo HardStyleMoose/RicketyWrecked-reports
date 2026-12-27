@@ -1,0 +1,306 @@
+LateJoinPlus bug report 20261227-131443-b8bdc9
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on the loading screen."
+role: "host"
+level: "Level - Arena Fight"
+players: 3
+language: "en-US"
+test: false
+
+Mods (4):
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.7.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.3"
+- "R.E.P.O Fixes+" | "ricketywrecked.repo.fixes" | "1.3.10"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Truck
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = false
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 5
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 10
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26200)
+CPU: Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz (16 threads)
+Memory: 32601 MB
+Graphics: NVIDIA GeForce RTX 3070 (8018 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 3122 ms
+Most memory this game: 3213 MB
+Most texture memory this game: 298 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Patches that failed: SyncService.ApplyTeamSnapshot
+Who patches the methods in this log's errors:
+  SyncService.ApplyTeamSnapshot: ricketywrecked.repo.latejoinplus (prefix)
+Game methods several mods patch (9):
+  EnemyTumbler.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (prefix)
+  NetworkConnect.OnJoinedRoom: ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerAvatar.Awake: ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerAvatar.Start: Vippy.SharedUpgradesPlus (prefix), ricketywrecked.repo.latejoinplus (postfix)
+  PlayerHealth.Hurt: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+  PlayerVoiceChat.Start: ricketywrecked.repo.fixes (prefix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.fixes (postfix)
+  PlayerVoiceChat.Update: ricketywrecked.repo.latejoinplus (prefix), ricketywrecked.repo.fixes (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (prefix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 3):
+  22:04:23 an error from HarmonyX
+  22:04:24 an error from Unity Log
+  22:14:06 an error from Unity Log
+(end of settings)
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Items
+[Info   :R.E.P.O Fixes+] [Spawned items] REPOLib not found; nothing to do.
+[Info   :R.E.P.O Fixes+] R.E.P.O Fixes+ loaded: 54 patches applied, 0 failed.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[Error  :  HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[Error  : Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1441 ms.
+[Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 2 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1408 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Info   :LateJoinPlus] Timing: slowest frame so far 3122 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1450 MB of 32601 MB, 55 MB of it from mods and scripts; textures 89 MB of 8018 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 10 ms and 1 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1.6 ms (13 fonts).
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] LATEJOIN  KR JP VC ONLY'; as typed: 'latejoin  KR JP VC only'.
+[Warning: Unity Log] [2026-12-27T13:05:22] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for マイク (4- ArctisX PnP Microphone)
+[Info   :LateJoinPlus] Timing: game memory 2031 MB of 32601 MB, 60 MB of it from mods and scripts; textures 122 MB of 8018 MB video memory.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 49' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (2 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 0 loading, 2 ready); the players panel is up.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 2 player(s) (0 on the results screen, 1 loading, 1 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 49' peaked at 35 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 49' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 35 messages (about 118 bytes each).
+[Info   :LateJoinPlus] Timing: game memory 2550 MB of 32601 MB, 70 MB of it from mods and scripts; textures 289 MB of 8018 MB video memory.
+[Info   :LateJoinPlus] [Death drop] Player 49 died; the host shows them holding 1 item(s).
+[Info   :LateJoinPlus] [Death drop] +0.15 s, held Player 288 Player 49 when they died: Player Tumble(Clone) #1018 1.3 m away, floor 0.36 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +0.5 s, held Player 288 Player 49 when they died: Player Tumble(Clone) #1018 1.2 m away, floor 0.35 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] +3 s, held Player 288 Player 49 when they died: Player Tumble(Clone) #1018 1.2 m away, floor 0.35 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[Info   :LateJoinPlus] Late joiner Player 19 connected (level Level - Desert). Catching them up.
+[Warning: Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_27_22_05_17
+[Info   :LateJoinPlus] Player 19 is running a compatible late-join mod (LJ+ 1.2.2).
+[Info   :LateJoinPlus] [Moderators] Asked Player 19 (LateJoinPlus) whether they hold one of our moderator keys.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 19' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] [Admin] Player 19's LateJoinPlus has the Admin page (1.2).
+[Info   :LateJoinPlus] [Moderators] Player 19 holds no moderator key of ours.
+[Error  : Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 3001. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if Player 274 enable RunRpcCoroutines). RPCs are a one-way message.
+[Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 19' (player #3) (to object 1023): they're for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 19' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 41 messages (about 114 bytes each).
+=== Previous game session ===
+(earlier lines left out)
+[23:10:09.689] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[23:10:12.203] [Error  :HarmonyX] Failed to patch static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact): System.Exception: Parameter "teamSnapshot" not found in method static System.Collections.IEnumerator SharedUpgradesPlus.Services.SyncService::ApplyTeamSnapshot(PlayerAvatar player, string steamID, bool exact)
+  at HarmonyLib.Public.Patching.HarmonyManipulator.EmitCallParameter (System.Reflection.MethodInfo patch, System.Boolean allowFirsParamPassthrough, Mono.Cecil.Cil.VariableDefinition& tmpObjectVar, System.Collections.Generic.List`1[HarmonyLib.Public.Patching.HarmonyManipulator+ArgumentBoxInfo]& tmpBoxVars) [0x007ae] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WritePrefixes (HarmonyLib.Internal.Util.ILEmitter+Label returnLabel) [0x00179] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Public.Patching.HarmonyManipulator.WriteImpl () [0x0022c] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+[23:10:12.605] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[23:10:12.605] [Warning:HarmonyX] AccessTools.Method: type is null
+   (seen 2 times in total)
+[23:10:13.275] [Error  :Unity Log] OperationException : Failed to initialize localization, could not preload string tables.
+[23:10:14.060] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[23:10:14.064] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[23:10:14.065] [Info   :LateJoinPlus] Timing: start-up took 1562 ms.
+[23:10:14.065] [Warning:LateJoinPlus] Patch group SharedUpgradesRejoinLevels could not be applied (HarmonyException: IL Compile Error (unknown location)). That feature is disabled; everything else still works.
+[23:10:14.065] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 2 Steam IDs, on).
+[23:10:14.065] [Info   :LateJoinPlus] Timing: late patches took 1470 ms.
+[23:10:14.099] [Warning:Unity Log] Unable to load font face for [] font asset.
+[23:10:14.433] [Info   :LateJoinPlus] Timing: slowest frame so far 3149 ms, 3 s after start.
+[23:10:14.433] [Info   :LateJoinPlus] Timing: game memory 1465 MB of 32601 MB, 56 MB of it from mods and scripts; textures 89 MB of 8018 MB video memory.
+[23:10:14.434] [Info   :LateJoinPlus] Timing: Chinese font set-up took 10 ms and 1 MB.
+[23:10:14.434] [Info   :LateJoinPlus] Timing: the 3-second font scan took 1.7 ms (13 fonts).
+[23:10:25.001] [Info   :Unity Log] leaving photon
+[23:10:25.004] [Info   :Unity Log] Leave to Main Menu
+[23:10:32.975] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+   (seen 2 times in total)
+[23:10:57.719] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[23:11:02.784] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[23:11:02.784] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[23:11:03.043] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.NetworkPrefabs
+[23:11:03.139] [Info   :R.E.P.O Fixes+] [Connection timeout] Photon disconnect timeout set to 30s, resends to 10; voice chat 30s.
+[23:11:03.153] [Warning:Unity Log] [2026-12-26T14:11:03] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[23:11:03.282] [Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] LATEJOIN  KR JP VC ONLY'; as typed: 'latejoin  KR JP VC only'.
+[23:11:07.798] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[23:11:12.799] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[23:11:13.786] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (1 on the results screen, 0 loading, 0 ready); the players panel is up.
+[23:11:14.322] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 0 loading, 1 ready); the players panel is up.
+[23:11:14.484] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[23:11:39.370] [Info   :LateJoinPlus] Late joiner Player 212 connected (level Level - Museum). Catching them up.
+[23:11:39.921] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 212' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[23:11:42.369] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 212 (without LateJoinPlus).
+[23:11:42.912] [Info   :LateJoinPlus] Timing: game memory 2533 MB of 32601 MB, 72 MB of it from mods and scripts; textures 267 MB of 8018 MB video memory.
+[23:11:46.868] [Info   :LateJoinPlus] Late joiner Player 212 finished loading in 7.5 s (without LateJoinPlus).
+[23:11:48.209] [Info   :LateJoinPlus] Uncovered 1 explored room(s) on Player 212's map (8 messages).
+[23:11:55.863] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 7 times in total)
+[23:11:57.603] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+   (seen 2 times in total)
+[23:12:09.975] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 212' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 135 bytes each).
+[23:12:14.259] [Info   :LateJoinPlus] Late joiner Player 72 connected (level Level - Museum). Catching them up.
+[23:12:14.979] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 72' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[23:12:17.270] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 72 (without LateJoinPlus).
+[23:12:21.755] [Info   :LateJoinPlus] Late joiner Player 72 finished loading in 7.5 s (without LateJoinPlus).
+[23:12:23.096] [Info   :LateJoinPlus] Uncovered 1 explored room(s) on Player 72's map (8 messages).
+[23:12:23.407] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 19 times in total)
+[23:12:37.043] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 2 player(s) to Player 274.
+[23:12:45.098] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 72' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 5 KB in 35 messages (about 148 bytes each).
+[23:12:50.523] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $10K.
+[23:12:53.287] [Info   :LateJoinPlus] [Admin] Host money: done - Money set to $0K.
+[23:12:58.948] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:13:19.269] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:13:32.984] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 1 item(s).
+[23:13:33.135] [Info   :LateJoinPlus] [Death drop] +0.15 s, held Player 288 Player 72 when they died: Rigidbody #45 2.4 m away, floor 0.12 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:13:33.488] [Info   :LateJoinPlus] [Death drop] +0.5 s, held Player 288 Player 72 when they died: Rigidbody #45 2.4 m away, floor 0.12 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:13:35.984] [Info   :LateJoinPlus] [Death drop] +3 s, held Player 288 Player 72 when they died: Rigidbody #45 2.4 m away, floor 0.12 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:13:36.315] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:13:38.542] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:13:41.145] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:13:46.624] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:13:49.371] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:13:52.322] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 1 item(s).
+[23:13:52.476] [Info   :LateJoinPlus] [Death drop] +0.15 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 1.8 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:13:52.831] [Info   :LateJoinPlus] [Death drop] +0.5 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 1.5 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:13:54.339] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:13:55.322] [Info   :LateJoinPlus] [Death drop] +3 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 1.3 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:14:05.285] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 1 item(s).
+[23:14:05.437] [Info   :LateJoinPlus] [Death drop] +0.15 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 2.1 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:14:05.791] [Info   :LateJoinPlus] [Death drop] +0.5 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 1.9 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:14:06.965] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:14:08.289] [Info   :LateJoinPlus] [Death drop] +3 s, held Player 288 Player 212 when they died: Item Cart Medium(Clone) #30 2.3 m away, floor 0.19 m | state - | held Player 288 nobody | kinematic False collisions True colliders on 11/11 | active True deactivate -Player 251 pin 0 | view owner 1
+[23:14:36.245] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[23:14:38.963] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:14:43.806] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:14:46.194] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:14:59.084] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:15:01.347] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:05.493] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:06.463] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:15:08.645] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:15:08.803] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:11.314] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:12.463] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:15:14.259] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:14.810] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:15:15.093] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[23:15:15.793] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:16.345] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[23:15:17.496] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:18.840] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[23:15:19.282] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:15:19.310] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 3 times in total)
+[23:15:19.961] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:20.202] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 4 times in total)
+[23:15:21.503] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:15:21.712] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 2 times in total)
+[23:15:22.204] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:22.387] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 7 times in total)
+[23:15:24.681] [Info   :LateJoinPlus] [Death drop] Player 72 died; the host shows them holding 0 item(s).
+[23:15:25.099] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+[23:15:25.293] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:25.494] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 3 times in total)
+[23:15:26.765] [Info   :LateJoinPlus] [Death drop] Player 212 died; the host shows them holding 0 item(s).
+[23:15:26.808] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 3 times in total)
+[23:15:27.500] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[23:15:27.684] [Info   :LateJoinPlus] [Admin] Host reviveall: not done - Nobody is dead.
+   (seen 12 times in total)
+[23:15:38.275] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 3 player(s).
+[23:16:00.522] [Info   :LateJoinPlus] Late joiner Player 176 connected (level Level - Museum). Catching them up.
+[23:16:00.661] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 176' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[23:16:03.534] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 176 (without LateJoinPlus).
+[23:16:09.028] [Info   :LateJoinPlus] Late joiner Player 176 finished loading in 8.5 s (without LateJoinPlus).
+[23:16:11.334] [Info   :LateJoinPlus] Uncovered 4 explored room(s) on Player 176's map (31 messages).
+[23:16:30.726] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 176' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 20 messages (about 155 bytes each).
+[23:17:34.056] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[23:17:34.526] [Warning:Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_26_23_10_57
