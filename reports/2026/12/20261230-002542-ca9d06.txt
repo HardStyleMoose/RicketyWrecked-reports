@@ -1,0 +1,1051 @@
+LateJoinPlus bug report 20261230-002542-ca9d06
+v: 1
+mod: "LateJoinPlus"
+modVersion: "1.2.2"
+gameVersion: "0.5.4"
+category: "join"
+description: "Stuck on a loading screen."
+role: "host"
+level: "Level - Lobby Menu"
+players: 3
+language: "pt-BR"
+test: false
+
+Mods (9):
+- "REPOLib" | "REPOLib" | "2.0.1"
+- "Self Moving Cart" | "Syntaxe.SelfMovingCart" | "1.3.3"
+- "SharedUpgradesPlus" | "Vippy.SharedUpgradesPlus" | "1.4.3"
+- "ChaosParty" | "chaosdev.chaosparty" | "1.1.0"
+- "Revive Zones 复活区域" | "com.yanyan.repo.revivezones" | "0.1.0"
+- "Menu Lib" | "nickklmao.menulib" | "2.6.0"
+- "REPOConfig" | "nickklmao.repoconfig" | "1.2.7"
+- "LateJoinPlus" | "ricketywrecked.repo.latejoinplus" | "1.2.2"
+- "LateJoinNow" | "zichen.latejoinnow" | "1.1.2"
+
+Log:
+Player picked: Stuck on a loading screen
+LateJoinPlus settings:
+Admin/ModeratorSpawnMax = 5
+Admin/ModeratorsMayChangeLevel = true
+Bug reports/Enabled = true
+Bug reports/OfferAfterError = true
+Calls/AllowCallRequests = true
+Calls/AllowTexts = true
+Calls/CallMicBoost = 100
+Calls/CallPanelCorner = TopRight
+Calls/CallVolumePercent = 100
+Calls/KeepTexts = false
+Calls/MaxCallMinutes = 0
+Calls/MinutesBetweenCalls = 0
+Calls/NotificationTime = 5
+Calls/OutsideCallVolume = 15
+Calls/PhoneClock24Hour = false
+Calls/PhoneComesUpWhenRung = true
+Calls/PhoneControls = Arrows
+Calls/PhonePosition = BottomMiddle
+Calls/PhoneSize = Normal
+Calls/PhoneUsesMouse = true
+Calls/PhoneWallpaper = Dusk
+Calls/RingSound = true
+Calls/SendReadReceipts = true
+Calls/ShowCallPanel = true
+Debug/DebugLogging = false
+Display/InviteButton = true
+Display/LoadingScreenPlayers = true
+Display/MissingRoomWarning = true
+Display/ShowJoinStatus = true
+Display/ShowModeratorActions = true
+Display/ShowStatus = true
+Late Join/Enabled = true
+Late Join/JoinSpawn = Host
+Late Join/Level = true
+Late Join/OtherLateJoinMods = true
+Late Join/RevealMapForJoiners = true
+Late Join/Shop = true
+Late Join/Truck = true
+Late Join/TruckHealBackup = true
+Late Join/TrySlotsForJoinersWithoutMod = true
+Lobby/ContinueStuckLevelChangeSeconds = 120
+Lobby/HighlightLateJoinPlusLobbies = true
+Lobby/StartCountdownSeconds = 0
+Lobby/WarnSlowPlayersSeconds = 45
+Lobby Guard/AutoBan = true
+Lobby Guard/BlockHostHijack = true
+Lobby Guard/ChatSpamGuard = true
+Lobby Guard/Enabled = true
+Lobby Guard/EnforceHeuristics = false
+Lobby Guard/FloodKilobytesPerSecond = 100
+Lobby Guard/FloodMessagesPerSecond = 500
+Lobby Guard/GhostSeconds = 90
+Lobby Guard/HoldBackModOnlyObjects = true
+Lobby Guard/LockGameTools = false
+Lobby Guard/OnlyStaffStart = false
+Lobby Guard/OutgoingQueueCommands = 1024
+Lobby Guard/RpcMessagesPerSecond = 250
+Lobby Guard/VoiceGuard = true
+Map Sync/Enabled = true
+Map Sync/RevealAllRoomsWhenHostHasNoMod = false
+Players/MaxPlayers = 15
+Players/MaxPlayersEnabled = true
+PC: Windows 11  (10.0.26300)
+CPU: AMD Ryzen 5 5500  (12 threads)
+Memory: 16255 MB
+Graphics: AMD Radeon RX 6600 (8147 MB, Direct3D11)
+Screen: 1920x1080
+Slowest frame this game: 5436 ms
+Most memory this game: 2670 MB
+Most texture memory this game: 142 MB
+BepInEx: [ip]
+Patchers: LateJoinPlus.MenuLibCompatibility
+Didn't start: LateJoinNow 1.1.2
+Didn't load: Plugin [ChaosParty 1.1.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [Revive Zones 复活区域 0.1.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [Menu Lib 2.6.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [REPOConfig 1.2.7] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [LateJoinPlus 1.2.2] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [Self Moving Cart 1.3.3] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Didn't load: Plugin [LateJoinNow 1.1.2] targets a wrong version of BepInEx ([ip]) and might not work until you update
+Known problem: REPOLib 2.0.1: This version is too old for this game: some of its patches fail. Update it.
+Known problem: SharedUpgradesPlus 1.4.3: This version is too old for this game: some of its patches fail. Update it.
+Game methods several mods patch (10):
+  GameManager.Awake: chaosdev.chaosparty (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  GameManager.SetMaxPlayers: chaosdev.chaosparty (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  ItemUpgrade.PlayerUpgrade: chaosdev.chaosparty (prefix), Vippy.SharedUpgradesPlus (prefix), chaosdev.chaosparty (postfix), Vippy.SharedUpgradesPlus (postfix)
+  NetworkConnect.OnConnectedToMaster: chaosdev.chaosparty (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PhysGrabObjectImpactDetector.Break: chaosdev.chaosparty (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  PlayerAvatar.PlayerDeathRPC: chaosdev.chaosparty (prefix), chaosdev.chaosparty (postfix), ricketywrecked.repo.latejoinplus (postfix)
+  PunManager.TesterUpgradeCommandRPC: ricketywrecked.repo.latejoinplus (prefix), Vippy.SharedUpgradesPlus (postfix), ricketywrecked.repo.latejoinplus (postfix), ricketywrecked.repo.latejoinplus (finalizer)
+  RunManager.ChangeLevel: chaosdev.chaosparty (prefix), ricketywrecked.repo.latejoinplus (prefix)
+  StatsManager.LoadGame: chaosdev.chaosparty (prefix), Vippy.SharedUpgradesPlus (postfix)
+  StatsManager.RunStartStats: REPOLib (postfix), Vippy.SharedUpgradesPlus (postfix)
+Timeline (last 1):
+  21:20:04 an error from REPOLib
+(end of settings)
+[Error  :   BepInEx] Unable to start Unity log writer
+[Warning:   BepInEx] Skipping [Menu Lib 2.3.0] because a newer version exists (Menu Lib 2.6.0)
+[Warning:   BepInEx] Skipping [REPO Config 1.1.0] because a newer version exists (REPOConfig 1.2.7)
+[Warning:   BepInEx] Plugin [ChaosParty 1.1.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [Revive Zones 复活区域 0.1.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [Menu Lib 2.6.0] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [REPOConfig 1.2.7] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [LateJoinPlus 1.2.2] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [Self Moving Cart 1.3.3] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:   BepInEx] Plugin [LateJoinNow 1.1.2] targets a wrong version of BepInEx ([ip]) and might not work until you update
+[Warning:  HarmonyX] AccessTools.DeclaredMethod: Could not find method for type SemiFunc and name Command and parameters 
+[Error  : Unity Log] ArgumentException: Undefined target method for patch method static bool REPOLib.Patches.SemiFuncPatch::CommandPatch(string _command)
+Stack trace:
+HarmonyLib.PatchClassProcessor.PatchWithAttributes (System.Reflection.MethodBase& lastOriginal) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as HarmonyException: Patching exception in method null
+HarmonyLib.PatchClassProcessor.ReportException (System.Exception exception, System.Reflection.MethodBase original) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.PatchClassProcessor.Patch () (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.Harmony.PatchAll (System.Type type) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+REPOLib.Plugin.Awake () (at ./Plugin.cs:32)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.VisualScripting.Ensure:ResetStaticsOnLoad()
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[Warning:  HarmonyX] AccessTools.Property: Could not find property for type PlayerController and name instance
+   (seen 2 times in total)
+[Warning:LateJoinNow] 检测到同类模组：LateJoinPlus
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[Warning:  HarmonyX] AccessTools.Method: type is null
+[Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[Info   :LateJoinPlus] Timing: start-up took 1889 ms.
+[Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[Info   :LateJoinPlus] Timing: late patches took 1272 ms.
+[Warning: Unity Log] Unable to load font face for [] font asset.
+[Error  :   REPOLib] Exception occured while invoking event: System.NullReferenceException: Object reference not set to an instance of an object
+  at REPOLib.Commands.CommandManager.BindConfigs () [0x0011a] in ./Commands/CommandManager.cs:123 
+  at REPOLib.Commands.CommandManager.Initialize () [0x0014d] in ./Commands/CommandManager.cs:55 
+  at REPOLib.Modules.Utilities.SafeInvokeEvent (System.Action action) [0x00000] in ./Modules/Utilities.cs:58 
+[Info   :LateJoinPlus] Timing: slowest frame so far 2820 ms, 3 s after start.
+[Info   :LateJoinPlus] Timing: game memory 1511 MB of 16255 MB, 72 MB of it from mods and scripts; textures 88 MB of 8147 MB video memory.
+[Info   :LateJoinPlus] Timing: Chinese font set-up took 12 ms and 0 MB.
+[Info   :LateJoinPlus] Timing: the 3-second font scan took 1,9 ms (13 fonts).
+[Info   :LateJoinPlus] Timing: the callback check for LateJoinNow took 99 ms.
+[Info   :LateJoinPlus] [Conflicts] Switched off LateJoinNow for this game: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[Warning:LateJoinPlus] LateJoinNow (Zichen) is installed next to LateJoinPlus. LateJoinPlus does late join itself, so it was switched off (50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException). You can uninstall it.
+[Info   :LateJoinPlus] Timing: slowest frame so far 5436 ms, 8 s after start.
+[Info   : Unity Log] leaving photon
+[Info   : Unity Log] Leave to Main Menu
+[Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[Info   : Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[Warning: Unity Log] [2026-12-30T00:20:34] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[Warning:Lobby Guard] [Lobby Guard] 'PlayerAvatar' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] ‹LATE JOIN› +18 BR COM MOD DOIDO+CONVERSA - CAPIVARAAAAAAAAA'; as typed: '‹LATE JOIN› +18 BR COM MOD DOIDO+CONVERSA - CAPIVARAAAAAAAAA'.
+[Warning:Lobby Guard] [Lobby Guard] 'Level/Lobby Menu/Start Room/Star' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 214' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 128' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 214' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 163 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 128' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 33 messages (about 144 bytes each).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 206' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 206' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 168 bytes each).
+[Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 2 times in total)
+[Info   :LateJoinPlus] [Menu] Call phone opened.
+[Info   :LateJoinPlus] [Phone] Key P: opened (room=True, moderation=True, admin=False, menu=False, level menu=False, typing=False).
+[Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 128' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[Info   :LateJoinPlus] Lobby is now friends and invites only.
+[Info   :LateJoinPlus] Lobby is now open to everyone.
+[Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 128' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 30 messages (about 137 bytes each).
+=== Previous game session ===
+[20:19:57.458] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.Upgrades
+   (seen 3 times in total)
+[20:19:57.821] [Warning:HarmonyX] AccessTools.Property: Could not find property for type PlayerController and name instance
+   (seen 2 times in total)
+[20:19:57.971] [Warning:LateJoinNow] 检测到同类模组：LateJoinPlus
+[20:20:00.567] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named BigFriendlyButton.Services.ExtractionButton
+[20:20:00.567] [Warning:HarmonyX] AccessTools.Method: type is null
+[20:20:01.737] [Info   :LateJoinPlus] [Admin] Freeze covers 76 enemy scripts (87 methods)
+[20:20:01.739] [Info   :LateJoinPlus] LateJoinPlus 1.2.2 loaded. Late join on, debug logging off.
+[20:20:01.740] [Info   :LateJoinPlus] Timing: start-up took 1243 ms.
+[20:20:01.740] [Info   :Lobby Guard] Lobby Guard part loaded (block list: 0 Steam IDs, on).
+[20:20:01.740] [Info   :LateJoinPlus] Timing: late patches took 1264 ms.
+[20:20:01.769] [Warning:Unity Log] Unable to load font face for [] font asset.
+[20:20:06.274] [Error  :REPOLib] Exception occured while invoking event: System.NullReferenceException: Object reference not set to an instance of an object
+  at REPOLib.Commands.CommandManager.BindConfigs () [0x0011a] in ./Commands/CommandManager.cs:123 
+  at REPOLib.Commands.CommandManager.Initialize () [0x0014d] in ./Commands/CommandManager.cs:55 
+  at REPOLib.Modules.Utilities.SafeInvokeEvent (System.Action action) [0x00000] in ./Modules/Utilities.cs:58 
+[20:20:06.482] [Info   :LateJoinPlus] Timing: slowest frame so far 2824 ms, 3 s after start.
+[20:20:06.482] [Info   :LateJoinPlus] Timing: game memory 1487 MB of 16255 MB, 62 MB of it from mods and scripts; textures 88 MB of 8147 MB video memory.
+[20:20:06.483] [Info   :LateJoinPlus] Timing: Chinese font set-up took 11 ms and 0 MB.
+[20:20:06.483] [Info   :LateJoinPlus] Timing: the 3-second font scan took 2,0 ms (13 fonts).
+[20:20:06.483] [Info   :LateJoinPlus] Timing: the callback check for LateJoinNow took 94 ms.
+[20:20:06.483] [Info   :LateJoinPlus] [Conflicts] Switched off LateJoinNow for this game: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:20:06.483] [Warning:LateJoinPlus] LateJoinNow (Zichen) is installed next to LateJoinPlus. LateJoinPlus does late join itself, so it was switched off (50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException). You can uninstall it.
+[20:20:06.511] [Info   :LateJoinPlus] Timing: slowest frame so far 5562 ms, 8 s after start.
+[20:20:17.065] [Info   :Unity Log] leaving photon
+[20:20:17.068] [Info   :Unity Log] Leave to Main Menu
+[20:20:17.309] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:20:17.311] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:20:17.311] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:20:25.952] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[20:20:28.473] [Warning:HarmonyX] AccessTools.TypeByName: Could not find type named REPOLib.Modules.PlayerUpgrade
+[20:20:30.264] [Info   :Unity Log] Disconnected from server for reason DisconnectByClientLogic
+[20:20:30.266] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:20:30.266] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:20:30.267] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:20:34.581] [Info   :LateJoinPlus] [Moderators] Room publishes user IDs: yes.
+[20:20:34.581] [Info   :LateJoinPlus] [Moderators] Loading screen: 1 player(s) (0 on the results screen, 1 loading, 0 ready); the players panel is up.
+[20:20:34.948] [Warning:Unity Log] [2026-12-29T23:20:34] [Warning] [PhotonVoiceView] [Voice(Clone)] PhotonVoiceView.RecorderInUse.TransmitEnabled is false, don't forget to set it to true to enable transmission.
+[20:20:34.949] [Info   :LateJoinPlus] Server name on the list: '[LATEJOINPLUS] ‹LATE JOIN› +18 BR COM MOD DOIDO+CONVERSA - CAPIVARAAAAAAAAA'; as typed: '‹LATE JOIN› +18 BR COM MOD DOIDO+CONVERSA - CAPIVARAAAAAAAAA'.
+[20:20:34.949] [Warning:Lobby Guard] [Lobby Guard] 'PlayerAvatar' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:20:35.583] [Warning:Lobby Guard] [Lobby Guard] 'Level/Lobby Menu/Start Room/Star' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:20:47.633] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 202' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:21:17.654] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 202' (player #2, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 105 bytes each).
+[20:21:30.894] [Info   :LateJoinPlus] Timing: game memory 2215 MB of 16255 MB, 107 MB of it from mods and scripts; textures 317 MB of 8147 MB video memory.
+[20:23:09.041] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 128' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:23:20.050] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 202' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:23:34.763] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[20:23:39.064] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 128' (player #3, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 35 messages (about 140 bytes each).
+[20:23:39.767] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[20:23:40.782] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:23:41.539] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[20:23:41.613] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:23:41.613] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:23:41.613] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:23:41.753] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:23:41.917] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:23:41.983] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:23:42.068] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'player #0' peaked at 39 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[20:23:42.612] [Warning:Lobby Guard] [Lobby Guard] 'Level/Museum/Start Room/Start Ro' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 2 times in total)
+[20:23:43.223] [Warning:Lobby Guard] [Lobby Guard] 'Level/Museum/Modules/Module - Mu' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 10 times in total)
+[20:23:44.571] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Cart Medium' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:23:44.867] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/02 Small/Valuable Muse' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 9 times in total)
+[20:23:44.869] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/03 Medium/Valuable Mus' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 4 times in total)
+[20:23:44.884] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/01 Tiny/Valuable Museu' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 6 times in total)
+[20:23:44.918] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/04 Big/Valuable Museum' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 2 times in total)
+[20:23:46.184] [Warning:Lobby Guard] [Lobby Guard] 'Player Death Head' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:23:46.184] [Warning:Lobby Guard] [Lobby Guard] 'Player Tumble' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:23:46.453] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Hunter' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:23:46.484] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Tick' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:23:50.103] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 202' (player #4, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 37 messages (about 104 bytes each).
+[20:25:00.964] [Info   :LateJoinPlus] Timing: game memory 2744 MB of 16255 MB, 115 MB of it from mods and scripts; textures 518 MB of 8147 MB video memory.
+[20:26:00.536] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[20:26:43.779] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:26:48.853] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:26:53.359] [Warning:Unity Log] Save folder not found: C:\Users\[user]/AppData/LocalLow/semiwork/REPO/saves/REPO_SAVE_2026_12_29_20_20_28
+   (seen 2 times in total)
+[20:26:53.487] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:26:54.391] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[20:26:54.474] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:26:54.475] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:26:54.475] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:26:54.625] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:26:54.764] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:26:54.832] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:26:55.158] [Warning:Lobby Guard] [Lobby Guard] 'Level/Arena/Start Room/Start Roo' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.293] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 44 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:26:55.554] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Rubber Duck' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.555] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Baseball Bat' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.577] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Sledge Hammer' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.578] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Inflatable Hamm' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.594] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Frying Pan' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.594] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Sword' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:55.620] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Feather' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:56.449] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/06 Tall/Valuable Wizar' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:56.449] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/02 Small/Valuable Wiza' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 7 times in total)
+[20:26:56.449] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/01 Tiny/Valuable Wizar' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 6 times in total)
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/04 Big/Valuable Arctic' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/03 Medium/Valuable Man' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 4 times in total)
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/01 Tiny/Valuable Manor' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 4 times in total)
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/05 Wide/Valuable Manor' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 2 times in total)
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/04 Big/Valuable Wizard' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 3 times in total)
+[20:26:56.465] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/04 Big/Valuable Manor ' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 3 times in total)
+[20:26:56.466] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/07 Very Tall/Valuable ' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:27:16.029] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:27:38.804] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[20:27:43.075] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:27:54.655] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:27:55.409] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[20:27:55.520] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:27:55.520] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:27:55.520] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:27:55.641] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:27:55.791] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:27:55.857] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:27:56.463] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 50 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:28:04.936] [Info   :LateJoinPlus] [Run] Run starts in 5 s (You). Click Start again to call it off, Shift-click to start now.
+[20:28:09.942] [Info   :LateJoinPlus] [Run] Run starting (countdown ended).
+[20:28:10.959] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:28:11.675] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[20:28:11.804] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:28:11.806] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:28:11.806] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:28:11.933] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[20:28:12.098] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:28:12.213] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:28:12.498] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 41 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[20:28:15.226] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Cosmetic World Object ' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:28:15.869] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Robe' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:28:15.904] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Thin Man' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:30:40.746] [Info   :LateJoinPlus] Late joiner Player 214 connected (level Level - Museum). Catching them up.
+[20:30:41.762] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 214' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:30:43.761] [Info   :LateJoinPlus] Sent the setup of 6 level piece(s) once to Player 214 (without LateJoinPlus).
+[20:30:51.108] [Error  :Unity Log] PlayerCosmetics: No colors equipped after 10 seconds, equipping default colors.
+   (seen 22 times in total)
+[20:31:10.790] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 214' (player #5, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 38 messages (about 104 bytes each).
+[20:31:22.058] [Info   :LateJoinPlus] [Menu] Admin panel opened (as host).
+   (seen 52 times in total)
+[20:31:24.401] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 3 player(s) to you.
+[20:31:59.720] [Info   :LateJoinPlus] [Admin] Host bringall: done - Brought 3 player(s) to you.
+[20:32:04.425] [Info   :LateJoinPlus] Not waiting for Player 214 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[20:32:11.264] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (2 on the results screen, 0 loading, 2 ready); the players panel is up.
+[20:32:12.129] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:32:12.227] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:32:12.227] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:32:12.227] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:32:12.382] [Info   :LateJoinPlus] [Report] Level 'Level - Museum': OK | joins 1 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 1, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 1 | slow catch-up steps 0
+[20:32:12.393] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:32:12.423] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:32:12.558] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:32:12.575] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:32:12.837] [Warning:Lobby Guard] [Lobby Guard] 'Level/Shop/Start Room/Start Room' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 3 times in total)
+[20:32:12.925] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:32:13.297] [Warning:Lobby Guard] [Lobby Guard] 'Level/Shop/Modules/Module - Shop' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 7 times in total)
+[20:32:25.676] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Revolver' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.698] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Tumble' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 2 times in total)
+[20:32:25.698] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Power Crystal' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.698] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Valuable Tracker' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.718] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Grenade Explosive' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.719] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Mine Explosive' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.743] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Grenade Shockwave' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.762] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Health Pack Small' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.762] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Health Pack Medium' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.762] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Death Head Ba' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.798] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Grenade Stun' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.883] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Laser' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.903] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Mine Shockwave' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.939] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Mine Stun' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:25.939] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Battery' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:32:31.913] [Info   :LateJoinPlus] [Run] Level built in 19 s. Slowest step: rooms, 11,7 s from the first player to the last, Player 214.
+[20:34:01.079] [Info   :LateJoinPlus] Timing: game memory 3274 MB of 16255 MB, 120 MB of it from mods and scripts; textures 606 MB of 8147 MB video memory.
+[20:34:09.064] [Warning:HarmonyX] AccessTools.Field: Could not find field for type ItemAttributes and name inStartRoom
+[20:34:09.081] [Error  :Unity Log] MissingFieldException: Field 'ItemAttributes.inStartRoom' not found.
+Stack trace:
+HarmonyLib.AccessTools.GetInstanceField (System.Type type, System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as ArgumentException: FieldRefAccess<ItemAttributes, System.Boolean> for inStartRoom caused an exception
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+ChaosParty.ShopCart..cctor () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+Rethrow as TypeInitializationException: The type initializer for 'ChaosParty.ShopCart' threw an exception.
+ChaosParty.ShopCartStalePatch.Postfix () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+(wrapper dynamic-method) PunManager.DMD<PunManager::ShopUpdateCost>(PunManager)
+SemiFunc.ShopUpdateCost () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ShopManager.ShoppingListItemAdd (ItemAttributes item) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemAttributes.ShopInTruckLogic () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemAttributes.Update () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+   (seen 7 times in total)
+[20:34:23.056] [Error  :Unity Log] MissingFieldException: Field 'ItemAttributes.inStartRoom' not found.
+Stack trace:
+HarmonyLib.AccessTools.GetInstanceField (System.Type type, System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as ArgumentException: FieldRefAccess<ItemAttributes, System.Boolean> for inStartRoom caused an exception
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+ChaosParty.ShopCart..cctor () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+Rethrow as TypeInitializationException: The type initializer for 'ChaosParty.ShopCart' threw an exception.
+ChaosParty.ShopCartStalePatch.Postfix () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+(wrapper dynamic-method) PunManager.DMD<PunManager::ShopUpdateCost>(PunManager)
+SemiFunc.ShopUpdateCost () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ShopManager.ShoppingListItemRemove (ItemAttributes item) (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemAttributes.ShopInTruckLogic () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ItemAttributes.Update () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+   (seen 4 times in total)
+[20:34:24.131] [Error  :Unity Log] Screen position out of view frustum (screen pos 1024.000000, 0.000000, 265.299988) (Camera rect 0 0 1024 1024)
+   (seen 2 times in total)
+[20:35:29.192] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:35:56.806] [Error  :Unity Log] MissingFieldException: Field 'ItemAttributes.inStartRoom' not found.
+Stack trace:
+HarmonyLib.AccessTools.GetInstanceField (System.Type type, System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as ArgumentException: FieldRefAccess<ItemAttributes, System.Boolean> for inStartRoom caused an exception
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+ChaosParty.ShopCart..cctor () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+Rethrow as TypeInitializationException: The type initializer for 'ChaosParty.ShopCart' threw an exception.
+ChaosParty.ShopCartCheckPatch.Prefix () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+(wrapper dynamic-method) ShopManager.DMD<ShopManager::ShopCheck>(ShopManager)
+ExtractionPoint.StateExtracting () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+(wrapper dynamic-method) ExtractionPoint.DMD<ExtractionPoint::Update>(ExtractionPoint)
+   (seen 2 times in total)
+[20:35:58.446] [Error  :Unity Log] MissingFieldException: Field 'ItemAttributes.inStartRoom' not found.
+Stack trace:
+HarmonyLib.AccessTools.GetInstanceField (System.Type type, System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+Rethrow as ArgumentException: FieldRefAccess<ItemAttributes, System.Boolean> for inStartRoom caused an exception
+HarmonyLib.AccessTools.FieldRefAccess[T,F] (System.String fieldName) (at <474744d65d8e460fa08cd5fd82b5d65f>:0)
+ChaosParty.ShopCart..cctor () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+Rethrow as TypeInitializationException: The type initializer for 'ChaosParty.ShopCart' threw an exception.
+ChaosParty.ShopCartStalePatch.Postfix () (at <0508bd47dd594e14a99d814d87d772fc>:0)
+(wrapper dynamic-method) PunManager.DMD<PunManager::ShopUpdateCost>(PunManager)
+SemiFunc.ShopUpdateCost () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ExtractionPoint.DestroyAllPhysObjectsInShoppingList () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+ExtractionPoint.StateExtracting () (at <96f57d40dcbf47f69f2dc2b21df972b3>:0)
+(wrapper dynamic-method) ExtractionPoint.DMD<ExtractionPoint::Update>(ExtractionPoint)
+   (seen 5601 times in total)
+[20:36:05.365] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:36:05.465] [Info   :LateJoinPlus] [Death drop] Player 214 died; the host shows them holding 0 item(s).
+[20:36:13.067] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:36:13.992] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:36:14.110] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:36:14.110] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:36:14.110] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:36:14.246] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:36:14.364] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:36:14.448] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:36:14.464] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:36:14.482] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:36:14.756] [Warning:Lobby Guard] [Lobby Guard] 'Level/Lobby/Start Room/Start Roo' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:36:25.524] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:36:26.330] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:36:26.433] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:36:26.433] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:36:26.433] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:36:26.624] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:36:26.766] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:36:26.833] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:36:26.867] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:36:27.299] [Warning:Lobby Guard] [Lobby Guard] 'Level/Wizard/Start Room/Start Ro' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 2 times in total)
+[20:36:27.532] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 40 messages/s (flood limit 500); most data from one player 4 KB/s (limit 100); 0 messages dropped.
+[20:36:27.786] [Warning:Lobby Guard] [Lobby Guard] 'Level/Wizard/Modules/Module - Wi' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 18 times in total)
+[20:36:27.936] [Warning:Lobby Guard] [Lobby Guard] 'Level/Wizard/Other/Wizard Door' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:36:39.370] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/03 Medium/Valuable Wiz' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 3 times in total)
+[20:36:44.440] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Bomb Thrower' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:36:44.473] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Elsa' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:36:46.187] [Info   :LateJoinPlus] [Run] Level built in 19 s. Slowest step: rooms, 10,5 s from the first player to the last, Player 214.
+[20:39:26.953] [Warning:Lobby Guard] [Lobby Guard] 'Effects/Slow Projectile' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:39:27.074] [Warning:Unity Log] Received RPC "OnHurtPlayerRPC" for viewID 1124 but this PhotonView does not exist! View was/is ours. Remote called. By: #03 'Player 128'
+[20:39:40.373] [Info   :LateJoinPlus] Late joiner Player 178 connected (level Level - Wizard). Catching them up.
+[20:39:40.815] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 178' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:39:43.398] [Info   :LateJoinPlus] Sent the setup of 9 level piece(s) once to Player 178 (without LateJoinPlus).
+[20:40:05.624] [Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $6.157 in it.
+[20:40:06.886] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[20:40:08.807] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 5 player(s) to the truck.
+[20:40:10.645] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - That extraction is already finishing.
+[20:40:10.945] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 178' (player #6, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 35 messages (about 117 bytes each).
+[20:40:12.786] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[20:40:13.563] [Info   :LateJoinPlus] Late joiner Player 178 left before finishing loading, 33,2 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[20:40:13.980] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[20:40:16.692] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[20:40:17.205] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[20:40:18.465] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+   (seen 6 times in total)
+[20:40:29.488] [Info   :LateJoinPlus] [Admin] Upgrades page for you (game id ok): Health 0, Stamina 0, Speed 1, Strength 0, Range 0, Throw 0, ExtraJump 1, Launch 0, TumbleWings 1, TumbleClimb 0, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[20:40:31.052] [Info   :LateJoinPlus] [Admin] Health for You: 0 -> 5; max health on the host 100,00 -> 200,00 (expected 200,00)
+[20:40:31.052] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 5.
+[20:40:31.532] [Info   :LateJoinPlus] [Admin] Speed for You: 1 -> 5.
+[20:40:31.533] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 5.
+[20:40:32.006] [Info   :LateJoinPlus] [Admin] Range for You: 0 -> 5; grab range on the host 2,50 -> 7,50 (expected 7,50)
+[20:40:32.007] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Range set to 5.
+[20:40:32.431] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 1 -> 5.
+[20:40:32.431] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 5.
+[20:40:32.853] [Info   :LateJoinPlus] [Admin] TumbleWings for You: 1 -> 5.
+[20:40:32.853] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleWings set to 5.
+[20:40:33.222] [Info   :LateJoinPlus] [Admin] CrouchRest for You: 0 -> 4.
+[20:40:33.223] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: CrouchRest set to 4.
+[20:40:33.659] [Info   :LateJoinPlus] [Admin] MapPlayerCount for You: 0 -> 5.
+[20:40:33.660] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: MapPlayerCount set to 5.
+[20:40:34.379] [Info   :LateJoinPlus] [Admin] Stamina for You: 0 -> 4.
+[20:40:34.379] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Stamina set to 4.
+[20:40:35.523] [Info   :LateJoinPlus] [Admin] Strength for You: 0 -> 6; grab strength on the host 1,00 -> 2,20 (expected 2,20)
+[20:40:35.523] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 6.
+[20:40:36.125] [Info   :LateJoinPlus] [Admin] Throw for You: 0 -> 5; throw strength on the host 0,00 -> 1,50 (expected 1,50)
+[20:40:36.126] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Throw set to 5.
+[20:40:36.542] [Info   :LateJoinPlus] [Admin] Launch for You: 0 -> 5.
+[20:40:36.544] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Launch set to 5.
+[20:40:37.286] [Info   :LateJoinPlus] [Admin] TumbleClimb for You: 0 -> 5.
+[20:40:37.286] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleClimb set to 5.
+[20:40:37.711] [Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 0 -> 5.
+[20:40:37.711] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: DeathHeadBattery set to 5.
+[20:40:39.698] [Info   :LateJoinPlus] [Admin] CrouchRest for You: 4 -> 30.
+[20:40:39.699] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: CrouchRest set to 30.
+[20:41:01.539] [Info   :LateJoinPlus] [Admin] Health for You: 5 -> 8; max health on the host 200,00 -> 260,00 (expected 260,00)
+[20:41:01.539] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Health set to 8.
+[20:41:02.094] [Info   :LateJoinPlus] [Admin] Speed for You: 5 -> 8.
+[20:41:02.094] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Speed set to 8.
+[20:41:02.828] [Info   :LateJoinPlus] [Admin] Range for You: 5 -> 8; grab range on the host 7,50 -> 10,50 (expected 10,50)
+[20:41:02.828] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Range set to 8.
+[20:41:03.436] [Info   :LateJoinPlus] [Admin] ExtraJump for You: 5 -> 8.
+[20:41:03.436] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: ExtraJump set to 8.
+[20:41:03.990] [Info   :LateJoinPlus] [Admin] TumbleWings for You: 5 -> 7.
+[20:41:03.990] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleWings set to 7.
+[20:41:04.893] [Info   :LateJoinPlus] [Admin] TumbleClimb for You: 5 -> 8.
+[20:41:04.893] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: TumbleClimb set to 8.
+[20:41:05.265] [Info   :LateJoinPlus] [Admin] DeathHeadBattery for You: 5 -> 8.
+[20:41:05.265] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: DeathHeadBattery set to 8.
+[20:41:05.792] [Info   :LateJoinPlus] [Admin] Launch for You: 5 -> 8.
+[20:41:05.793] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Launch set to 8.
+[20:41:06.205] [Info   :LateJoinPlus] [Admin] Throw for You: 5 -> 8; throw strength on the host 1,50 -> 2,40 (expected 2,40)
+[20:41:06.206] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Throw set to 8.
+[20:41:06.595] [Info   :LateJoinPlus] [Admin] Strength for You: 6 -> 8; grab strength on the host 2,20 -> 2,60 (expected 2,60)
+[20:41:06.595] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 8.
+[20:41:07.099] [Info   :LateJoinPlus] [Admin] Stamina for You: 4 -> 7.
+[20:41:07.099] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Stamina set to 7.
+[20:41:07.819] [Info   :LateJoinPlus] [Admin] Strength for You: 8 -> 30; grab strength on the host 2,60 -> 7,00 (expected 7,00)
+[20:41:07.820] [Info   :LateJoinPlus] [Admin] Host upgrade You: done - You: Strength set to 30.
+[20:41:58.803] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[20:42:09.407] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:42:10.505] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:42:10.778] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:42:10.778] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:42:10.778] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:42:10.906] [Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 1 (0 with LateJoinPlus), loaded 0 (-), left while loading 1, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 1 | slow catch-up steps 0
+[20:42:10.916] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:42:11.064] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:42:11.147] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:42:11.147] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:42:11.271] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 202' peaked at 46 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:42:14.870] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Whip' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:14.893] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Grenade Duct Taped' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:14.893] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Grenade Human' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:14.893] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Energy' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:14.925] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Indestructible' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:14.947] [Warning:Lobby Guard] [Lobby Guard] 'Items/Removed Items/Item Orb Bat' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.037] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Vehicle Semiscooter S' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.070] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Cart Small' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.104] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Zero Gravity' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.104] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Health Pack Large' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.147] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item ReviveItem' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.147] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Staff Zero Gravity' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.172] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Handgun' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:15.172] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Shockwave' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:42:31.194] [Info   :LateJoinPlus] Timing: game memory 3855 MB of 16255 MB, 127 MB of it from mods and scripts; textures 649 MB of 8147 MB video memory.
+[20:43:14.323] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:43:24.641] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 1 item(s).
+[20:43:24.641] [Info   :LateJoinPlus] [Admin] Host kill Player 128: done - Player 128 was killed.
+[20:43:24.784] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 1,5 m away, floor 0,14 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:43:25.135] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 1,4 m away, floor 0,06 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:43:27.640] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 3,8 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:43:35.744] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[20:43:36.521] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[20:43:44.670] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:43:47.627] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[20:43:56.383] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 1 item(s).
+[20:43:56.384] [Info   :LateJoinPlus] [Admin] Host kill Player 128: done - Player 128 was killed.
+[20:43:56.528] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 1,4 m away, floor 0,17 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:43:56.878] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 1,5 m away, floor 0,06 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:43:59.374] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 3,5 m away, floor 0,09 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:44:11.705] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 1 item(s).
+[20:44:11.706] [Info   :LateJoinPlus] [Admin] Host kill Player 202: done - Player 202 was killed.
+[20:44:11.864] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 202 when they died: Item Gun Handgun(Clone) #395 1,1 m away, floor 0,09 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:44:12.215] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 202 when they died: Item Gun Handgun(Clone) #395 1,2 m away, floor 0,13 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:44:14.708] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 202 when they died: Item Gun Handgun(Clone) #395 7,6 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:44:16.864] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[20:44:17.404] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[20:44:45.234] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:44:47.859] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[20:44:48.360] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[20:44:59.198] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:45:01.991] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[20:45:07.026] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 1 item(s).
+[20:45:07.026] [Info   :LateJoinPlus] [Admin] Host kill Player 128: done - Player 128 was killed.
+[20:45:07.179] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 0,9 m away, floor 0,07 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:45:07.529] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 0,5 m away, floor 0,07 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:45:08.554] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 2 player(s).
+[20:45:08.938] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[20:45:10.024] [Info   :LateJoinPlus] [Death drop] +3 s, held by Player 128 when they died: Item Gun Handgun(Clone) #395 1,3 m away, floor 0,10 m | state Idle | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[20:45:35.053] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Zero Gravity Drone ×1.
+[20:45:38.945] [Info   :LateJoinPlus] Late joiner Player 7 connected (shop). Catching them up.
+[20:45:39.109] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:45:39.228] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.228] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:45:39.228] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.228] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 7 -> 1 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.229] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:39.230] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[20:45:39.230] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[20:45:39.230] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:45:40.431] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Shotgun' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:45:40.431] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[20:45:41.971] [Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 7 (without LateJoinPlus).
+[20:46:09.237] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 7' (player #7, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 33 messages (about 98 bytes each).
+[20:46:09.740] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 5 player(s) to the truck.
+[20:46:33.885] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[20:46:41.407] [Info   :LateJoinPlus] Late joiner Player 7 left before finishing loading, 62,5 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[20:46:41.407] [Warning:Unity Log] [2026-12-29T23:46:41] [Warning] [PunVoiceClient] [PunVoiceClient(Clone)] [PV] Remote voice #4 of player 7 not found when trying to remove
+   (seen 3 times in total)
+[20:46:43.722] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 1 item(s).
+[20:46:43.723] [Info   :LateJoinPlus] [Admin] Host kill Player 202: done - Player 202 was killed.
+[20:46:43.867] [Info   :LateJoinPlus] [Death drop] +0,15 s, held by Player 202 when they died: Item Gun Shotgun(Clone) #405 1,2 m away, floor 0,02 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[20:46:44.221] [Info   :LateJoinPlus] [Death drop] +0,5 s, held by Player 202 when they died: Item Gun Shotgun(Clone) #405 1,5 m away, floor 0,04 m | state Idle | held by nobody | kinematic False collisions True colliders on 4/4 | active True deactivate -123 pin 0 | view owner 1
+[20:46:45.061] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:46:46.106] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:46:46.410] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:46:46.410] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:46:46.410] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:46:46.548] [Info   :LateJoinPlus] [Report] Level 'Level - Shop Suburb': OK | joins 1 (0 with LateJoinPlus), loaded 0 (-), left while loading 1, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 1 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 1 | slow catch-up steps 1 (slowest 21 ms)
+[20:46:46.559] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:46:46.692] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:46:46.724] [Info   :LateJoinPlus] [Death drop] An item held by Player 202 when they died is gone (destroyed or picked up into a slot).
+[20:46:46.774] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:46:46.791] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:46:47.463] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 202' peaked at 43 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:46:58.466] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (4 on the results screen, 0 loading, 0 ready); the players panel is up.
+[20:46:59.266] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 0 loading, 4 ready); the players panel is up.
+[20:46:59.374] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:46:59.374] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:46:59.374] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:46:59.528] [Info   :LateJoinPlus] [Moderators] Loading screen: 4 player(s) (0 on the results screen, 3 loading, 1 ready); the players panel is up.
+[20:46:59.552] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 40 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:46:59.574] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:46:59.686] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:46:59.701] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:47:00.155] [Warning:Lobby Guard] [Lobby Guard] 'Level/Manor/Start Room/Start Roo' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:00.695] [Warning:Lobby Guard] [Lobby Guard] 'Level/Manor/Modules/Module - Man' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 10 times in total)
+[20:47:00.887] [Warning:Lobby Guard] [Lobby Guard] 'Level/Manor/Other/Manor Door' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:07.274] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/02 Small/Valuable Mano' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+   (seen 4 times in total)
+[20:47:09.830] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Shadow' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:09.866] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Bang Director' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:09.866] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Bang' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:09.916] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Ceiling Eye' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:47:12.217] [Info   :LateJoinPlus] [Run] Level built in 12 s. Slowest step: rooms, 5,5 s from the first player to the last, Player 214.
+[20:48:03.628] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:48:03.628] [Info   :LateJoinPlus] [Admin] Host kill Player 202: done - Player 202 was killed.
+[20:48:30.041] [Info   :LateJoinPlus] [Admin] Host revive Player 202: done - Revived Player 202.
+[20:48:30.724] [Info   :LateJoinPlus] [Admin] Host heal Player 202: done - Healed Player 202.
+[20:48:52.238] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 202 (game id ok): Health 0, Stamina 0, Speed 1, Strength 0, Range 0, Throw 0, ExtraJump 1, Launch 4, TumbleWings 4, TumbleClimb 4, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[20:48:58.068] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Photon Blaster ×1.
+[20:49:12.184] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Enemy Valuable - Big' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:49:13.164] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:51:00.060] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (2.1 m away, 2.0 m above their feet).
+[20:51:02.710] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Enemy Valuable - Small' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:51:04.427] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:51:32.149] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.5 m away, 1.2 m above their feet).
+[20:51:36.293] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:51:59.837] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.6 m away, 1.3 m above their feet).
+[20:52:08.864] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:52:09.894] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:52:14.994] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (2.2 m away, 2.2 m above their feet).
+[20:52:19.466] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:53:04.300] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[20:53:04.685] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 4 player(s).
+[20:53:07.640] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.5 m away, 1.1 m above their feet).
+[20:53:10.107] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:53:20.582] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.5 m above their feet).
+[20:53:23.298] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:54:25.422] [Info   :LateJoinPlus] [Slots] You took Item Gun Laser/1 out of slot 1 (1.7 m away, 1.4 m above their feet).
+[20:54:28.244] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:54:29.140] [Info   :LateJoinPlus] [Slots] You put Item Gun Laser/1 in slot 1.
+[20:54:37.420] [Info   :LateJoinPlus] Late joiner Player 7 connected (level Level - Manor). Catching them up.
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 10 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:37.750] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 12 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:37.752] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 12 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:37.752] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:38.347] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 7' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:54:40.455] [Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 7 (without LateJoinPlus).
+[20:54:44.157] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Surplus Valuable - Med' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:54:47.143] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Overview (as host).
+   (seen 3 times in total)
+[20:54:49.702] [Info   :LateJoinPlus] Late joiner Player 44 connected (level Level - Manor). Catching them up.
+[20:54:49.996] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.996] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 10 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.998] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.999] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[20:54:49.999] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:49.999] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 12 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:49.999] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 12 -> 4 (levels given in the Admin panel stay with that player).
+[20:54:49.999] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[20:54:50.409] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 44' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:54:52.721] [Info   :LateJoinPlus] Sent the setup of 10 level piece(s) once to Player 44 (without LateJoinPlus).
+[20:54:54.449] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 6 player(s) to the truck.
+[20:54:55.733] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - No extraction point is open.
+   (seen 2 times in total)
+[20:54:59.419] [Info   :LateJoinPlus] [Admin] Host extract.open: done - Opened the next extraction point.
+[20:55:00.874] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[20:55:07.462] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 7' (player #8, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 28 messages (about 98 bytes each).
+[20:55:11.384] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+   (seen 6 times in total)
+[20:55:15.102] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 6 player(s) to the truck.
+   (seen 6 times in total)
+[20:55:19.677] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+[20:55:20.526] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 44' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 27 messages (about 94 bytes each).
+[20:55:20.811] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+   (seen 5 times in total)
+[20:55:23.922] [Info   :LateJoinPlus] Late joiner Player 7 left before finishing loading, 46,5 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[20:56:06.654] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - Nothing is in the extraction point yet.
+[20:56:07.520] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 5 player(s) to the truck.
+   (seen 3 times in total)
+[20:56:41.651] [Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $7.241 in it.
+[20:56:43.477] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 5 player(s) to the truck.
+[20:56:58.746] [Info   :LateJoinPlus] [Truck heal] Player 44 stood in the truck 6 s after its heal opened, but their game didn't heal them; healed them from here (+50).
+[20:57:20.222] [Info   :LateJoinPlus] Not waiting for Player 44 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[20:57:22.038] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (4 on the results screen, 0 loading, 1 ready); the players panel is up.
+[20:57:23.293] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[20:57:23.565] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[20:57:23.565] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[20:57:23.565] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[20:57:23.694] [Info   :LateJoinPlus] [Report] Level 'Level - Manor': OK | joins 2 (0 with LateJoinPlus), loaded 0 (-), left while loading 1, still loading at level end 1, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 2 | slow catch-up steps 1 (slowest 21 ms)
+[20:57:23.704] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[20:57:23.725] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 41 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[20:57:23.842] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[20:57:23.919] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[20:57:23.952] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[20:57:23.985] [Info   :LateJoinPlus] Waited 0,1 s for Player 44's Steam ID before loading their upgrades and name tag.
+[20:57:25.758] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Gun Stun' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.758] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Crouch' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.796] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Vehicle Semiscooter' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.815] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Leaf blower' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.874] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Sprint' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.946] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Health' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:25.947] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Phase Bridge' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:26.023] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item WalkieTalkieBox' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[20:57:27.779] [Error  :Unity Log] RPC method 'SetupCosmeticsModdedRPC(String)' not found on object with PhotonView 9009. Implement as non-static. Apply [PunRPC]. Components on children are not found. Return type must be void or IEnumerator (if you enable RunRpcCoroutines). RPCs are a one-way message.
+[20:57:27.842] [Info   :Lobby Guard] [Lobby Guard] Quietly ignoring 'SetupCosmeticsModdedRPC' messages from 'Player 44' (player #9) (to object 1216): they'Player 215 for a mod your game doesn't have, so the game can't run them and would only log an error each time.
+[20:58:02.020] [Info   :LateJoinPlus] [Menu] LATE JOIN menu: Players (as host).
+[20:58:09.603] [Warning:Lobby Guard] [Lobby Guard] You banned 'Player 44' (player #9, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[20:59:03.934] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[20:59:03.934] [Info   :LateJoinPlus] [Admin] Host kill Player 202: done - Player 202 was killed.
+[20:59:27.382] [Info   :LateJoinPlus] [Admin] Host revive Player 202: done - Revived Player 202.
+[21:00:00.180] [Info   :LateJoinPlus] [Death drop] Player 202 died; the host shows them holding 0 item(s).
+[21:00:29.217] [Info   :LateJoinPlus] [Admin] Host revive Player 202: done - Revived Player 202.
+[21:00:30.193] [Info   :LateJoinPlus] [Admin] Host heal Player 202: done - Healed Player 202.
+[21:01:12.191] [Info   :LateJoinPlus] [Admin] Host spawn: done - Spawned Shotgun ×1.
+[21:01:33.828] [Info   :LateJoinPlus] Late joiner Player 11 connected (shop). Catching them up.
+[21:01:34.050] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.050] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 9 -> 2 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 7 -> 1 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.051] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:01:34.053] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:01:34.053] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:01:34.546] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 11' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:01:36.845] [Info   :LateJoinPlus] Sent the setup of 3 level piece(s) once to Player 11 (without LateJoinPlus).
+[21:01:43.573] [Info   :LateJoinPlus] Not waiting for Player 11 at the end of the level: they are still on the loading screen. The next level loads for them as well.
+[21:01:43.573] [Warning:Lobby Guard] [Lobby Guard] 'Items/Removed Items/Item WalkieT' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:01:44.547] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (4 on the results screen, 0 loading, 1 ready); the players panel is up.
+[21:01:45.511] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[21:01:45.814] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[21:01:45.815] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[21:01:45.815] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[21:01:45.974] [Info   :LateJoinPlus] [Report] Level 'Level - Shop Harbor': OK | joins 1 (0 with LateJoinPlus), loaded 0 (-), left while loading 0, still loading at level end 1, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 1, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 1, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 1 | slow catch-up steps 0
+[21:01:45.991] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[21:01:46.104] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[21:01:46.119] [Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[21:01:46.185] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[21:01:46.185] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[21:01:46.857] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 202' peaked at 42 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:01:47.894] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[21:01:56.621] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (5 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:01:57.414] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 0 loading, 5 ready); the players panel is up.
+[21:01:57.521] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[21:01:57.521] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[21:01:57.521] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[21:01:57.663] [Info   :LateJoinPlus] [Moderators] Loading screen: 5 player(s) (0 on the results screen, 4 loading, 1 ready); the players panel is up.
+[21:01:57.828] [Info   :LateJoinPlus] Waited 0,1 s for Player 11's Steam ID before loading their upgrades and name tag.
+[21:01:57.828] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[21:01:57.878] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 39 messages/s (flood limit 500); most data from one player 5 KB/s (limit 100); 0 messages dropped.
+[21:01:57.894] [Info   :LateJoinPlus] Waited 0,1 s for Player 202's Steam ID before loading their upgrades and name tag.
+[21:01:57.911] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[21:02:01.904] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/05 Wide/Valuable Wizar' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:02:03.696] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Slow Walker' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:02:03.729] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Hidden' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:02:03.763] [Warning:Lobby Guard] [Lobby Guard] 'Enemies/Enemy - Slow Mouth' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:02:03.943] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 11' (player #10, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 38 messages (about 131 bytes each).
+[21:02:04.922] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 is back in slot 1 (the game restoring slots).
+[21:02:24.991] [Info   :LateJoinPlus] [Slots] 1 remembered item(s) are in their slots, 20 s into this level.
+[21:02:38.961] [Info   :LateJoinPlus] Late joiner Player 147 connected (level Level - Wizard). Catching them up.
+[21:02:39.031] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 147' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:02:39.221] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.221] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:02:39.221] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.221] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 9 -> 2 (levels given in the Admin panel stay with that player).
+[21:02:39.221] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 7 -> 1 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:02:39.222] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:02:41.979] [Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 147 (without LateJoinPlus).
+[21:03:09.072] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 147' (player #11, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 4 KB in 38 messages (about 113 bytes each).
+[21:03:31.411] [Info   :LateJoinPlus] Late joiner Player 147 left before finishing loading, 52,5 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[21:04:21.918] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:04:22.419] [Info   :LateJoinPlus] [Slots] You's Item Gun Laser/1 was forced out of slot 1, as happens when someone dies (0.3 m away, 0.3 m above their feet).
+[21:04:22.575] [Info   :LateJoinPlus] [Death drop] +0,15 s, dropped from a dead player's slot: Item Gun Laser(Clone) #782 0,0 m away, floor 0,02 m | state Idle owner 1244 | held by nobody | kinematic False collisions True colliders on 2/2 | active True deactivate -123 pin 0 | view owner 1
+[21:04:22.922] [Info   :LateJoinPlus] [Death drop] An item dropped from a dead player's slot is gone (destroyed or picked up into a slot).
+[21:04:29.339] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:04:29.763] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[21:04:49.740] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[21:04:55.097] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:04:55.615] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[21:04:56.218] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[21:04:57.681] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:04:58.643] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[21:05:06.761] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:05:07.207] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[21:05:09.190] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[21:05:14.434] [Info   :LateJoinPlus] [Admin] Host reviveall: done - Revived 1 player(s).
+[21:05:14.970] [Info   :LateJoinPlus] [Admin] Host healall: done - Sent a heal to 5 player(s).
+[21:05:18.944] [Info   :LateJoinPlus] [Admin] Host truck Player 128: done - Sent Player 128 to the truck.
+[21:05:21.442] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 5 player(s) to the truck.
+[21:05:39.890] [Info   :LateJoinPlus] Late joiner Player 121 connected (level Level - Wizard). Catching them up.
+[21:05:40.509] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.509] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:05:40.509] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.509] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 9 -> 2 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 7 -> 1 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 7 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:05:40.511] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:05:40.744] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 121' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:05:42.907] [Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 121 (without LateJoinPlus).
+[21:06:10.788] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 121' (player #12, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 2 KB in 26 messages (about 91 bytes each).
+[21:07:25.257] [Info   :LateJoinPlus] Late joiner Player 121 left before finishing loading, 105,4 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[21:07:38.707] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[21:07:52.263] [Info   :LateJoinPlus] [Admin] Host truck You: done - Sent You to the truck.
+[21:07:54.749] [Info   :LateJoinPlus] [Admin] Host revive Player 128: done - Revived Player 128.
+[21:07:55.405] [Info   :LateJoinPlus] [Admin] Host heal Player 128: done - Healed Player 128.
+[21:07:57.154] [Info   :LateJoinPlus] [Admin] Host truck Player 128: done - Sent Player 128 to the truck.
+[21:08:17.497] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 128 (game id ok): Health 0, Stamina 0, Speed 1, Strength 1, Range 0, Throw 0, ExtraJump 2, Launch 1, TumbleWings 1, TumbleClimb 2, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[21:08:21.344] [Info   :LateJoinPlus] [Admin] Health for Player 128: 0 -> 30; max health on the host 100,00 -> 700,00 (expected 700,00)
+[21:08:21.345] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Health set to 30.
+[21:08:24.070] [Info   :LateJoinPlus] [Admin] Speed for Player 128: 1 -> 7.
+[21:08:24.070] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Speed set to 7.
+[21:08:25.582] [Info   :LateJoinPlus] [Admin] Range for Player 128: 0 -> 30; grab range on the host 2,50 -> 32,50 (expected 32,50)
+[21:08:25.582] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Range set to 30.
+[21:08:28.480] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 128: 2 -> 30.
+[21:08:28.480] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: ExtraJump set to 30.
+[21:08:30.915] [Info   :LateJoinPlus] [Admin] TumbleWings for Player 128: 1 -> 8.
+[21:08:30.915] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: TumbleWings set to 8.
+[21:08:32.737] [Info   :LateJoinPlus] [Admin] CrouchRest for Player 128: 0 -> 30.
+[21:08:32.737] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: CrouchRest set to 30.
+[21:08:37.937] [Info   :LateJoinPlus] [Admin] TumbleClimb for Player 128: 2 -> 9.
+[21:08:37.938] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: TumbleClimb set to 9.
+[21:08:39.384] [Info   :LateJoinPlus] [Admin] Launch for Player 128: 1 -> 8.
+[21:08:39.384] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Launch set to 8.
+[21:08:39.936] [Info   :LateJoinPlus] [Admin] Launch for Player 128: 8 -> 9.
+[21:08:39.936] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Launch set to 9.
+[21:08:42.394] [Info   :LateJoinPlus] [Admin] Throw for Player 128: 0 -> 30; throw strength on the host 0,00 -> 9,00 (expected 9,00)
+[21:08:42.394] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Throw set to 30.
+[21:08:43.728] [Info   :LateJoinPlus] [Admin] Strength for Player 128: 1 -> 8; grab strength on the host 1,20 -> 2,60 (expected 2,60)
+[21:08:43.729] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Strength set to 8.
+[21:08:44.784] [Info   :LateJoinPlus] [Admin] Stamina for Player 128: 0 -> 28.
+[21:08:44.784] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Stamina set to 28.
+[21:08:45.342] [Info   :LateJoinPlus] [Admin] Stamina for Player 128: 28 -> 30.
+[21:08:45.342] [Info   :LateJoinPlus] [Admin] Host upgrade Player 128: done - Player 128: Stamina set to 30.
+[21:08:54.687] [Info   :LateJoinPlus] [Admin] Upgrades page for Player 214 (game id ok): Health 0, Stamina 0, Speed 1, Strength 1, Range 0, Throw 0, ExtraJump 2, Launch 1, TumbleWings 1, TumbleClimb 2, CrouchRest 0, DeathHeadBattery 0, MapPlayerCount 0.
+[21:08:56.338] [Info   :LateJoinPlus] [Admin] Health for Player 214: 0 -> 30; max health on the host 100,00 -> 700,00 (expected 700,00)
+[21:08:56.338] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Health set to 30.
+[21:08:57.541] [Info   :LateJoinPlus] [Admin] Speed for Player 214: 1 -> 7.
+[21:08:57.541] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Speed set to 7.
+[21:08:58.591] [Info   :LateJoinPlus] [Admin] Range for Player 214: 0 -> 7; grab range on the host 2,50 -> 9,50 (expected 9,50)
+[21:08:58.591] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Range set to 7.
+[21:08:59.195] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 214: 2 -> 7.
+[21:08:59.195] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: ExtraJump set to 7.
+[21:09:00.146] [Info   :LateJoinPlus] [Admin] ExtraJump for Player 214: 7 -> 30.
+[21:09:00.146] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: ExtraJump set to 30.
+[21:09:01.665] [Info   :LateJoinPlus] [Admin] TumbleWings for Player 214: 1 -> 6.
+[21:09:01.665] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: TumbleWings set to 6.
+[21:09:02.109] [Info   :LateJoinPlus] [Admin] CrouchRest for Player 214: 0 -> 7.
+[21:09:02.111] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: CrouchRest set to 7.
+[21:09:03.597] [Info   :LateJoinPlus] [Admin] Stamina for Player 214: 0 -> 30.
+[21:09:03.597] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Stamina set to 30.
+[21:09:04.440] [Info   :LateJoinPlus] [Admin] Strength for Player 214: 1 -> 6; grab strength on the host 1,20 -> 2,20 (expected 2,20)
+[21:09:04.440] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Strength set to 6.
+[21:09:04.911] [Info   :LateJoinPlus] [Admin] Throw for Player 214: 0 -> 6; throw strength on the host 0,00 -> 1,80 (expected 1,80)
+[21:09:04.914] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Throw set to 6.
+[21:09:06.004] [Info   :LateJoinPlus] [Admin] Launch for Player 214: 1 -> 6.
+[21:09:06.004] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Launch set to 6.
+[21:09:06.706] [Info   :LateJoinPlus] [Admin] TumbleClimb for Player 214: 2 -> 6.
+[21:09:06.706] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: TumbleClimb set to 6.
+[21:09:27.390] [Info   :LateJoinPlus] [Admin] Speed for Player 214: 7 -> 30.
+[21:09:27.391] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Speed set to 30.
+[21:09:36.127] [Info   :LateJoinPlus] [Admin] Speed for Player 214: 30 -> 7.
+[21:09:36.127] [Info   :LateJoinPlus] [Admin] Host upgrade Player 214: done - Player 214: Speed set to 7.
+[21:10:13.549] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:10:17.087] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Surplus Valuable - Big' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:10:24.953] [Info   :LateJoinPlus] [Death drop] Player 128 died; the host shows them holding 0 item(s).
+[21:10:24.954] [Info   :LateJoinPlus] [Admin] Host kill Player 128: done - Player 128 was killed.
+[21:10:26.280] [Info   :LateJoinPlus] Late joiner Player 100 connected (level Level - Wizard). Catching them up.
+[21:10:26.405] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 100' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:10:26.570] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:26.571] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:10:26.571] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:26.571] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 30 -> 2 (levels given in the Admin panel stay with that player).
+[21:10:26.571] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:10:26.571] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:10:26.572] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:10:29.302] [Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 100 (without LateJoinPlus).
+[21:10:35.094] [Info   :LateJoinPlus] [Admin] Host revive Player 128: done - Revived Player 128.
+[21:10:35.246] [Info   :LateJoinPlus] [Admin] Host heal Player 128: done - Healed Player 128.
+[21:10:56.502] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 100' (player #13, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 31 messages (about 107 bytes each).
+[21:11:00.347] [Info   :LateJoinPlus] Late joiner Player 100 left before finishing loading, 34,1 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[21:11:23.269] [Info   :LateJoinPlus] Late joiner Player 185 connected (level Level - Wizard). Catching them up.
+[21:11:23.594] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 185' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 30 -> 2 (levels given in the Admin panel stay with that player).
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:11:23.611] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:11:23.613] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:11:26.292] [Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 185 (without LateJoinPlus).
+[21:11:53.613] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 185' (player #14, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 34 messages (about 115 bytes each).
+[21:12:34.123] [Info   :LateJoinPlus] Late joiner Player 185 left before finishing loading, 70,9 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[21:13:43.006] [Warning:Lobby Guard] [Lobby Guard] 'Valuables/Enemy Valuable - Mediu' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:14:49.084] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:15:31.263] [Info   :LateJoinPlus] [Death drop] You died; the host shows them holding 0 item(s).
+[21:15:34.261] [Info   :LateJoinPlus] [Admin] Host revive You: done - Revived You.
+[21:15:39.422] [Info   :LateJoinPlus] [Admin] Host heal You: done - Healed You.
+[21:16:54.330] [Warning:Unity Log] Received RPC "GrabLinkRPC" for viewID 816 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 128' Maybe GO was destroyed but RPC not cleaned up.
+[21:16:54.330] [Warning:Unity Log] Received RPC "GrabPointSyncRPC" for viewID 816 but this PhotonView does not exist! Was remote PV. Remote called. By: #03 'Player 128' Maybe GO was destroyed but RPC not cleaned up.
+[21:16:54.433] [Info   :LateJoinPlus] Late joiner Player 185 connected (level Level - Wizard). Catching them up.
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Health team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Speed team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Range team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: ExtraJump team level 30 -> 2 (levels given in the Admin panel stay with that player).
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleWings team level 8 -> 1 (levels given in the Admin panel stay with that player).
+[21:16:54.744] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: CrouchRest team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: MapPlayerCount team level 5 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Stamina team level 32 -> 2 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Strength team level 31 -> 1 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Throw team level 30 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: Launch team level 9 -> 1 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: TumbleClimb team level 10 -> 2 (levels given in the Admin panel stay with that player).
+[21:16:54.745] [Info   :LateJoinPlus] [Admin] SharedUpgradesPlus join sync for [steamid]: DeathHeadBattery team level 8 -> 0 (levels given in the Admin panel stay with that player).
+[21:16:54.975] [Info   :Lobby Guard] [Lobby Guard] Joined: 'Player 185' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]).​
+[21:16:57.458] [Info   :LateJoinPlus] Sent the setup of 12 level piece(s) once to Player 185 (without LateJoinPlus).
+[21:17:24.773] [Info   :LateJoinPlus] [Admin] Host extract.done: done - Finishing the extraction with $8.693 in it.
+[21:17:25.033] [Info   :Lobby Guard] [Lobby Guard] Joiner 'Player 185' (player #15, Steam [steamid] https:​//steamcommunity.​com/profiles/[steamid]), first 30 s: busiest second 3 KB in 35 messages (about 113 bytes each).
+[21:17:26.891] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - An extraction point is already open.
+   (seen 8 times in total)
+[21:17:34.709] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - That extraction is already finishing.
+[21:17:35.161] [Info   :LateJoinPlus] [Admin] Host extract.open: not done - Every extraction point is done.
+   (seen 6 times in total)
+[21:17:37.919] [Info   :LateJoinPlus] [Admin] Host extract.done: not done - No extraction point is open.
+   (seen 4 times in total)
+[21:17:40.764] [Info   :LateJoinPlus] Late joiner Player 185 left before finishing loading, 46,3 s after connecting (without LateJoinPlus; character: yes; connection lost: no).
+[21:17:49.944] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 4 player(s) to the truck.
+[21:18:12.053] [Info   :LateJoinPlus] [Admin] Host truckall: done - Sent 3 player(s) to the truck.
+[21:18:17.961] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (3 on the results screen, 0 loading, 0 ready); the players panel is up.
+[21:18:19.142] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
+[21:18:19.413] [Info   :LateJoinPlus] [Conflicts] Kept LateJoinNow switched off: 0 patch(es) removed, 0 plugin(s) marked for destruction, 0 behaviour(s) disabled, 0 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 0 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); earlier stops this session: 50 patch(es) removed, 1 plugin(s) marked for destruction, 1 behaviour(s) disabled, 1 first coroutine-stop call(s), 0 behaviour(s) with invokes cancelled, 0 voice connection(s) disconnected, 0 Photon target(s), 4 delegate(s) removed, 0 player property(s) cleared, 0 resource stop/disposal call(s); incomplete: remove published callback BepInEx.Unix.UnixStreamHelper.dup: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fdopen: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fread: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fwrite: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fclose: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.fflush: EntryPointNotFoundException; remove published callback BepInEx.Unix.UnixStreamHelper.isatty: EntryPointNotFoundException.
+[21:18:19.414] [Info   :LateJoinPlus] Put back 0 of LateJoinPlus's patches that LateJoinNow had removed.
+[21:18:19.414] [Info   :LateJoinPlus] LateJoinPlus is whole again: 224 of 224 patches, 5 of 5 switches.
+[21:18:19.564] [Info   :LateJoinPlus] [Report] Level 'Level - Wizard': OK | joins 5 (0 with LateJoinPlus), loaded 0 (-), left while loading 5, still loading at level end 0, stuck 0 | map reveal 0 (0 rooms) | extraction: opened for joiner 3, already had it 0, softlocks prevented 0, auto-presses ignored 0 | Lobby Guard: blocked 0, banned 0, cheats ignored 0 | Steam lobby: rebuilt 0, Player 215-sent to players 5 | slow catch-up steps 4 (slowest 23 ms)
+[21:18:19.596] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 2 loading, 1 ready); the players panel is up.
+[21:18:19.704] [Info   :LateJoinPlus] Waited 0,1 s for Player 128's Steam ID before loading their upgrades and name tag.
+[21:18:19.770] [Info   :LateJoinPlus] Waited 0,1 s for Player 214's Steam ID before loading their upgrades and name tag.
+[21:18:20.212] [Info   :Lobby Guard] [Lobby Guard] Last level: busiest player 'Player 128' peaked at 54 messages/s (flood limit 500); most data from one player 6 KB/s (limit 100); 0 messages dropped.
+[21:18:21.531] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Grab S' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:18:21.547] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Melee Stun Baton' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:18:21.598] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Upgrade Player Grab R' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:18:21.649] [Warning:Lobby Guard] [Lobby Guard] 'Items/Item Drone Torque' was spawned, and only another mod has it: anyone without that mod who's loading right now gets sent back to the menu. Later joiners won't get it, so they can still join.
+[21:19:07.743] [Info   :LateJoinPlus] [Moderators] Loading screen: 3 player(s) (0 on the results screen, 0 loading, 3 ready); the players panel is up.
