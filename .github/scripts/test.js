@@ -1673,17 +1673,17 @@ test('dashboard caps open rows at 50 and excludes pull requests', async () => {
   assert(open.includes('| #60 |'));
 });
 
-test('pagination stops at 1000 and finds an older existing dashboard separately', async () => {
-  const items = Array.from({ length: 1050 }, (_, index) =>
+test('pagination stops at 5000 and finds an older existing dashboard separately', async () => {
+  const items = Array.from({ length: 5050 }, (_, index) =>
     issue(index + 1, { body: report({ errors: null }) }));
   items[0] = issue(1, { title: 'Report dashboard', labels: ['dashboard'] });
   const env = fake(items);
-  await env.fire('closed', 1050);
+  await env.fire('closed', 5050);
   assert.equal(env.dashboard().number, 1);
   assert(!env.calls.some(call => call.name === 'create'));
   const scans = env.calls.filter(call => call.name === 'listForRepo' && !call.labels);
-  assert.equal(Math.max(...scans.map(call => call.page)), 10);
-  assert(env.dashboard().body.includes('limited to 1,000'));
+  assert.equal(Math.max(...scans.map(call => call.page)), 50);
+  assert(env.dashboard().body.includes('limited to 5,000'));
   assert(!section(env, 'Open problems').includes('| #2 |'));
 });
 

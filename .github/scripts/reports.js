@@ -14,7 +14,7 @@ const ENDPOINT =
   'https://thunderstore.io/api/experimental/package/RicketyWrecked/LateJoinPlus/';
 const FIX = /^fixed-in:(\d+(?:\.\d+){1,3})$/;
 const SIG = /^sig-[0-9a-f]{7}$/;
-const LIMIT = 1000;
+const LIMIT = 5000; // 1000 left out the oldest open reports
 const BOT = 'github-actions[bot]';
 const COLORS = {
   regression: 'd73a4a',
@@ -1240,7 +1240,7 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       'Updated ' + now.toISOString() + '. Latest LateJoinPlus on Thunderstore: ' +
         (current || 'unavailable') + '.',
       'Harmless game-message reports closed in the last 14 days: ' + harmlessClosed,
-      ...(capped ? ['Issue scans are limited to 1,000 entries; older reports may be omitted.'] : []),
+      ...(capped ? ['Issue scans are limited to 5,000 entries; older reports may be omitted.'] : []),
       '**Open problems**',
       table(['Issue', 'Seen', 'Versions', 'Last seen', 'Category', 'Title'],
         rows.slice(0, 50).map(row => row.values)),
