@@ -419,10 +419,14 @@ function reminders(now) {
   return lines.length ? ['**Reminders**', lines.join('\n')] : [];
 }
 
+function stateMatch(body, kind) {
+  return String(body || '').match(new RegExp(
+    '^<!-- ljp-bot:' + kind + ':([A-Za-z0-9+/=]+) -->$', 'm'));
+}
+
 // JSON is base64 encoded so GUIDs cannot terminate a hidden dashboard comment.
 function storedState(body, kind) {
-  const match = String(body || '').match(new RegExp(
-    '^<!-- ljp-bot:' + kind + ':([A-Za-z0-9+/=]+) -->$', 'm'));
+  const match = stateMatch(body, kind);
   try {
     const value = JSON.parse(Buffer.from(match?.[1] || '', 'base64').toString('utf8'));
     return Array.isArray(value) ? value : [];
@@ -443,6 +447,7 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
   const logCache = new Map();
   const notifiedIssues = new Map();
   const webhook = String(env.DISCORD_CONFLICTS_WEBHOOK || '').trim();
+  const privateWebhook = String(env.DISCORD_WEBHOOK || '').trim();
   if (!rules) {
     try {
       rules = conflicts.loadRules();
@@ -981,6 +986,82 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       stateLine('fixed', [...fixed]) + stateLine('update-out', [...updates]) };
   }
 
+  async function privateNotifications(dash, suspectRows) {
+    const previous = kind => {
+      const match = stateMatch(dash.body, kind);
+      return match ? '\n\n' + match[0] : '';
+    };
+    const suspects = 'suspects-told';
+    const day = 'suspects-day';
+    const dependabot = 'dependabot-told';
+    let suspectState = previous(suspects) + previous(day);
+    let pullState = previous(dependabot);
+    if (!privateWebhook || !['schedule', 'workflow_dispatch'].includes(context.eventName)) {
+      return suspectState + pullState;
+    }
+
+    const url = 'https://github.com/' + repo.owner + '/' + repo.repo;
+    const today = now.toISOString().slice(0, 10);
+    try {
+      if (storedState(dash.body, day)[0] !== today) {
+        const known = new Set([...rules.mods, ...(rules.fixed || [])].flatMap(rule =>
+          [rule.guid.toLowerCase(), conflicts.labelFor(rule.guid).slice(4)]));
+        const told = new Set(storedState(dash.body, suspects));
+        const pending = [];
+        for (const [guid, issues] of suspectRows) {
+          if (/[^a-z0-9 ._()-]/.test(guid) || !guid || known.has(guid)) continue;
+          const hash = createHash('sha1').update(guid).digest('hex').slice(0, 8);
+          if (!told.has(hash)) pending.push({ guid, issues, hash });
+        }
+        if (pending.length) {
+          pending.sort((a, b) => b.issues.length - a.issues.length || a.guid.localeCompare(b.guid));
+          const heading = '**Newly suspected mods** (not proven, the errors only point at them)';
+          const lines = pending.slice(0, 10).map(({ guid, issues }) =>
+            '`' + guid + '` — ' + issues.length + ' open ' + (issues.length === 1 ? 'report' : 'reports') +
+            ': ' + issues.slice(0, 3).map(issue => '[#' + issue.number + '](' + url + '/issues/' + issue.number + ')').join(' '));
+          const message = () => {
+            const more = pending.length - lines.length;
+            return [heading, ...lines, ...(more ?
+              ['[and ' + more + ' more on the dashboard](' + url + '/issues/' + dash.number + ')'] : [])].join('\n');
+          };
+          while (message().length >= 1900 && lines.length) lines.pop();
+          if (!await conflicts.discordSend(fetch, privateWebhook, message())) throw new Error();
+          for (const { hash } of pending) told.add(hash);
+          suspectState = stateLine(suspects, [...told].slice(-1000)) + stateLine(day, [today]);
+        }
+      }
+    } catch {
+      core.warning('Discord suspected mods could not be posted.');
+    }
+
+    try {
+      const pulls = (await github.paginate(github.rest.pulls.list, { ...repo, state: 'open', per_page: 100 }))
+        .filter(pull => pull.user?.login === 'dependabot[bot]');
+      const open = new Set(pulls.map(pull => pull.number));
+      const history = storedState(dash.body, dependabot);
+      const told = new Map(history.filter(pair => Array.isArray(pair) && open.has(pair[0]))
+        .map(pair => [JSON.stringify(pair), pair]));
+      for (const pull of pulls) {
+        const pair = [pull.number, pull.title];
+        const key = JSON.stringify(pair);
+        if (told.has(key)) continue;
+        try {
+          const title = pull.title.replace(/`/g, '').replace(/[\r\n]+/g, ' ').slice(0, 150);
+          const content = '**Dependabot:** ' + title + '\n' + url + '/pull/' + pull.number;
+          if (!await conflicts.discordSend(fetch, privateWebhook, content)) throw new Error();
+          told.set(key, pair);
+        } catch {
+          core.warning('Discord Dependabot request #' + pull.number + ' could not be posted.');
+        }
+      }
+      const next = [...told.values()];
+      if (JSON.stringify(next) !== JSON.stringify(history)) pullState = stateLine(dependabot, next);
+    } catch {
+      core.warning('Dependabot requests could not be listed.');
+    }
+    return suspectState + pullState;
+  }
+
   async function dashboard() {
     const current = await latest();
     const all = await list();
@@ -1126,13 +1207,14 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
     ].join('\n\n') + modState.markers + await discordList(dash?.body, modCounts, modState.updates);
 
     await ensureLabel('dashboard');
-    if (!dash) {
+    const created = !dash;
+    if (created) {
       dash = (await api.create({
         ...repo, title: 'Report dashboard', body, labels: ['dashboard'],
       })).data;
-    } else {
-      await update(dash, { body });
     }
+    const privateState = await privateNotifications(dash, suspectRows);
+    if (!created || privateState) await update(dash, { body: body + privateState });
     try {
       await github.graphql(
         'mutation($id: ID!) { pinIssue(input: {issueId: $id}) { issue { id } } }',

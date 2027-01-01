@@ -8,6 +8,7 @@ const conflicts = require('./conflicts');
 const NOW = new Date('2026-10-28T06:17:00Z');
 const RELAY = 'https://ljp-reports.ricketywrecked.workers.dev';
 const WEBHOOK = 'https://discord.com/api/webhooks/123/fake';
+const PRIVATE_WEBHOOK = 'https://discord.com/api/webhooks/456/fake';
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 const clone = value => structuredClone(value);
@@ -69,7 +70,7 @@ function fake(initial = [], latest = '1.2.0') {
     now: new Date(NOW), relayCalls: [], gameReplies: [], gameReplyResponse: () => ({ ok: true, status: 200 }),
     relayGet: 'ok', relayPost: 'ok',
     rules: { mods: [] }, env: {}, logs: new Map(), discordCalls: [], discordMode: 200,
-    packages: {}, packageCalls: [],
+    packages: {}, packageCalls: [], pulls: [], privateDiscordMode: 200,
   };
   function failure(status) { return Object.assign(new Error('Fake failure'), { status }); }
   function record(name, params) { calls.push({ name, ...clone(params) }); }
@@ -169,7 +170,14 @@ function fake(initial = [], latest = '1.2.0') {
     };
   }
   const github = {
-    rest: { issues: api, repos: {
+    rest: { issues: api, pulls: {
+      async list(params) {
+        record('listPulls', params);
+        assert.equal(params.state, 'open');
+        const start = (params.page - 1) * params.per_page;
+        return { data: clone(state.pulls.slice(start, start + params.per_page)) };
+      },
+    }, repos: {
       async getContent(params) {
         record('getContent', params);
         if (!state.logs.has(params.path)) throw failure(404);
@@ -215,16 +223,18 @@ function fake(initial = [], latest = '1.2.0') {
         },
         core: { warning: message => warnings.push(message), info: message => infos.push(message) },
         fetch: async (url, options) => {
-          if (url.startsWith(WEBHOOK)) {
+          if ([WEBHOOK, PRIVATE_WEBHOOK].some(webhook => url.startsWith(webhook))) {
             state.discordCalls.push({ url, ...options });
             assert(options.signal instanceof AbortSignal);
             assert.deepEqual(JSON.parse(options.body).allowed_mentions, { parse: [] });
-            if (state.discordMode === 'network') throw new Error('Network failure');
-            const status = state.discordMode === 404 && options.method === 'POST' ? 200 :
-              (typeof state.discordMode === 'number' ? state.discordMode : 200);
+            const isPrivate = url.startsWith(PRIVATE_WEBHOOK);
+            const mode = isPrivate ? state.privateDiscordMode : state.discordMode;
+            if (mode === 'network') throw new Error(isPrivate ? 'Network failure: ' + url : 'Network failure');
+            const status = mode === 404 && options.method === 'POST' ? 200 :
+              (typeof mode === 'number' ? mode : 200);
             return { ok: status >= 200 && status < 300, status,
               json: async () => {
-                if (state.discordMode === 'json') throw new Error('Bad JSON');
+                if (mode === 'json') throw new Error('Bad JSON');
                 return { id: String(100 + state.discordCalls.length) };
               } };
           }
@@ -865,6 +875,185 @@ test('dashboard counts known mods whose GUIDs need shortened labels', async () =
   await env.fire('closed', 1);
   assert.match(env.dashboard().body, /\| Broken Mod \| <= 1.0 \| Crashes\. \| Remove it\. \| 1 \|/);
   assert(messageText(discordPosts(env)[0]).includes('(1 report)'));
+});
+
+function suspect(number, guid) {
+  return issue(number, { labels: ['suspect-mod', 'mod:' + guid], locked: true });
+}
+
+const suspectHash = guid => createHash('sha1').update(guid).digest('hex').slice(0, 8);
+const privatePosts = env => discordPosts(env).filter(call => call.url.startsWith(PRIVATE_WEBHOOK));
+const privateMarker = (env, kind) => env.dashboard().body.split('\n')
+  .find(line => line.startsWith('<!-- ljp-bot:' + kind + ':'));
+const privateHistory = (env, kind) => JSON.parse(Buffer.from(
+  privateMarker(env, kind).split(':')[2].split(' ')[0], 'base64').toString('utf8'));
+const pull = (number, title, login = 'dependabot[bot]') => ({ number, title, user: { login } });
+
+test('private suspect digest tells new mods once and keeps both markers on issues events', async () => {
+  const env = fake([suspect(1, 'example.first'), suspect(2, 'example.second')]);
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  env.state.pulls = [pull(9, 'Bump tools')];
+  await env.fire(null, null, null, 'schedule');
+  const digest = messageText(privatePosts(env)[0]);
+  assert(digest.startsWith('**Newly suspected mods** (not proven, the errors only point at them)\n'));
+  assert.match(digest, /`example\.first`.*1 open report.*\[#1\]\(https:\/\/github\.com\/HardStyleMoose\/RicketyWrecked-reports\/issues\/1\)/);
+  assert.match(digest, /`example\.second`.*\[#2\]/);
+  assert.deepEqual(privateHistory(env, 'suspects-told'), ['example.first', 'example.second'].map(suspectHash));
+  const kinds = ['suspects-told', 'suspects-day', 'dependabot-told'];
+  const markers = kinds.map(kind => privateMarker(env, kind));
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 2);
+  env.issues.set(10, suspect(10, 'example.third'));
+  const listed = env.calls.filter(call => call.name === 'listPulls').length;
+  await env.fire('closed', 1);
+  assert.deepEqual(kinds.map(kind => privateMarker(env, kind)), markers);
+  assert.equal(env.calls.filter(call => call.name === 'listPulls').length, listed);
+  assert.equal(privatePosts(env).length, 2);
+  await env.fire(null, null, null, 'workflow_dispatch');
+  assert.equal(privatePosts(env).length, 2);
+  env.state.now = new Date('2026-10-29T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 3);
+  assert.match(messageText(privatePosts(env)[2]), /`example\.third`/);
+  assert(!messageText(privatePosts(env)[2]).includes('example.first'));
+});
+
+test('suspect digest ranks open reports, links at most three and stores mods past ten', async () => {
+  const items = Array.from({ length: 12 }, (_, i) => suspect(i + 1, 'example.mod-' + i));
+  items.push(...[13, 14, 15].map(number => suspect(number, 'example.mod-11')));
+  items.push(issue(16, { ...suspect(16, 'example.mod-11'), state: 'closed' }));
+  const env = fake(items);
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  await env.fire(null, null, null, 'workflow_dispatch');
+  const digest = JSON.parse(privatePosts(env)[0].body).content;
+  const lines = digest.split('\n');
+  assert.equal(lines.length, 12);
+  assert.match(lines[1], /^`example\.mod-11` — 4 open reports:/);
+  assert.equal(lines[1].match(/\[#\d+\]/g).length, 3);
+  assert.match(lines.at(-1), new RegExp('and 2 more on the dashboard.*\/issues\/' + env.dashboard().number + '\\)'));
+  assert(digest.length < 1900);
+  assert.equal(privateHistory(env, 'suspects-told').length, 12);
+  env.state.now = new Date('2026-10-29T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 1);
+});
+
+test('suspect digest fits long rows and keeps the newest 1000 hashes', async () => {
+  const history = Array.from({ length: 1000 }, (_, i) => suspectHash('old.' + i));
+  const guids = Array.from({ length: 10 }, (_, i) => 'example.' + i + 'a'.repeat(35));
+  const items = guids.flatMap((guid, i) => [1, 2, 3].map(n => suspect(i * 3 + n, guid)));
+  const body = tag('suspects-told', Buffer.from(JSON.stringify(history)).toString('base64'));
+  const env = fake([...items, issue(31, { title: 'Report dashboard', labels: ['dashboard'], body })]);
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  await env.fire(null, null, null, 'schedule');
+  const digest = JSON.parse(privatePosts(env)[0].body).content;
+  assert(digest.length < 1900);
+  assert.match(digest, /and \d+ more on the dashboard/);
+  assert.deepEqual(privateHistory(env, 'suspects-told'), [...history.slice(10), ...guids.map(suspectHash)]);
+});
+
+test('private and conflict posts use separate webhooks and skip known, fixed and unsafe suspects', async () => {
+  const guid = 'example.' + 'a'.repeat(60);
+  const env = fake([suspect(1, 'example.new (v1)_ok'), suspect(2, conflicts.labelFor(guid).slice(4)),
+    suspect(3, 'example.fixed'), suspect(4, 'bad`<@123>')]);
+  env.state.rules = { mods: [conflictRule(guid)], fixed: [{ guid: 'Example.Fixed', name: 'Fixed Mod',
+    fixedIn: '1.2', date: '2026-10-01' }] };
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  env.state.env.DISCORD_CONFLICTS_WEBHOOK = WEBHOOK;
+  env.state.pulls = [pull(8, 'Bump tools')];
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 2);
+  assert.deepEqual(privateHistory(env, 'suspects-told'), [suspectHash('example.new (v1)_ok')]);
+  for (const call of discordPosts(env)) {
+    const isPrivate = /^\*\*(Newly suspected mods|Dependabot):?\*\*/.test(messageText(call));
+    assert(call.url.startsWith(isPrivate ? PRIVATE_WEBHOOK : WEBHOOK));
+  }
+  assert.equal(discordPosts(env).length, 4);
+});
+
+test('failed private posts keep history and retry the next day without logging the webhook', async () => {
+  const env = fake([suspect(1, 'example.first')]);
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  env.state.pulls = [pull(8, 'Bump tools')];
+  env.state.privateDiscordMode = 'network';
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 2);
+  assert.equal(privateMarker(env, 'suspects-told'), undefined);
+  assert.equal(privateMarker(env, 'dependabot-told'), undefined);
+  assert.equal(env.warnings.length, 2);
+  assert(env.warnings.every(warning => !warning.includes(PRIVATE_WEBHOOK)));
+  env.state.privateDiscordMode = 200;
+  env.state.now = new Date('2026-10-29T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 4);
+  assert.deepEqual(privateHistory(env, 'suspects-told'), [suspectHash('example.first')]);
+  assert.deepEqual(privateHistory(env, 'dependabot-told'), [[8, 'Bump tools']]);
+  const kinds = ['suspects-told', 'suspects-day', 'dependabot-told'];
+  const markers = kinds.map(kind => privateMarker(env, kind));
+  env.issues.set(10, suspect(10, 'example.second'));
+  env.state.pulls = [pull(8, 'Bump tools and tests')];
+  env.state.privateDiscordMode = 503;
+  env.state.now = new Date('2026-10-30T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 6);
+  assert.deepEqual(kinds.map(kind => privateMarker(env, kind)), markers);
+});
+
+test('Dependabot posts new titles, ignores owner requests and drops closed history', async () => {
+  const env = fake();
+  const title = 'Bump `tools` ' + 'a'.repeat(160);
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  env.state.pulls = [...Array.from({ length: 100 }, (_, i) => pull(i + 20, 'Owner change', 'HardStyleMoose')),
+    pull(8, title)];
+  await env.fire(null, null, null, 'schedule');
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 1);
+  assert.equal(JSON.parse(privatePosts(env)[0].body).content, '**Dependabot:** ' +
+    title.replace(/`/g, '').slice(0, 150) + '\nhttps://github.com/HardStyleMoose/RicketyWrecked-reports/pull/8');
+  env.state.pulls = [pull(8, 'Bump tools and tests')];
+  await env.fire(null, null, null, 'workflow_dispatch');
+  assert.equal(privatePosts(env).length, 2);
+  assert.deepEqual(privateHistory(env, 'dependabot-told'), [[8, title], [8, 'Bump tools and tests']]);
+  env.state.pulls = [];
+  await env.fire(null, null, null, 'schedule');
+  assert.equal(privatePosts(env).length, 2);
+  assert.deepEqual(privateHistory(env, 'dependabot-told'), []);
+});
+
+test('a throwing pulls.list preserves Dependabot history and still writes the dashboard', async () => {
+  const env = fake();
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  env.state.pulls = [pull(8, 'Bump tools')];
+  await env.fire(null, null, null, 'schedule');
+  const marker = privateMarker(env, 'dependabot-told');
+  env.github.rest.pulls.list = async () => { throw new Error(PRIVATE_WEBHOOK); };
+  env.state.now = new Date('2026-10-29T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert(env.dashboard().body.includes('Updated 2026-10-29T06:17:00.000Z'));
+  assert.equal(privateMarker(env, 'dependabot-told'), marker);
+  assert.equal(privatePosts(env).length, 1);
+  assert.deepEqual(env.warnings, ['Dependabot requests could not be listed.']);
+});
+
+test('missing private webhook skips new posts and keeps notification state as it was', async () => {
+  const env = fake([suspect(1, 'example.first')]);
+  env.state.pulls = [pull(8, 'Bump tools')];
+  const kinds = ['suspects-told', 'suspects-day', 'dependabot-told'];
+  await env.fire(null, null, null, 'schedule');
+  assert.deepEqual(kinds.map(kind => privateMarker(env, kind)), [undefined, undefined, undefined]);
+  assert.equal(privatePosts(env).length, 0);
+  assert(!env.calls.some(call => call.name === 'listPulls'));
+  env.state.env.DISCORD_WEBHOOK = PRIVATE_WEBHOOK;
+  await env.fire(null, null, null, 'schedule');
+  const markers = kinds.map(kind => privateMarker(env, kind));
+  env.state.env.DISCORD_WEBHOOK = ' ';
+  env.state.pulls = [];
+  env.issues.set(10, suspect(10, 'example.second'));
+  env.state.now = new Date('2026-10-29T06:17:00Z');
+  await env.fire(null, null, null, 'schedule');
+  assert.deepEqual(kinds.map(kind => privateMarker(env, kind)), markers);
+  assert.equal(privatePosts(env).length, 2);
+  assert.equal(env.calls.filter(call => call.name === 'listPulls').length, 1);
 });
 
 test('Discord failures never fail triage and preserve the last list marker for retry', async () => {

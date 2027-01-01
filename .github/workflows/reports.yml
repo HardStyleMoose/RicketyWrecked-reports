@@ -10,6 +10,7 @@ on:
 permissions:
   issues: write
   contents: read
+  pull-requests: read
 
 jobs:
   reports:
@@ -27,6 +28,7 @@ jobs:
         env:
           BOT_REPLY_SECRET: ${{ secrets.BOT_REPLY_SECRET }}
           DISCORD_CONFLICTS_WEBHOOK: ${{ secrets.DISCORD_CONFLICTS_WEBHOOK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
           github-token: ${{ github.token }}
           script: |
