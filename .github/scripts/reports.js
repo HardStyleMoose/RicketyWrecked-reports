@@ -248,6 +248,27 @@ function conflictKey(matches) {
     createHash('sha256').update(JSON.stringify(guids)).digest('hex');
 }
 
+const correction = "Correction: this note named another mod before, but the errors don't show that it caused them. The owner will look at it.";
+
+function suspectNotes(items) {
+  const notes = [], owned = new Set();
+  for (const comment of items) {
+    if (!trusted(comment)) continue;
+    const body = (comment.body || '').trimEnd();
+    const key = body.split(/\r?\n/).at(-1).match(/^<!-- ljp-bot:suspect-mod:([a-z0-9.,_-]+) -->$/)?.[1];
+    if (!key) continue;
+    notes.push(comment);
+    let guids = key.split(',');
+    if (/^[a-f0-9]{64}$/.test(key)) {
+      // The visible list is evidence of ownership only if it reproduces the marker.
+      guids = [...body.matchAll(/^- \*\*.*?\*\* \((.+?)\): /gm)].map(match => match[1]);
+      if (conflictKey(guids.map(guid => ({ mod: { guid } }))) !== key) continue;
+    }
+    for (const guid of guids) owned.add(conflicts.labelFor(guid));
+  }
+  return { notes, owned };
+}
+
 function conflictDetails(details, key, { mods = [], rules = [] }) {
   if (details) {
     const entries = storedState(details, 'mailbox');
@@ -544,8 +565,8 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
   }
 
   async function add(issue, name) {
-    await ensureLabel(name);
     if (has(issue, name)) return;
+    await ensureLabel(name);
     await api.addLabels({ ...repo, issue_number: issue.number, labels: [name] });
     issue.labels = [...(issue.labels || []), { name }];
   }
@@ -668,14 +689,39 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
     }
   }
 
+  function commentBody(kind, key, message, details) {
+    return message + (details ? stateLine('mailbox', details) + '\n' : '\n\n') + marker(kind, key);
+  }
+
   async function once(issue, kind, key, message, details = null) {
     notifiedIssues.set(issue.number, issue);
     if (await marked(issue, kind, key)) return;
     const response = await api.createComment({
       ...repo, issue_number: issue.number,
-      body: message + (details ? stateLine('mailbox', details) + '\n' : '\n\n') + marker(kind, key),
+      body: commentBody(kind, key, message, details),
     });
     (await comments(issue)).push(response.data);
+  }
+
+  async function correctSuspects(issue, suspects, mods) {
+    const { notes, owned } = suspectNotes(await comments(issue));
+    const keep = new Set(suspects.map(({ mod }) => conflicts.labelFor(mod.guid)));
+    for (const name of keep) await add(issue, name);
+    // Keep the old markers until label removal succeeds, so a retry still knows what we own.
+    for (const name of owned) if (!keep.has(name)) await remove(issue, name);
+    const key = conflictKey(suspects);
+    const message = conflicts.suspectComment(suspects);
+    const details = conflicts.mailboxMods(suspects, mods);
+    const body = commentBody('suspect-mod', key, message, details);
+    const keeper = suspects.length && (notes.find(note => note.body === body) || notes[0]);
+    if (suspects.length && !keeper) await once(issue, 'suspect-mod', key, message, details);
+    for (const note of notes) {
+      const replacement = note === keeper ? body : correction;
+      if (note.body === replacement) continue;
+      await api.updateComment({ ...repo, comment_id: note.id, body: replacement });
+      note.body = replacement;
+    }
+    if (!labels(issue).some(name => MOD.test(name))) await remove(issue, 'suspect-mod');
   }
 
   // The stored report has the full log (stack frames, "Who patches ..."); the issue body only a snippet.
@@ -712,6 +758,7 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
     // Queued opened events may arrive after closing; never re-triage a closed report.
     if (issue.state !== 'open') return has(issue, 'other-mod') || has(issue, 'harmless');
     const log = await storedLog(issue);
+    const reviewing = has(issue, 'suspect-mod') && !has(issue, 'other-mod');
     const report = parseReport(issue.body);
     const storedList = log ? conflicts.storedMods(log) : null;
     const modList = report?.mods || [];
@@ -757,6 +804,12 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       }
       return true;
     }
+    if (reviewing) {
+      // Without the full log there's nothing to check the old label against.
+      if (!log.trim()) return false;
+      await correctSuspects(issue, suspects, storedList || modList);
+      return false;
+    }
     if (suspects.length && issue.state === 'open') {
       for (const { mod } of suspects) await add(issue, conflicts.labelFor(mod.guid));
       await add(issue, 'suspect-mod');
@@ -766,6 +819,8 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
     const harmless = conflicts.harmlessOnly(report?.errors, rules);
     if (!suspects.length && !has(issue, 'suspect-mod') && harmless &&
         !conflicts.ownErrors(log) && !conflicts.ownErrors(issue.body)) {
+      // The issue snippet can omit the failed patch. Leave corrected reports for the owner.
+      if ((await comments(issue)).some(item => trusted(item) && item.body === correction)) return false;
       await add(issue, 'harmless');
       await once(issue, 'harmless', issue.number,
         "No mod error in this report. These lines are the game's own messages:\n" +
@@ -1263,24 +1318,38 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
       }
     } else if (['schedule', 'workflow_dispatch'].includes(context.eventName)) {
       const all = await list();
+      const failed = new Set();
+      function warn(issue, error) {
+        failed.add(issue.number);
+        core.warning('Could not check report #' + issue.number + ': ' + error.message);
+      }
       // In a burst a waiting run can be replaced, so a report's own run may never happen.
       // Every triaged report is locked, so an unlocked one still needs it.
       for (const issue of all) {
         if (issue.state === 'open' && !issue.locked && !has(issue, 'dashboard') && parseReport(issue.body)) {
-          await opened(issue);
-          await lock(issue);
+          try {
+            await opened(issue);
+            await lock(issue);
+          } catch (error) {
+            warn(issue, error);
+          }
         }
       }
       // New rules in conflicts/known-mods.json apply to reports that are already open.
       for (const issue of all) {
+        if (failed.has(issue.number)) continue;
         if (issue.state === 'open' && !excluded(issue) && !has(issue, 'other-mod') && parseReport(issue.body)) {
-          await otherMod(issue);
+          try {
+            await otherMod(issue);
+          } catch (error) {
+            warn(issue, error);
+          }
         }
       }
       // Several fixed-in labels at once (2026-11-11: 13 in a minute) replaced each other's waiting
       // runs, so most reports never got their "fix is ready" note. Post any that are missing.
       for (const issue of all) {
-        if (issue.state !== 'open' || has(issue, 'dashboard')) continue;
+        if (failed.has(issue.number) || issue.state !== 'open' || has(issue, 'dashboard')) continue;
         for (const name of labels(issue)) {
           const match = String(name).match(FIX);
           if (match) {
@@ -1289,8 +1358,10 @@ async function run({ github, context, core, fetch, now: fixedTime, env = process
           }
         }
       }
-      await releaseCheck(all);
-      for (const issue of all) await sendGameUpdates(issue);
+      // Never relay an old accusation after a partial edit.
+      const checked = all.filter(issue => !failed.has(issue.number));
+      await releaseCheck(checked);
+      for (const issue of checked) await sendGameUpdates(issue);
     }
   } finally {
     // Re-read after mutations; bot-generated events do not run another workflow.

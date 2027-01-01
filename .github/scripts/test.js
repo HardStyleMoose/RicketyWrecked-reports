@@ -600,7 +600,8 @@ test('harmless closure retries after failure and schedule handles locked reports
   const env = fake([issue(1, { locked: true, body: report({ errors: cosmetics }).split('### Mods')[0] })]);
   env.state.rules = conflicts.loadRules();
   env.state.failClose = 1;
-  await assert.rejects(env.fire(null, null, null, 'schedule'));
+  await env.fire(null, null, null, 'schedule');
+  assert(env.warnings.some(message => message.includes('#1')));
   await env.fire(null, null, null, 'schedule');
   assert.equal(env.issues.get(1).state_reason, 'not_planned');
   assert.equal(env.count(1, 'harmless'), 1);
@@ -697,6 +698,63 @@ test('evidence recognizes Who-patches postfix and a mod error source', () => {
   assert.match(found[0].why[0], /postfix/);
 });
 
+const patchList = "Who patches the methods in this log's errors:\n" +
+  '  ShopManager.ShopInitialize: toy.shelf (prefix)\n\n';
+const patchMods = modLine('Shelf', 'toy.shelf') + '\n' + modLine('PaperShop', 'toy.papershop') + '\n';
+const failedPatch = '[21:02:07.551] [Error  :Unity Log] AmbiguousMatchException: Ambiguous match found.\n' +
+  'Stack trace:\nSystem.RuntimeType.GetMethodImplCommon ()\nHarmonyLib.PatchTools.GetOriginalMethod ()\n' +
+  'Rethrow as HarmonyException: Ambiguous match for HarmonyMethod[(class=ShopManager, methodname=ShopInitialize, type=Normal, args=undefined)]\n' +
+  'MonoMod.RuntimeDetour.ILHook.Apply ()\n'.repeat(15) +
+  'MonoDetour.Interop.Apply ()\nAsyncLoggers.Patches.Start ()\nHarmonyLib.Harmony.PatchAll ()\n';
+
+test('a failed patch names the loading mod past rethrows, never the successful prefix', () => {
+  const mods = conflicts.parseMods(patchMods);
+  const log = patchList + failedPatch;
+  const frame = 'PaperShop.PluginBase.Awake ()';
+  const found = conflicts.evidence(log + frame, mods);
+  assert.deepEqual(found.map(s => s.mod.guid), ['toy.papershop']);
+  assert.deepEqual(found[0].why, ['its patch on ShopManager.ShopInitialize failed while it was loading']);
+  for (const stop of ['\n', '[21:02:08.000] [Error :Unity Log] Failed\n']) {
+    assert.deepEqual(conflicts.evidence(log + stop + frame, mods), []);
+  }
+  assert.deepEqual(conflicts.evidence(log.replace('Stack trace:', 'Other:') + frame, mods), []);
+  assert.deepEqual(conflicts.evidence(log + frame, conflicts.parseMods(modLine('PaperShopper', 'toy.papershopper'))), []);
+  assert.deepEqual(conflicts.evidence(log + 'ShelfTools.Plugin.Awake ()', mods), []);
+});
+
+test('only runtime wrappers restore the prefix when the same method also failed to patch', () => {
+  const mods = conflicts.parseMods(patchMods);
+  const log = patchList + 'Failed to patch void ShopManager::ShopInitialize()\n';
+  for (const frame of ['DMD<ShopManager::ShopInitialize>()', 'ShopManager:DMD<Game.ShopManager::ShopInitialize>()',
+    '(wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Hook<ShopManager::ShopInitialize>?123()',
+    '  at (wrapper dynamic-method) ShopManager.DMD<ShopManager::ShopInitialize>()']) {
+    assert.equal(conflicts.evidence(log + frame, mods)[0].mod.guid, 'toy.shelf');
+  }
+  for (const frame of ['', 'DMD<Other::ShopInitialize>()', 'ShopManager.ShopInitialize ()',
+    'Invalid IL code in (wrapper dynamic-method) ShopManager:DMD<ShopManager::ShopInitialize>()']) {
+    assert.deepEqual(conflicts.evidence(log + frame, mods), []);
+  }
+});
+
+test('IL compile errors keep only rewrites on the failed target', () => {
+  const log = patchList.trimEnd() + ', toy.shelf (postfix), toy.shelf (finalizer), toy.papershop (transpiler), ' +
+    'toy.papershop (ilmanipulator)\n  Cart.Start: toy.shelf (transpiler)\n\n' +
+    'Failed to patch void Cart::Start(): wrong arguments\n' +
+    '[Error :HarmonyX] Failed to patch void ShopManager::ShopInitialize(): System.ArgumentException: bad field\n' +
+    '[Error :Unity Log] ArgumentException: bad field\nRethrow as HarmonyException: IL Compile Error';
+  const found = conflicts.evidence(log, conflicts.parseMods(patchMods));
+  assert.deepEqual(found.map(s => s.mod.guid), ['toy.papershop']);
+  assert.equal(found[0].why.length, 2);
+});
+
+test('timestamps protect our errors without adding guesses from other log tags', () => {
+  for (const time of ['[21:02:07.551] ', '[21:02:07.5512345] ']) {
+    assert(conflicts.ownErrors(time + '[Error :LateJoinPlus] Failed'));
+    assert(!conflicts.ownErrors(time + '[Error :LateJoinPlus] First error this session: Failed'));
+    assert.deepEqual(conflicts.evidence(time + '[Error :ShelfTools] Failed', conflicts.parseMods(patchMods)), []);
+  }
+});
+
 test('evidence skips system frames with and without at, then finds PetCompanion', () => {
   const mods = conflicts.parseMods(modLine('Pet Companion', 'com.yanyan.repo.petcompanion'));
   for (const prefix of ['', 'at ']) {
@@ -707,6 +765,23 @@ test('evidence skips system frames with and without at, then finds PetCompanion'
   }
   const unityMod = conflicts.parseMods(modLine('UnityTools', 'example.unitytools'));
   assert.equal(conflicts.evidence('Stack trace:\nUnityTools.Plugin.Update ()', unityMod).length, 1);
+});
+
+test('a method only mentioned in the log still names its patcher; a failed patch on it does not', () => {
+  const mods = conflicts.parseMods(modLine('Wall Climb', 'example.wallclimb'));
+  const who = "Who patches the methods in this log's errors:\n  PlayerController.Update: example.wallclimb (postfix)\n\n";
+  assert.equal(conflicts.evidence(who + '[Info :Other] checked PlayerController.Update', mods).length, 1);
+  assert.equal(conflicts.evidence(who + '[Error :Unity Log] Failed to patch PlayerController.Update: no', mods).length, 0);
+});
+
+test('a frame names the outermost mod first, then a mod whose code has a longer name', () => {
+  const frame = text => 'Stack trace:\n' + text + ' ()';
+  const nested = conflicts.parseMods(modLine('Cool Mod', 'example.coolmod') + '\n' + modLine('Hooks', 'example.hooks'));
+  assert.deepEqual(conflicts.evidence(frame('CoolMod.Hooks.ShopPatch.Prefix'), nested).map(s => s.mod.name), ['Cool Mod']);
+  const longer = conflicts.parseMods(modLine('Enemy Location', 'example.enemylocation'));
+  assert.equal(conflicts.evidence(frame('EnemyPoint.PatchClass+EnemyLocationClass.Postfix'), longer).length, 1);
+  const two = conflicts.parseMods(modLine('Third Person', 'a.thirdperson') + '\n' + modLine('Third Person', 'b.thirdperson'));
+  assert.equal(conflicts.evidence(frame('RepoThirdPerson.Plugin.Awake'), two).length, 0);
 });
 
 test('libraries and our own mods never become suspects through any evidence source', () => {
@@ -792,6 +867,102 @@ test('suspects work without known rules, stay open and continue signature logic'
   assert.equal(env.issues.get(1).state, 'open');
 });
 
+const correctionText = "Correction: this note named another mod before, but the errors don't show that it caused them. The owner will look at it.";
+const oldSuspect = (number, extra = []) => issue(number, {
+  locked: true, labels: ['suspect-mod', 'mod:toy.shelf', ...extra],
+});
+const oldNote = (id, key = 'toy.shelf') => ({ id, user: bot, body: 'Old note\n\n' + tag('suspect-mod', key) });
+const daily = env => env.fire(null, null, null, 'schedule');
+
+test('manual correction replaces the wrong note, retires duplicates and writes nothing on retry', async () => {
+  const env = fake([oldSuspect(1, ['mod:toy.cart'])]);
+  storedReport(env, patchMods + patchList + failedPatch + 'PaperShop.PluginBase.Awake ()');
+  env.comments.set(1, [oldNote(101, 'toy.cart,toy.shelf'), oldNote(102)]);
+  await env.fire(null, null, null, 'workflow_dispatch');
+  const item = env.issues.get(1);
+  assert(!has(item, 'mod:toy.shelf') && !has(item, 'mod:toy.cart'));
+  assert(has(item, 'mod:toy.papershop') && has(item, 'suspect-mod'));
+  const [first, second] = env.comments.get(1);
+  assert(first.body.endsWith(tag('suspect-mod', 'toy.papershop')));
+  assert(first.body.includes('ljp-bot:mailbox:') && !first.body.includes('toy.shelf'));
+  assert.equal(second.body, correctionText);
+  assert.equal(env.comments.get(1).length, 2);
+  env.calls.length = 0;
+  await daily(env);
+  assert(!env.calls.some(call => call.name.startsWith('mod:') || call.name === 'suspect-mod' ||
+    ['addLabels', 'updateComment', 'createComment'].includes(call.name)));
+  assert.equal(item.state, 'open');
+});
+
+test('a corrected report stays open even on later runs with a harmless snippet', async () => {
+  const env = fake([oldSuspect(1)]);
+  env.state.rules = conflicts.loadRules();
+  storedReport(env, patchMods + patchList + failedPatch);
+  const item = env.issues.get(1);
+  item.body = item.body.replace(defaultError, cosmetics);
+  assert(conflicts.harmlessOnly(parseReport(item.body).errors, env.state.rules));
+  env.comments.set(1, [oldNote(101)]);
+  await daily(env);
+  await daily(env);
+  assert(!has(item, 'mod:toy.shelf') && !has(item, 'suspect-mod'));
+  assert.equal(item.state, 'open');
+  assert.equal(env.comments.get(1)[0].body, correctionText);
+  assert.equal(env.calls.filter(call => call.name === 'updateComment').length, 1);
+});
+
+test('the same run sends only the corrected suspects to the game', async () => {
+  const item = mailIssue(1, { locked: true, labels: ['suspect-mod', 'mod:toy.shelf'] });
+  item.body = item.body.replace('https://example.com/report.txt', reportPath);
+  const env = mailbox([item]);
+  env.state.logs.set(reportPath, 'Mods (2):\n' + patchMods + '\n' + patchList + failedPatch + 'PaperShop.PluginBase.Awake ()');
+  env.comments.set(1, [oldNote(101)]);
+  await daily(env);
+  await daily(env);
+  assert.equal(env.state.gameReplies.length, 1);
+  assert.match(env.state.gameReplies[0].text, /PaperShop/);
+  assert.doesNotMatch(env.state.gameReplies[0].text, /Shelf/);
+});
+
+test('only verified marker GUIDs own labels, including hashed keys and long labels', async () => {
+  const guid = 'toy.odd space.' + 'x'.repeat(55);
+  const key = createHash('sha256').update(JSON.stringify([guid])).digest('hex');
+  const env = fake([oldSuspect(1, [conflicts.labelFor(guid), 'mod:toy.owner'])]);
+  storedReport(env, patchMods + patchList + failedPatch);
+  env.comments.set(1, [oldNote(101), { ...oldNote(102), body: '- **Odd 1** (' + guid + '): failed.\n' +
+    tag('suspect-mod', key) }, { ...oldNote(103, 'toy.owner'), user: { login: 'outsider', type: 'Bot' } },
+    { ...oldNote(104), body: '- **Wrong 1** (toy.owner): failed.\n' + tag('suspect-mod', key) }]);
+  await daily(env);
+  await daily(env);
+  const item = env.issues.get(1);
+  assert(has(item, 'mod:toy.owner') && has(item, 'suspect-mod'));
+  assert(!has(item, conflicts.labelFor(guid)) && !has(item, 'mod:toy.shelf'));
+  assert.equal(env.comments.get(1)[2].body, oldNote(103, 'toy.owner').body);
+});
+
+test('missing stored logs leave suspects alone and one failed edit does not stop the next report', async () => {
+  const env = fake([oldSuspect(1), oldSuspect(2), oldSuspect(3)]);
+  for (const number of [1, 2, 3]) {
+    storedReport(env, patchMods + patchList + failedPatch, number);
+    env.comments.set(number, [oldNote(100 + number)]);
+  }
+  env.issues.get(3).body = env.issues.get(3).body.replace(reportPath, 'reports/inbox/missing.txt');
+  const api = env.github.rest.issues, edit = api.updateComment;
+  api.updateComment = params => {
+    if (params.comment_id === 102) throw new Error('edit failed');
+    return edit(params);
+  };
+  await daily(env);
+  assert(env.warnings.some(message => message.includes('#2') && message.includes('edit failed')));
+  assert.equal(env.comments.get(1)[0].body, correctionText);
+  assert.equal(env.comments.get(3)[0].body, oldNote(103).body);
+  assert(has(env.issues.get(3), 'mod:toy.shelf') && has(env.issues.get(3), 'suspect-mod'));
+  await daily(env);
+  assert(has(env.issues.get(2), 'suspect-mod'));
+  api.updateComment = edit;
+  await daily(env);
+  assert(!has(env.issues.get(2), 'suspect-mod'));
+});
+
 test('closed issues never get suspect labels or comments from a delayed opened event', async () => {
   const env = fake([issue(1, { state: 'closed', state_reason: 'completed' })]);
   storedReport(env, modLine('Empress Spawn Browser', 'Empress.SpawnBrowser') + '\n[Error :Empress Spawn Browser] Failed');
@@ -830,6 +1001,7 @@ test('first known announcement counts closed conflicts but ignores earlier suspe
 
 test('promoting an existing suspect to known still sends the first announcement', async () => {
   const env = fake([issue(1, { labels: ['mod:example.broken', 'mod:example.other', 'suspect-mod'], locked: true })]);
+  env.comments.set(1, [oldNote(101, 'example.broken,example.other')]);
   env.state.rules = { mods: [conflictRule()] };
   env.state.env.DISCORD_CONFLICTS_WEBHOOK = WEBHOOK;
   storedReport(env, modLine('Broken Mod', 'example.broken') + '\nBrokenMod.Crash');

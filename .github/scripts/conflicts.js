@@ -18,11 +18,13 @@ const { createHash } = require('node:crypto');
 
 const OURS = /^ricketywrecked\./i;
 // Libraries log other mods' mistakes ("Failed to register valuable"); they're never the suspect.
-const LIBRARY = /^(?:REPOLib|MenuLib|nickklmao\.menulib|nickklmao\.repoconfig|BepInEx\.|com\.rune580\.reposteamnetworking|me\.loaforc\.soundapi)/i;
+const LIBRARY = /^(?:REPOLib|mimic\.repolib|MenuLib|nickklmao\.menulib|nickklmao\.repoconfig|BepInEx\.|com\.rune580\.reposteamnetworking|me\.loaforc\.soundapi)/i;
 const OUR_SOURCES = new Set(['unity log', 'harmonyx', 'latejoinplus', 'r.e.p.o fixes+', 'lobby guard',
   'bepinex', 'player.log', 'rw test logger', 'rw musicbox']);
 // Frames from these never name a mod; the first frame below them does.
-const SYSTEM_FRAME = /^(?:(?:UnityEngine|System|HarmonyLib|Mono|MonoMod|Photon|ExitGames|BepInEx|TMPro|Steamworks|Unity)\.|\(wrapper)/;
+const SYSTEM_FRAME = /^(?:(?:UnityEngine|System|Harmony|HarmonyLib|HarmonyX|Mono|MonoMod|MonoDetour|AsyncLoggers|Photon|ExitGames|BepInEx|TMPro|Steamworks|Unity)\.|\(wrapper)/i;
+// Mods whose code has another name than the mod.
+const CODE_NAMES = new Map([['demonbyteshostmenu', 'demonbytes.repo.noxaraadminmenu']]);
 const MAX_LABEL = 50;
 
 function loadRules(file = path.join(__dirname, '..', '..', 'conflicts', 'known-mods.json')) {
@@ -127,6 +129,58 @@ function versionBroken(installed, upTo) {
   return true;
 }
 
+function frameMod(mods, parts) {
+  const named = CODE_NAMES.get(squash(parts[0]));
+  if (named) return mods.find(mod => mod.guid.toLowerCase() === named) || null;
+  // Match a mod name or GUID suffix, never just the author's name or part of a word.
+  const names = parts.slice(0, -2);
+  // The outermost name first: inner ones (Hooks, Core) can also be another mod's name.
+  for (const name of [names.join(''), ...names]) {
+    const value = squash(name);
+    if (value.length < 4 || ['repo', 'plugins', 'patches'].includes(value)) continue;
+    const matches = mods.filter(mod => squash(mod.name) === value ||
+      squash(mod.guid) === value || squash(mod.guid.split('.').pop()) === value);
+    if (matches.length) return matches.length === 1 ? matches[0] : null;
+  }
+  // Some mods' code has a longer name than the mod: RepoHudPlus, PatchClass+EnemyLocationClass.
+  const words = parts.slice(0, -1).flatMap(part => part.split('+')).map(squash);
+  const close = mods.filter(mod => [squash(mod.name), squash(mod.guid.split('.').pop())].some(own =>
+    own.length >= 7 && words.some(word => word.startsWith(own) || word.endsWith(own))));
+  return close.length === 1 ? close[0] : null;
+}
+
+function failedTarget(line) {
+  const harmony = line.match(/\bclass=([\w.+]+),\s*methodname=([\w.]+)/);
+  if (harmony) return harmony[1].split('.').pop() + '.' + harmony[2];
+  const failed = line.match(/(?:Failed to patch|Patching exception in method) (?:[\w.<>\[\]]+ )*?([\w.+]+)(?:::|\.)(\.?\w+)(?=\s*\(|:|$)/i);
+  if (failed) return failed[1].split('.').pop() + '.' + failed[2];
+  const method = line.match(/Failed to patch method (\w+) in ([\w.+]+)/i);
+  return method && method[2].split('.').pop() + '.' + method[1];
+}
+
+function patchEvidence(lines) {
+  const runtime = new Set(), failed = new Set(), compile = new Set();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    // Neither patch inventory is a stack frame.
+    if (/^\s+\S+: .* \((prefix|postfix|transpiler|finalizer|ilmanipulator)\)/.test(line)) continue;
+    const frame = line.match(/^\s*(?:at )?(?:\(wrapper dynamic-method\) )?(?:[\w.+]+[.:])?(?:DMD|Hook|Trampoline)<([\w.+]+)::(\.?\w+)>/);
+    if (frame) runtime.add(frame[1].split('.').pop() + '.' + frame[2]);
+    const target = failedTarget(line);
+    if (!target) continue;
+    failed.add(target);
+    // HarmonyX can log the target just before Unity repeats the exception and its IL rethrow.
+    const cause = line.match(/\): (?:System\.)?(\w+Exception: .+)$/)?.[1];
+    for (let j = i; j <= i + 40 && lines[j]?.trim(); j++) {
+      const next = lines[j];
+      if (j > i && (failedTarget(next) || (/^\s*\[/.test(next) &&
+          !(j <= i + 2 && cause && next.includes(cause))))) break;
+      if (/IL Compile Error/i.test(next)) { compile.add(target); break; }
+    }
+  }
+  return { runtime, failed, compile };
+}
+
 // Evidence in the log, without a rule.
 function evidence(log, mods) {
   const found = new Map();
@@ -138,7 +192,9 @@ function evidence(log, mods) {
   };
   const lines = String(log || '').replace(/\r\n?/g, '\n').split('\n');
 
-  // 1. "Who patches the methods in this log's errors:" names the patcher of a failing method.
+  // 1. A failed patch lists the mods that succeeded. Only IL rewrites can affect compilation.
+  // A method with neither a failed patch nor a run-time frame in the log still counts, as before.
+  const { runtime, failed, compile } = patchEvidence(lines);
   let inWho = false;
   for (const line of lines) {
     if (/^Who patches the methods in this log's errors:/.test(line)) { inWho = true; continue; }
@@ -146,6 +202,8 @@ function evidence(log, mods) {
       const row = line.match(/^\s+(\S+):\s+(.+)$/);
       if (!row) { inWho = false; continue; }
       for (const patcher of row[2].matchAll(/([A-Za-z0-9_.\-]+)\s*\((prefix|postfix|transpiler|finalizer|ilmanipulator)\)/g)) {
+        if (failed.has(row[1]) && !runtime.has(row[1]) &&
+            !(compile.has(row[1]) && ['transpiler', 'ilmanipulator'].includes(patcher[2]))) continue;
         if (OURS.test(patcher[1])) continue;
         const mod = mods.find(m => m.guid.toLowerCase() === patcher[1].toLowerCase()) || findMod(mods, patcher[1]);
         if (mod) note(mod, 'its ' + patcher[2] + ' on ' + row[1] + ' is in the error');
@@ -165,15 +223,22 @@ function evidence(log, mods) {
   // 3. The first mod frame under a stack trace.
   for (let i = 0; i < lines.length; i++) {
     if (!/^Stack trace:/.test(lines[i])) continue;
-    for (let j = i + 1; j < lines.length && j <= i + 12; j++) {
+    let target = failedTarget(lines[i - 1] || '');
+    for (let j = i + 1; j < lines.length && j <= i + 64; j++) {
       const frame = lines[j].trim().replace(/^at\s+/, '');
       if (!frame || /^\[/.test(frame)) break;
+      if (/^Rethrow as /.test(frame)) {
+        target = failedTarget(frame) || target;
+        continue;
+      }
       if (SYSTEM_FRAME.test(frame)) continue;
-      const name = frame.replace(/^at\s+/, '').split(/\s*\(/)[0];
+      const name = frame.split(/\s*\(/)[0];
       const parts = name.split('.');
       if (parts.length < 3) break; // game code has no namespace
-      const mod = findMod(mods, parts[0]) || findMod(mods, parts.slice(0, 2).join('')) || findMod(mods, parts[1]);
-      if (mod) note(mod, 'the error comes from its code (' + parts.slice(0, -1).join('.') + ')');
+      const mod = frameMod(mods, parts);
+      if (mod) note(mod, target ? 'its patch on ' + target + ' failed' +
+        (parts.at(-1) === 'Awake' ? ' while it was loading' : '') :
+        'the error comes from its code (' + parts.slice(0, -1).join('.') + ')');
       break;
     }
   }
@@ -206,7 +271,7 @@ function labelFor(guid, prefix = 'mod:') {
 // "could not apply" (another mod broke a method our patch needs) describe other mods' breakage.
 function ownErrors(log) {
   return String(log || '').split('\n').some(line =>
-    /^\[(?:Error|Fatal)\s*:\s*(?:LateJoinPlus|R\.E\.P\.O Fixes\+|Lobby Guard)\s*\]/i.test(line) &&
+    /^(?:\[\d{2}:\d{2}:\d{2}\.\d+\]\s+)?\[(?:Error|Fatal)\s*:\s*(?:LateJoinPlus|R\.E\.P\.O Fixes\+|Lobby Guard)\s*\]/i.test(line) &&
     !/First error this session|could not apply/i.test(line));
 }
 
